@@ -38,9 +38,9 @@ function analyse(s){const visits=[];let curV=null,hidAt=null;
 
 async function fromSheet(){const U=window.DALZ_LOG_URL;if(!U)return {out:[],note:''};let key='';try{key=localStorage.getItem('dalz_admin_key')||'';}catch(e){}
   if(!key)return {out:[],note:'시트 기록: 관리자 비밀번호를 넣어 주세요',needKey:true};
-  try{const r=await fetch(U+'?key='+encodeURIComponent(key));const j=await r.json();if(j.error)return {out:[],note:'시트 기록: 비밀번호가 달라요',needKey:true};
+  try{const ac=new AbortController();const to=setTimeout(()=>ac.abort(),20000);const r=await fetch(U+'?key='+encodeURIComponent(key),{signal:ac.signal});clearTimeout(to);const j=await r.json();if(j.error)return {out:[],note:'시트 기록: 비밀번호가 달라요',needKey:true};
     return {out:j.sessions||[],note:`시트 기록 ${(j.sessions||[]).length}개`};}catch(e){return {out:[],note:'시트 기록을 불러오지 못했어요'};}}
-async function load(){box.innerHTML='<p>불러오는 중…</p>';const sh=await fromSheet();const dbr=window.claude&&claude.use?await fromDb():{out:[],note:''};
+async function load(){box.innerHTML='<p>불러오는 중…</p>';const sh=await fromSheet();const dbr=window.claude&&claude.use?await Promise.race([fromDb(),new Promise(r=>setTimeout(()=>r({out:[],note:''}),6000))]):{out:[],note:''};
   const out=[...sh.out,...dbr.out],note=[sh.note,dbr.note].filter(Boolean).join(' · ')||'서버 기록 없음';needKey=!!sh.needKey;
   const local=window.__track?window.__track.local():[];data=merge([...out,...local,...pasted]);render(note,local.length);}
 
@@ -69,5 +69,5 @@ function heat(id){heatFor=id;document.querySelectorAll('.heatdot').forEach(n=>n.
   try{tab(id);}catch(e){}
   setTimeout(()=>{const scrEl=phone.querySelector('.scr:not(.leaving)');if(!scrEl)return;const host=scrEl.querySelector('.cnt')||scrEl;
     for(const s of data)for(const e of s.ev){if(e[2]!=='touch'||e[1]!==id)continue;let yy=e[6]??e[5];const ph=s.ph||874;if(ph!==874&&yy===e[5]&&e[5]>ph-170)yy+=874-ph;const d=el('div','heatdot'+(e[7]?'':' miss'),{left:px(e[4]-9),top:px(yy-9)});host.appendChild(d);}},380);}
-if(/[?&#]admin\b/.test(location.href))setTimeout(()=>{tSt.click();},300);
+if(/[?&#]admin\b/.test(location.href)){document.body.classList.add('admin');setTimeout(()=>{tSt.click();},300);}
 })();
