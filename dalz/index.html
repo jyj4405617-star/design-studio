@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Dal:Z 웹 프로토타입</title>
+<meta name="claude:search" content="Dal:Z 대체감미료 지도 앱의 클릭 가능한 웹 프로토타입. 온보딩부터 지도, 제보, 커뮤니티 퀴즈, 감미료 사전, 기록까지 실제 앱처럼 눌러 보며 이동한다. PC에서는 가운데 휴대폰 화면, 모바일에서는 전체 화면으로 보이며 사용성 테스트용 탭 기록 패널이 있다.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<style>
+/* VOICE: 앱 그 자체 — 장식 없이 휴대폰 화면이 주인공
+   IDEA: 피그마 프로토타입 뷰어 (가운데 기기, 옆에 테스트 패널)
+   PICTURE: 실제 앱 화면 402×874
+   COLOUR/TYPE: 앱 디자인 그대로, 바깥은 짙은 회색 / Pretendard
+   LAYOUT: PC는 가운데 폰+오른쪽 TA 패널, 모바일은 전체화면 */
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#1b1e24;font-family:Pretendard,-apple-system,system-ui,sans-serif;overflow:hidden;color:#0d121c}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;gap:28px}
+#device{position:relative;flex:none}
+#phone{position:absolute;left:0;top:0;width:402px;height:874px;transform-origin:0 0;overflow:hidden;background:#fff;border-radius:54px;contain:layout paint}
+body.mobile #phone{border-radius:0}
+body.pc #device::before{content:"";position:absolute;inset:-12px;border-radius:66px;background:#0b0c0f;box-shadow:0 30px 80px rgba(0,0,0,.45),inset 0 0 0 2px #2b2f37}
+.scr{position:absolute;inset:0;overflow:hidden;background:#fff}
+.scr .sc{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:none}
+.scr .sc::-webkit-scrollbar{display:none}
+.cnt{position:relative;width:402px}
+.cnt>img.base,.ft>img,.fb>img{display:block;width:402px;user-select:none;-webkit-user-drag:none;pointer-events:none}
+.ft{position:absolute;left:0;top:0;width:402px;z-index:20}
+.fb{position:absolute;left:0;bottom:0;width:402px;z-index:20}
+.hs{position:absolute;cursor:pointer;z-index:8;border-radius:10px}
+body.showhs .hs{outline:2px solid rgba(255,66,123,.75);background:rgba(255,66,123,.12)}
+.hs:active{background:rgba(13,18,28,.06)}
+.lay{position:absolute;z-index:7;pointer-events:none;will-change:transform,opacity}
+.lay.mul{mix-blend-mode:multiply}
+.ov{position:absolute;z-index:7}
+.homeind{position:absolute;left:134px;bottom:8px;width:134px;height:5px;border-radius:3px;background:#0d121c;z-index:30;pointer-events:none}
+/* transitions */
+.scr.in-r{animation:inR .32s cubic-bezier(.2,.8,.2,1) both}.scr.out-l{animation:outL .32s cubic-bezier(.2,.8,.2,1) both}
+.scr.in-l{animation:inL .32s cubic-bezier(.2,.8,.2,1) both}.scr.out-r{animation:outR .32s cubic-bezier(.2,.8,.2,1) both;z-index:2}
+.scr.in-f{animation:inF .22s ease both}
+@keyframes inR{from{transform:translateX(100%)}to{transform:none}}@keyframes outL{to{transform:translateX(-28%);filter:brightness(.92)}}
+@keyframes inL{from{transform:translateX(-28%)}to{transform:none}}@keyframes outR{to{transform:translateX(100%)}}
+@keyframes inF{from{opacity:0}to{opacity:1}}
+/* overlays */
+.dim{position:absolute;inset:0;background:rgba(13,18,28,.48);z-index:40;animation:inF .2s ease both}
+.sheet{position:absolute;left:0;right:0;bottom:0;z-index:41;animation:up .34s cubic-bezier(.2,.8,.2,1) both}
+.sheet.closing{animation:down .24s ease both}.dim.closing{animation:inF .2s ease reverse both}
+@keyframes up{from{transform:translateY(100%)}to{transform:none}}@keyframes down{to{transform:translateY(100%)}}
+.pop{position:absolute;z-index:41}
+.toast{position:absolute;left:50%;bottom:118px;transform:translateX(-50%);background:rgba(13,18,28,.92);color:#fff;font-size:14px;font-weight:500;padding:12px 18px;border-radius:14px;z-index:60;white-space:nowrap;animation:inF .2s ease both;pointer-events:none}
+/* live controls */
+.inp{position:absolute;z-index:9;border:none;outline:none;background:transparent;font:inherit;color:#0d121c;padding:0}
+.chip{position:absolute;display:flex;align-items:center;justify-content:center;gap:5px;height:35px;border-radius:18px;font-size:15px;font-weight:600;letter-spacing:-.2px;white-space:nowrap;cursor:pointer;z-index:7;box-shadow:0 0 0 2.5px #fff;transition:background .15s,color .15s,border-color .15s}
+.chip.g{background:#fff;border:1px solid #d5dbe3;color:#0d121c}.chip.g.on{background:#0d121c;border-color:#0d121c;color:#fff}
+.chip.s{background:#fff;border:1.5px solid #dde3ea;color:#c5cdd8}.chip.s svg{fill:currentColor;flex:none}
+.tag{display:inline-flex;align-items:center;gap:3px;height:25px;padding:0 9px 0 7px;border-radius:13px;border:1px solid;font-size:13px;font-weight:600;background:#fff;white-space:nowrap}
+.tag svg{fill:currentColor;flex:none}
+.btn{position:absolute;display:flex;align-items:center;justify-content:center;border-radius:16px;background:#0d121c;color:#fff;font-size:17px;font-weight:700;cursor:pointer;z-index:8}
+.white{position:absolute;background:#fff;z-index:6}
+/* TA panel */
+#panel{width:300px;height:min(874px,calc(100vh - 48px));background:#23262d;border-radius:18px;color:#e9ecf1;padding:18px;display:flex;flex-direction:column;gap:12px;font-size:14px}
+#panel h2{margin:0;font-size:17px}#panel p{margin:0;color:#a8b0bd;font-size:13px;line-height:1.5}
+#panel button{all:unset;cursor:pointer;background:#353a44;border-radius:10px;padding:10px 12px;font-weight:600;text-align:center}
+#panel button.pri{background:#ff427b;color:#fff}
+#panel .row{display:flex;gap:8px;flex-wrap:wrap}#panel .row button{flex:1}
+#log{flex:1;overflow:auto;background:#1b1e24;border-radius:10px;padding:10px;font:12px/1.55 ui-monospace,monospace;color:#c7cdd6;white-space:pre-wrap}
+#panel .ptabs{display:flex;gap:4px;background:#1b1e24;border-radius:10px;padding:4px}#panel .ptabs button{flex:1;padding:8px;background:none;color:#8b93a1;font-size:13px}#panel .ptabs button.on{background:#353a44;color:#fff}
+#nav{flex:1;overflow:auto;display:flex;flex-direction:column;gap:12px;padding-right:2px}#nav[hidden],#log[hidden]{display:none}
+#nav .rv{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#1b1e24;border-radius:10px;padding:10px 12px;font-size:12.5px;color:#c7cdd6}
+#nav .rv b{color:#fff}#nav .rv button{padding:7px 10px;font-size:12px;border-radius:8px;background:#353a44}#nav .rv button.done{background:#00b8ab;color:#fff}
+#nav .grp h3{margin:0 0 6px;font-size:12px;color:#8b93a1;font-weight:600;display:flex;justify-content:space-between}
+#nav .grp .chips{display:flex;flex-wrap:wrap;gap:5px}
+#panel #nav .grp .chips button{padding:6px 9px;font-size:12px;font-weight:500;border-radius:8px;background:#2c3038;color:#d5dae2;text-align:left;position:relative}
+#panel #nav .grp .chips button.cur{background:#ff427b;color:#fff}
+#panel #nav .grp .chips button.ok::after{content:"✓";margin-left:4px;color:#2ee6d6;font-weight:700}
+#panel #nav .grp .chips button.cur.ok::after{color:#fff}
+#msg{min-height:18px;color:#ffb3c9;font-size:12.5px}
+body.mobile #panel{display:none}
+@media (max-width:760px){#panel{display:none}}
+.nav2{position:absolute;display:flex;justify-content:center;padding:4px;box-sizing:border-box;border-radius:296px;background:rgba(250,250,250,.72);backdrop-filter:blur(20px) saturate(1.5);-webkit-backdrop-filter:blur(20px) saturate(1.5);box-shadow:0 8px 24px #0D121C14,inset 0 0 0 1px rgba(255,255,255,.7);z-index:8}
+.tb2{position:absolute;top:0;width:87px;height:62px;cursor:pointer;color:#CDD5DF}.tb2 .pl{position:absolute;top:4px;height:54px;border-radius:100px;background:#EDEDED}.tb2 svg{position:absolute;display:block;fill:currentColor}.tb2 span{position:absolute;left:8px;width:71px;height:12px;font-size:10px;font-weight:500;line-height:12px;text-align:center;white-space:nowrap}.tb2.on{color:#0D121C}.tb2.on span{font-weight:600;letter-spacing:-.1px}
+
+/* 사용성 기록 */
+.recnote{position:absolute;left:16px;right:16px;top:56px;z-index:90;background:rgba(13,18,28,.94);color:#fff;font-size:13px;line-height:1.5;padding:14px 16px;border-radius:16px;display:flex;gap:12px;align-items:center;animation:inF .25s ease both}
+.recnote b{flex:none;background:#ff427b;border-radius:10px;padding:7px 12px;font-size:13px}
+.recx{position:absolute;inset:60px 16px auto;z-index:95;background:#fff;border-radius:20px;padding:18px;box-shadow:0 20px 60px rgba(0,0,0,.35);display:flex;flex-direction:column;gap:10px}
+.recx h3{margin:0;font-size:17px}.recx p{margin:0;font-size:13px;color:#6b7684}
+.recx textarea{height:160px;font:11px/1.4 ui-monospace,monospace;border:1px solid #e5e8ec;border-radius:10px;padding:8px;resize:none}
+.recx div{display:flex;gap:8px}.recx button{all:unset;flex:1;text-align:center;background:#0d121c;color:#fff;border-radius:12px;padding:11px 0;font-weight:600;font-size:14px;cursor:pointer}
+.recx button[data-a=close]{background:#eef0f3;color:#0d121c}
+#stats{flex:1;overflow:auto;display:flex;flex-direction:column;gap:10px;font-size:12.5px}#stats[hidden]{display:none}
+#stats .st-head{color:#8b93a1;font-size:12px}
+#stats .st-kpi{display:flex;gap:6px}#stats .st-kpi div{flex:1;background:#1b1e24;border-radius:10px;padding:10px;color:#8b93a1;font-size:11.5px}#stats .st-kpi b{display:block;color:#fff;font-size:17px;margin-bottom:2px}
+#stats h3{margin:6px 0 0;font-size:12px;color:#8b93a1;font-weight:600}#stats h3 small{font-weight:400}
+#stats .st-list{display:flex;flex-direction:column;gap:5px}
+#panel #stats .st-scr{display:flex;flex-direction:column;gap:3px;text-align:left;background:#1b1e24;padding:9px 11px;font-weight:600;font-size:12.5px}
+#panel #stats .st-scr.on{background:#ff427b}#stats .st-scr em,#stats .st-ses em{font-style:normal;font-weight:400;color:#a8b0bd;font-size:11.5px}#stats .st-scr.on em{color:#fff}
+#stats .st-ses{background:#1b1e24;border-radius:10px;padding:9px 11px;color:#d5dae2}#stats .st-ses summary{cursor:pointer;font-size:12px}
+#stats .st-ses ol{margin:8px 0 0;padding-left:18px;line-height:1.7}#stats .st-typed{color:#ffd27a;font-size:11.5px;line-height:1.5;word-break:break-all}
+#stats .st-paste{display:flex;flex-direction:column;gap:6px}#stats .st-key{background:#1b1e24;color:#fff;border:none;border-radius:10px;padding:10px;font:inherit}#stats .st-paste[hidden]{display:none}#stats .st-paste textarea{height:80px;background:#1b1e24;color:#d5dae2;border:none;border-radius:10px;padding:8px;font:11px ui-monospace,monospace}
+.heatdot{position:absolute;width:18px;height:18px;border-radius:50%;background:rgba(255,66,123,.45);box-shadow:0 0 0 1.5px rgba(255,66,123,.9);z-index:50;pointer-events:none}
+.heatdot.miss{background:rgba(0,140,255,.4);box-shadow:0 0 0 1.5px rgba(0,120,255,.9)}
+@keyframes pfIn{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div id="stage"><div id="device"><div id="phone"></div></div>
+<aside id="panel">
+  <h2>TA 테스트 패널</h2>
+  <p>참가자가 휴대폰 화면을 누르는 동안 화면 이동과 탭 위치가 자동으로 기록돼요.</p>
+  <div class="row"><button id="bRec" class="pri">화면 녹화 시작</button></div>
+  <div class="row"><button id="bCopy">로그 복사</button><button id="bCsv">CSV 저장</button></div>
+  <div class="row"><button id="bHs">누를 곳 표시</button><button id="bReset">처음부터</button></div>
+  <div id="msg"></div>
+  <div class="ptabs"><button id="tNav" class="on">화면 바로가기</button><button id="tLog">기록 로그</button></div>
+  <div id="nav"></div>
+  <div id="log" hidden></div>
+</aside></div>
+<script src="config.js"></script>
+<script src="tabicons.js"></script>
+<script src="engine.js"></script>
+<script src="track.js"></script>
+<script src="screens.js"></script>
+<script src="stats.js"></script>
+</body>
+</html>
