@@ -78,7 +78,7 @@ async function sendSheet(){const U=window.DALZ_LOG_URL;if(!U||sending||!outQ.len
     if(!r.ok)throw 0;metaSent=true;stored='시트에 저장됨';}catch(e){outQ.unshift(...rows);stored='시트 전송 재시도 중';}
   sending=false;}
 function beaconSheet(){const U=window.DALZ_LOG_URL;if(!U||!outQ.length)return;const rows=outQ.splice(0,300);
-  try{if(navigator.sendBeacon(U,new Blob([payload(rows)],{type:'text/plain;charset=utf-8'})))metaSent=true;else outQ.unshift(...rows);}catch(e){outQ.unshift(...rows);}}
+  try{if(!navigator.sendBeacon(U,new Blob([payload(rows)],{type:'text/plain;charset=utf-8'})))outQ.unshift(...rows);}catch(e){outQ.unshift(...rows);}}
 setInterval(sendSheet,3000);
 setInterval(()=>flush(),4000);
 if(ON)setTimeout(initDb,300);
