@@ -1,12 +1,20 @@
 /**
  * Dal:Z 프로토타입 사용성 기록 수집 (구글 시트 + 앱스 스크립트)
- * 1) 새 구글 시트 → 확장 프로그램 → Apps Script → 이 코드 전체 붙여넣기
- * 2) 아래 ADMIN_KEY 를 원하는 관리자 비밀번호로 바꾸기
- * 3) 배포 → 새 배포 → 유형: 웹 앱 → 실행: 나 / 액세스 권한: 모든 사용자 → 배포 → 권한 허용
- * 4) 나온 웹 앱 URL(…/exec)을 알려주기 (config.js 의 DALZ_LOG_URL 에 들어감)
+ * setup 을 한 번 실행하면 '관리자' 탭 B1 에 관리자 비밀번호가 만들어져요. (바꾸고 싶으면 B1 을 고치면 돼요)
  * 시트에 'events'(모든 기록 한 줄씩)와 'sessions'(접속 1회당 한 줄) 탭이 자동으로 생겨요.
  */
-const ADMIN_KEY = '여기에-관리자-비밀번호';
+const SHEET_ID = '1QLbodXN55AY5x8OfLYKFfmMwSYHvDlm0BZWXFhxgUq4';
+
+function setup() {
+  sheet_('sessions', ['받은 시각', 'session', '시작', '기기', '화면 크기', 'ph', 'user agent']);
+  sheet_('events', ['받은 시각', 'session', 'seq', 't_ms', 'screen', 'type', 'detail', 'x', 'y', 'content_y', 'hit']);
+  const a = sheet_('관리자', ['관리자 비밀번호', '']);
+  if (!a.getRange('B1').getValue()) a.getRange('B1').setValue(Utilities.getUuid().replace(/-/g, '').slice(0, 10));
+}
+function adminKey_() {
+  const a = SpreadsheetApp.openById(SHEET_ID).getSheetByName('관리자');
+  return a ? String(a.getRange('B1').getValue()).trim() : '';
+}
 
 function safe_(v) { // 시트 수식으로 해석되지 않게
   if (v === null || v === undefined) return '';
@@ -14,7 +22,7 @@ function safe_(v) { // 시트 수식으로 해석되지 않게
   return v;
 }
 function sheet_(name, header) {
-  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const ss = SpreadsheetApp.openById(SHEET_ID);
   const sh = ss.getSheetByName(name) || ss.insertSheet(name);
   if (sh.getLastRow() === 0) sh.appendRow(header);
   return sh;
@@ -52,8 +60,9 @@ function doPost(e) {
 
 // 관리자 창이 기록을 읽어 갈 때: ?key=관리자비밀번호
 function doGet(e) {
-  if (!e || !e.parameter || e.parameter.key !== ADMIN_KEY) return out_({ error: 'key' });
-  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const k = adminKey_();
+  if (!k || !e || !e.parameter || e.parameter.key !== k) return out_({ error: 'key' });
+  const ss = SpreadsheetApp.openById(SHEET_ID);
   const by = {};
   const se = ss.getSheetByName('sessions');
   if (se && se.getLastRow() > 1) {
