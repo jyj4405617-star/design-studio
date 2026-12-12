@@ -36,6 +36,14 @@ function doPost(e) {
   lock.waitLock(20000);
   try {
     const d = JSON.parse(e.postData.contents);
+    if (d.type === 'colors') { // 관리자만: 지도 건물 색 저장 ('관리자' 탭 B4)
+      const k = adminKey_();
+      if (!k || d.key !== k) return out_({ error: 'key' });
+      const a = SpreadsheetApp.openById(SHEET_ID).getSheetByName('관리자');
+      a.getRange('A4').setValue('지도 건물 색');
+      a.getRange('B4').setValue(JSON.stringify(d.pal || {}));
+      return out_({ ok: true });
+    }
     const sid = String(d.sid || '').slice(0, 40);
     if (!sid) return out_({ ok: false });
     const now = new Date();
@@ -60,6 +68,12 @@ function doPost(e) {
 
 // 관리자 창이 기록을 읽어 갈 때: ?key=관리자비밀번호
 function doGet(e) {
+  if (e && e.parameter && e.parameter.colors) { // 누구나 읽기: 지도 건물 색
+    const a = SpreadsheetApp.openById(SHEET_ID).getSheetByName('관리자');
+    let pal = {};
+    try { pal = JSON.parse(String(a.getRange('B4').getValue() || '{}')); } catch (err) {}
+    return out_({ pal: pal });
+  }
   const k = adminKey_();
   if (!k || !e || !e.parameter || e.parameter.key !== k) return out_({ error: 'key' });
   const ss = SpreadsheetApp.openById(SHEET_ID);

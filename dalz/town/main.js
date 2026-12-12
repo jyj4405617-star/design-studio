@@ -72,8 +72,8 @@ try{
  if(!FLAT)await Promise.race([document.fonts.load('700 12px "Pretendard Variable"','제로카페'),new Promise(r=>setTimeout(r,1500))]).catch(()=>{});
  // 건물 색 바꾸기 (PC 패널 「지도 색」): 감미료 계열 색 → 사용자가 고른 색. 핀은 원래 색 유지.
  const PAL0={polyol:'#FF427B',rare:'#FFCF3E',natural:'#00DCCD',synthetic:'#AF52DE'},TINT0=LIGHT_TINT;
- const readPal=()=>{try{return JSON.parse(localStorage.getItem('dalz_bldg_colors')||'null')||{};}catch(e){return {};}};
- let PAL=readPal();
+ // 관리자가 정한 색(시트 '관리자' B4)을 모두가 받아 씀. 지난번 값은 기기에 남겨 두고 먼저 적용.
+ let PAL=(()=>{try{return JSON.parse(localStorage.getItem('dalz_bldg_colors_g')||'null')||{};}catch(e){return {};}})();
  const tintOf=(hex,t)=>'#'+[1,3,5].map(i=>Math.round(255+(parseInt(hex.slice(i,i+2),16)-255)*t).toString(16).padStart(2,'0')).join('').toUpperCase();
  const remap=hex=>{const H=String(hex).toUpperCase();if(H==='#FFFFFF')return H;
   for(const k in PAL0){const b=PAL0[k],to=(PAL[k]||b).toUpperCase();if(H===b)return to;if(H===tintOf(b,TINT0))return tintOf(to,PAL.tint??TINT0);}return H;};
@@ -81,9 +81,13 @@ try{
  const town3d=createTown(document.querySelector('#town'),{town,matches,trees:trees.trees||[],colorFor:bColor,pinColorFor:b=>colorFor(b,true),emphasisFor,completenessFor,labelFor,flat:FLAT});
  if(document.body.hasAttribute('data-fog'))town3d.setFog(true); // town/fog.html: same map with the low clouds around no-info stores
  const ui=createUI(document.querySelector('#ui'),{town3d,data,matches,state,colorFor:bColor,byId});
- {const repaint=()=>{PAL=readPal();matches.buildings.forEach(x=>town3d.recolor(x.id,bColor(x)));};
-  addEventListener('storage',e=>{if(e.key==='dalz_bldg_colors')repaint();});
-  addEventListener('message',e=>{if(e.data&&e.data.type==='dalz-bldg-colors')repaint();});}
+ {const repaint=()=>matches.buildings.forEach(x=>town3d.recolor(x.id,bColor(x)));
+  if(Object.keys(PAL).length)repaint();
+  const U=(()=>{try{return window.DALZ_LOG_URL||parent.DALZ_LOG_URL||'';}catch(e){return window.DALZ_LOG_URL||'';}})();
+  if(U)fetch(U+'?colors=1').then(r=>r.json()).then(j=>{if(!j||!j.pal||typeof j.pal!=='object')return;const n=JSON.stringify(j.pal);
+   if(n!==JSON.stringify(PAL)){PAL=j.pal;try{localStorage.setItem('dalz_bldg_colors_g',n);}catch(e){}repaint();}}).catch(()=>{});
+  // 관리자 창의 「지도 색」 미리보기 (같은 창의 부모 페이지에서만)
+  addEventListener('message',e=>{if(e.source===parent&&e.data&&e.data.type==='dalz-bldg-colors'){PAL=e.data.pal||{};repaint();}});}
  {const pick0=town3d.onPick;const toApp=()=>{try{if(parent!==window&&typeof parent.go==='function'){parent.log&&parent.log('tap','지도 → 제로베이커리 연남점');parent.go('store');return true;}}catch(e){}return false;};
   town3d.onPick=id=>{const b=id!=null&&matches.buildings.find(x=>x.id===id);if(b&&b.businessIds.includes(ZB)&&toApp())return;pick0(id);};
   window.__zbOpen=bid=>bid===ZB&&toApp();setTimeout(()=>{try{town3d.focusBuilding('686520677');setTimeout(()=>town3d.clearFocus(),1100);}catch(e){}},300);const open0=ui.openStore;ui.openStore=(bid,...r)=>{if(bid===ZB&&toApp())return;return open0(bid,...r);};}
