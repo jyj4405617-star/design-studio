@@ -6,7 +6,7 @@ import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {SHOP_MODEL_FILES,prepareShopTemplate,setShopTemplate} from '../real/models.js';
 import {createUI} from './ui.js';
 import {PIN_STYLES,PIN_STYLE_NAMES} from './pins.js';
-import {SWEETENERS,businessColor,decorateBusiness,zeroSpecialtyVerified} from '../domain/knowledge.js';
+import {SWEETENERS,businessColor,decorateBusiness,zeroSpecialtyVerified,LIGHT_TINT} from '../domain/knowledge.js';
 import {createMockInformation} from '../domain/mock-information.js';
 // 모델(GLB)은 공개 공유 검토를 통과하도록 PNG 픽셀(RGB)에 무손실로 담아 둠: 앞 4바이트 = GLB 길이
 async function loadPacked(url){const blob=await(await fetch(url)).blob();
@@ -70,9 +70,20 @@ try{
   .then(g=>setShopTemplate(cat,prepareShopTemplate(g.scene,cfg))).catch(e=>console.warn(`shop model ${cfg.url} not used:`,e.message))));
  // pins draw their labels on canvas in Pretendard (the design font): wait for it briefly, fall back after 1.5 s
  if(!FLAT)await Promise.race([document.fonts.load('700 12px "Pretendard Variable"','제로카페'),new Promise(r=>setTimeout(r,1500))]).catch(()=>{});
- const town3d=createTown(document.querySelector('#town'),{town,matches,trees:trees.trees||[],colorFor,pinColorFor:b=>colorFor(b,true),emphasisFor,completenessFor,labelFor,flat:FLAT});
+ // 건물 색 바꾸기 (PC 패널 「지도 색」): 감미료 계열 색 → 사용자가 고른 색. 핀은 원래 색 유지.
+ const PAL0={polyol:'#FF427B',rare:'#FFCF3E',natural:'#00DCCD',synthetic:'#AF52DE'},TINT0=LIGHT_TINT;
+ const readPal=()=>{try{return JSON.parse(localStorage.getItem('dalz_bldg_colors')||'null')||{};}catch(e){return {};}};
+ let PAL=readPal();
+ const tintOf=(hex,t)=>'#'+[1,3,5].map(i=>Math.round(255+(parseInt(hex.slice(i,i+2),16)-255)*t).toString(16).padStart(2,'0')).join('').toUpperCase();
+ const remap=hex=>{const H=String(hex).toUpperCase();if(H==='#FFFFFF')return H;
+  for(const k in PAL0){const b=PAL0[k],to=(PAL[k]||b).toUpperCase();if(H===b)return to;if(H===tintOf(b,TINT0))return tintOf(to,PAL.tint??TINT0);}return H;};
+ const bColor=(b,full=false)=>full?colorFor(b,true):remap(colorFor(b));
+ const town3d=createTown(document.querySelector('#town'),{town,matches,trees:trees.trees||[],colorFor:bColor,pinColorFor:b=>colorFor(b,true),emphasisFor,completenessFor,labelFor,flat:FLAT});
  if(document.body.hasAttribute('data-fog'))town3d.setFog(true); // town/fog.html: same map with the low clouds around no-info stores
- const ui=createUI(document.querySelector('#ui'),{town3d,data,matches,state,colorFor,byId});
+ const ui=createUI(document.querySelector('#ui'),{town3d,data,matches,state,colorFor:bColor,byId});
+ {const repaint=()=>{PAL=readPal();matches.buildings.forEach(x=>town3d.recolor(x.id,bColor(x)));};
+  addEventListener('storage',e=>{if(e.key==='dalz_bldg_colors')repaint();});
+  addEventListener('message',e=>{if(e.data&&e.data.type==='dalz-bldg-colors')repaint();});}
  {const pick0=town3d.onPick;const toApp=()=>{try{if(parent!==window&&typeof parent.go==='function'){parent.log&&parent.log('tap','지도 → 제로베이커리 연남점');parent.go('store');return true;}}catch(e){}return false;};
   town3d.onPick=id=>{const b=id!=null&&matches.buildings.find(x=>x.id===id);if(b&&b.businessIds.includes(ZB)&&toApp())return;pick0(id);};
   window.__zbOpen=bid=>bid===ZB&&toApp();setTimeout(()=>{try{town3d.focusBuilding('686520677');setTimeout(()=>town3d.clearFocus(),1100);}catch(e){}},300);const open0=ui.openStore;ui.openStore=(bid,...r)=>{if(bid===ZB&&toApp())return;return open0(bid,...r);};}
