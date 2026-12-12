@@ -80,6 +80,7 @@ async function sendSheet(){const U=window.DALZ_LOG_URL;if(!U||sending||!outQ.len
 function beaconSheet(){const U=window.DALZ_LOG_URL;if(!U||!outQ.length)return;const rows=outQ.splice(0,300);
   try{if(!navigator.sendBeacon(U,new Blob([payload(rows)],{type:'text/plain;charset=utf-8'})))outQ.unshift(...rows);}catch(e){outQ.unshift(...rows);}}
 setInterval(sendSheet,3000);
+if(ON){let pid='';try{pid=localStorage.getItem('dalz_pid')||'';}catch(e){}if(pid)setTimeout(()=>push([ms(),curId(),'pid',pid]),50);}
 setInterval(()=>flush(),4000);
 if(ON)setTimeout(initDb,300);
 

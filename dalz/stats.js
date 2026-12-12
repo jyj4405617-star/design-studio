@@ -10,7 +10,7 @@ tSt.addEventListener('click',()=>{show('stats');load();});
 $('#tNav')&&$('#tNav').addEventListener('click',()=>{box.hidden=true;tSt.classList.remove('on');});
 $('#tLog')&&$('#tLog').addEventListener('click',()=>{box.hidden=true;tSt.classList.remove('on');});
 
-let pasted=[];let data=[];let heatFor=null;let needKey=false;
+let pasted=[];let data=[];let surveys=[];let heatFor=null;let needKey=false;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const sec=v=>v>=60000?`${Math.floor(v/60000)}분 ${Math.round(v%60000/1000)}초`:`${(v/1000).toFixed(1)}초`;
 const nm=id=>(typeof SCREENS!=='undefined'&&SCREENS[id]&&SCREENS[id].name)||id;
@@ -26,6 +26,8 @@ function merge(list){const by={};for(const s of list){if(!s||!s.sid||!Array.isAr
     .filter(s=>s.ev.length).sort((a,b)=>String(b.start).localeCompare(String(a.start)));}
 
 /* 체류 시간: 화면 진입~다음 화면 진입, 앱을 벗어난(숨김) 시간은 뺌 */
+const SVQ=['Q1','Q2','Q3','Q4','Q5','Q6','Q7'];
+function svAns(sv){const a={};for(const e of sv.ev)if(e[2]==='survey')a[e[1]]=e[3];return a;}
 function analyse(s){const visits=[];let curV=null,hidAt=null;
   const close=t=>{if(curV){if(hidAt!=null){curV.hid+=t-hidAt;}curV.ms=Math.max(0,t-curV.t-curV.hid);visits.push(curV);curV=null;}};
   for(const e of s.ev){const [t,scr,type]=e;
@@ -42,7 +44,7 @@ async function fromSheet(){const U=window.DALZ_LOG_URL;if(!U)return {out:[],note
     return {out:j.sessions||[],note:`시트 기록 ${(j.sessions||[]).length}개`};}catch(e){return {out:[],note:'시트 기록을 불러오지 못했어요'};}}
 async function load(){box.innerHTML='<p>불러오는 중…</p>';const sh=await fromSheet();const dbr=window.claude&&claude.use?await Promise.race([fromDb(),new Promise(r=>setTimeout(()=>r({out:[],note:''}),6000))]):{out:[],note:''};
   const out=[...sh.out,...dbr.out],note=[sh.note,dbr.note].filter(Boolean).join(' · ')||'서버 기록 없음';needKey=!!sh.needKey;
-  const local=window.__track?window.__track.local():[];data=merge([...out,...local,...pasted]);render(note,local.length);}
+  const local=window.__track?window.__track.local():[];const all=merge([...out,...local,...pasted]);surveys=all.filter(x=>String(x.sid).startsWith('survey-'));data=all.filter(x=>!String(x.sid).startsWith('survey-'));render(note,local.length);}
 
 function render(note,nLocal){const per={};let tTaps=0,tMiss=0,tDur=0;
   const rows=data.map(s=>{const v=analyse(s);let taps=0,miss=0;for(const x of v){taps+=x.taps;miss+=x.miss;const p=per[x.id]||(per[x.id]={id:x.id,n:0,ms:[],taps:0,miss:0,scroll:0});p.n++;p.ms.push(x.ms);p.taps+=x.taps;p.miss+=x.miss;p.scroll=Math.max(p.scroll,x.scroll);}
@@ -54,11 +56,14 @@ function render(note,nLocal){const per={};let tTaps=0,tMiss=0,tDur=0;
    <div class="row"><button data-a="reload">새로고침</button><button data-a="paste">기록 붙여넣기</button><button data-a="csv">CSV 복사</button></div>
    <div class="st-paste" hidden><textarea placeholder="모바일 「테스트 기록」에서 복사한 내용을 붙여 넣으세요"></textarea><button data-a="add">추가</button></div>
    <h3>화면별 · 평균 체류 순 <small>(누르면 터치 위치)</small></h3><div class="st-list">${scr.map(p=>`<button class="st-scr${heatFor===p.id?' on':''}" data-s="${esc(p.id)}"><span>${esc(nm(p.id))}</span><em>${p.n}회 · 평균 ${sec(p.avg)} · 중앙 ${sec(p.med)} · 터치 ${p.taps}${p.taps?` (빈 곳 ${Math.round(p.miss/p.taps*100)}%)`:''}</em></button>`).join('')||'<p>아직 기록이 없어요. 모바일로 접속해 눌러 보면 쌓여요.</p>'}</div>
+   <h3>사전 질문지 <small>${surveys.length}명</small></h3>${surveys.length?`<button class="st-scr" data-a="svcsv"><span>질문지 CSV 복사</span><em>한 사람당 한 줄 (Q1~Q7)</em></button>`:''}<div class="st-list">${surveys.map(sv=>{const a=svAns(sv);const pid=String(sv.sid).slice(7);const linked=data.filter(d=>d.ev.some(e=>e[2]==='pid'&&e[3]===pid)).length;return `<details class="st-ses"><summary>${esc(sv.start?new Date(sv.start).toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'}):pid)} · ${esc(pid)}${linked?` · 테스트 ${linked}회`:''}</summary><ol>${SVQ.map(q=>`<li>${q} <em>${esc(a[q]||'-')}</em></li>`).join('')}</ol></details>`;}).join('')||'<p>아직 응답이 없어요.</p>'}</div>
    <h3>세션별 흐름</h3><div class="st-list">${rows.map((r,i)=>`<details class="st-ses"><summary>${esc(new Date(r.s.start).toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'}))} · ${r.s.mobile?'모바일':'PC'} · ${sec(r.dur)} · 화면 ${r.v.length} · 터치 ${r.taps}${r.s.who?` · ${esc(r.s.who)}`:''}</summary><ol>${r.v.map(x=>`<li>${esc(nm(x.id))} <em>${sec(x.ms)}${x.taps?` · 터치 ${x.taps}${x.miss?` (빈 곳 ${x.miss})`:''}`:''}</em>${x.typed.length?`<div class="st-typed">${x.typed.map(t=>`✎ ${esc(t)}`).join('<br>')}</div>`:''}</li>`).join('')}</ol></details>`).join('')}</div>`;
   box.onclick=async e=>{const b=e.target.closest('button');if(!b)return;
     if(b.dataset.s){heat(b.dataset.s);render(note,nLocal);return;}
     const a=b.dataset.a;if(a==='reload')load();
     if(a==='key'){const v=box.querySelector('.st-key').value.trim();try{localStorage.setItem('dalz_admin_key',v);}catch(_){}load();}
+    if(a==='svcsv'){const q=v=>`"${String(v??'').replace(/"/g,'""')}"`;const L=[['participant','submitted',...SVQ].join(',')];for(const sv of surveys){const an=svAns(sv);L.push([String(sv.sid).slice(7),sv.start||'',...SVQ.map(k=>an[k]||'')].map(q).join(','));}
+      try{await navigator.clipboard.writeText(L.join('\n'));b.textContent='복사했어요';}catch(_){b.textContent='복사 실패';}return;}
     if(a==='paste'){const p=box.querySelector('.st-paste');p.hidden=!p.hidden;}
     if(a==='add'){const t=box.querySelector('.st-paste textarea').value.trim();if(t){try{const j=JSON.parse(t);pasted.push(...(Array.isArray(j)?j:[j]));load();}catch(_){b.textContent='형식이 달라요';}}}
     if(a==='csv'){const L=['session,start,device,t_ms,screen,type,detail,x,y,content_y,hit'];for(const s of data)for(const ev of s.ev)L.push([s.sid,s.start,s.mobile?'mobile':'pc',...ev.concat(Array(8-ev.length).fill(''))].map(v=>`"${String(v).replace(/"/g,'""')}"`).join(','));

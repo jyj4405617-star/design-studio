@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Dal:Z 사전 질문지</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<script src="config.js?v=2"></script>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:#f7f8fa;color:#0d121c;font-family:Pretendard,-apple-system,system-ui,sans-serif}
+main{max-width:480px;margin:0 auto;padding:28px 20px 120px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.top b{font-size:15px;font-weight:700;letter-spacing:-.2px}
+.top span{font-size:13px;color:#8b95a1}
+h1{font-size:24px;line-height:1.35;margin:18px 0 8px;letter-spacing:-.5px}
+.lead{font-size:14px;line-height:1.6;color:#6b7684;margin:0 0 22px}
+.bar{height:4px;background:#e5e8eb;border-radius:4px;overflow:hidden;margin:10px 0 0}
+.bar i{display:block;height:100%;width:0;background:#0d121c;transition:width .25s}
+.q{background:#fff;border-radius:20px;padding:22px 20px;margin-bottom:12px;scroll-margin-top:20px}
+.q.err{box-shadow:0 0 0 2px #ff427b inset}
+.no{font-size:13px;font-weight:700;color:#00bfae;margin-bottom:6px}
+.t{font-size:17px;font-weight:700;line-height:1.45;letter-spacing:-.3px;margin:0 0 4px}
+.h{font-size:13px;color:#8b95a1;margin:0 0 14px}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opts.wrap{flex-direction:row;flex-wrap:wrap}
+.o{appearance:none;border:1.5px solid #e5e8eb;background:#fff;border-radius:14px;padding:13px 16px;font:inherit;font-size:15px;color:#333d4b;text-align:left;cursor:pointer;transition:all .12s}
+.opts.wrap .o{border-radius:36px;padding:10px 15px}
+.o.on{border-color:#0d121c;background:#0d121c;color:#fff;font-weight:600}
+.scale{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.scale .o{text-align:center;padding:14px 0;font-weight:600}
+.ends{display:flex;justify-content:space-between;font-size:12px;color:#8b95a1;margin-top:8px}
+.inp{width:100%;border:1.5px solid #e5e8eb;border-radius:14px;padding:13px 16px;font:inherit;font-size:15px;color:#0d121c;background:#fff;outline:none;resize:none}
+.inp:focus{border-color:#0d121c}
+.sub{margin-top:12px}
+.sub[hidden]{display:none}
+.sub label{display:block;font-size:13px;color:#6b7684;margin-bottom:6px}
+.cta{position:fixed;left:0;right:0;bottom:0;padding:12px 20px calc(16px + env(safe-area-inset-bottom));background:linear-gradient(rgba(247,248,250,0),#f7f8fa 30%)}
+.cta button{display:block;width:100%;max-width:440px;margin:0 auto;height:56px;border:none;border-radius:16px;background:#0d121c;color:#fff;font:inherit;font-size:17px;font-weight:700;cursor:pointer}
+.cta button:disabled{background:#c5ccd6}
+.cta p{text-align:center;font-size:12px;color:#8b95a1;margin:0 0 8px}
+.done{text-align:center;padding-top:22vh}
+.done .ic{width:64px;height:64px;border-radius:50%;background:#00d9c5;margin:0 auto 20px;display:flex;align-items:center;justify-content:center}
+.done h1{margin-top:0}
+</style>
+</head>
+<body>
+<main id="form">
+  <div class="top"><b>Dal:Z 사용성 테스트</b><span id="cnt">0 / 7</span></div>
+  <div class="bar"><i id="bar"></i></div>
+  <h1>테스트 전에<br>몇 가지만 여쭤볼게요</h1>
+  <p class="lead">7문항, 1분 정도 걸려요. 정답은 없으니 평소 모습 그대로 답해 주세요. 답변은 연구 목적으로만 쓰여요.</p>
+
+  <section class="q" data-q="Q1" data-type="one">
+    <div class="no">Q1</div><p class="t">평소 제로·저당 식품을 얼마나 자주 섭취하시나요?</p><p class="h">하나만 골라 주세요</p>
+    <div class="opts"><button class="o">거의 매일</button><button class="o">주 3~4회</button><button class="o">주 1~2회</button><button class="o">한 달에 1~3회</button><button class="o">거의 먹지 않아요</button></div>
+  </section>
+
+  <section class="q" data-q="Q2" data-type="multi">
+    <div class="no">Q2</div><p class="t">제로·저당 식품을 섭취하는 주된 이유는 무엇인가요?</p><p class="h">해당하는 것을 모두 골라 주세요</p>
+    <div class="opts wrap"><button class="o">체중 관리·다이어트</button><button class="o">혈당 관리</button><button class="o">건강을 위해</button><button class="o">운동·식단 관리</button><button class="o">치아 건강</button><button class="o">맛이 좋아서</button><button class="o">가족·주변 권유</button><button class="o" data-etc>기타</button></div>
+    <div class="sub" hidden><label>기타 이유를 적어 주세요</label><input class="inp" data-etc-input placeholder="예) 피부 관리"></div>
+  </section>
+
+  <section class="q" data-q="Q3" data-type="scale">
+    <div class="no">Q3</div><p class="t">식품을 구매할 때 첨가된 감미료의 종류를 확인하시나요?</p><p class="h">1~5점 중 골라 주세요</p>
+    <div class="scale"><button class="o">1</button><button class="o">2</button><button class="o">3</button><button class="o">4</button><button class="o">5</button></div>
+    <div class="ends"><span>전혀 확인하지 않아요</span><span>항상 확인해요</span></div>
+  </section>
+
+  <section class="q" data-q="Q4" data-type="scale">
+    <div class="no">Q4</div><p class="t">대체감미료의 종류와 특징에 대해 얼마나 알고 계신가요?</p><p class="h">1~5점 중 골라 주세요</p>
+    <div class="scale"><button class="o">1</button><button class="o">2</button><button class="o">3</button><button class="o">4</button><button class="o">5</button></div>
+    <div class="ends"><span>전혀 몰라요</span><span>매우 잘 알아요</span></div>
+  </section>
+
+  <section class="q" data-q="Q5" data-type="one" data-follow="있어요">
+    <div class="no">Q5</div><p class="t">제로·저당 식품 섭취 후 신체적 불편함을 경험한 적이 있나요?</p><p class="h">하나만 골라 주세요</p>
+    <div class="opts"><button class="o">있어요</button><button class="o">없어요</button><button class="o">잘 모르겠어요</button></div>
+    <div class="sub" hidden><label>어떤 불편함이었나요? (선택)</label><input class="inp" data-follow-input placeholder="예) 복통, 더부룩함"></div>
+  </section>
+
+  <section class="q" data-q="Q6" data-type="one" data-follow="있어요">
+    <div class="no">Q6</div><p class="t">식품이나 매장의 감미료 정보를 찾는 데 어려움을 겪은 적이 있나요?</p><p class="h">하나만 골라 주세요</p>
+    <div class="opts"><button class="o">있어요</button><button class="o">없어요</button><button class="o">찾아본 적 없어요</button></div>
+    <div class="sub" hidden><label>어떤 점이 어려웠나요? (선택)</label><input class="inp" data-follow-input placeholder="예) 매장 메뉴에 표기가 없었어요"></div>
+  </section>
+
+  <section class="q" data-q="Q7" data-type="text">
+    <div class="no">Q7</div><p class="t">평소 식품 정보 검색이나 식단 기록을 위해 이용하는 서비스가 있나요?</p><p class="h">서비스 이름을 적어 주세요. 없으면 '없음'이라고 적어 주세요</p>
+    <input class="inp" data-text placeholder="예) 네이버 검색, 인스타그램, 밀리그램">
+  </section>
+</main>
+
+<main id="done" class="done" hidden>
+  <div class="ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+  <h1>답변 고마워요!</h1>
+  <p class="lead">이제 Dal:Z 앱을 자유롭게 써 볼 거예요.<br>진행자가 안내하는 과제를 따라 눌러 주세요.</p>
+</main>
+
+<div class="cta"><p id="hint">모든 문항에 답하면 다음으로 넘어갈 수 있어요</p><button id="go" disabled>제출하고 테스트 시작하기</button></div>
+
+<script>
+(()=>{
+const $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const qs=$$('.q');const go=document.getElementById('go');const hint=document.getElementById('hint');
+let pid='';try{pid=localStorage.getItem('dalz_pid')||'';if(!pid){pid='p'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);localStorage.setItem('dalz_pid',pid);}}catch(e){pid='p'+Date.now().toString(36);}
+const t0=Date.now();
+function answer(q){const type=q.dataset.type;
+  if(type==='text')return q.querySelector('[data-text]').value.trim();
+  const on=$$('.o.on',q).map(b=>b.textContent.trim());
+  if(type==='multi'){const etc=q.querySelector('[data-etc].on');if(etc){const v=q.querySelector('[data-etc-input]').value.trim();const i=on.indexOf('기타');on[i]=v?'기타: '+v:'기타';}return on.join(', ');}
+  let v=on[0]||'';const f=q.querySelector('[data-follow-input]');if(v&&f&&v===q.dataset.follow&&f.value.trim())v+=' / '+f.value.trim();return v;}
+function update(){let n=0;for(const q of qs){if(answer(q)){n++;q.classList.remove('err');}}
+  document.getElementById('cnt').textContent=n+' / '+qs.length;document.getElementById('bar').style.width=(n/qs.length*100)+'%';
+  go.disabled=n<qs.length;hint.textContent=n<qs.length?`${qs.length-n}개 문항이 남았어요`:'준비됐어요!';}
+for(const q of qs){
+  q.addEventListener('click',e=>{const b=e.target.closest('.o');if(!b)return;
+    if(q.dataset.type==='multi')b.classList.toggle('on');else{$$('.o',q).forEach(x=>x.classList.toggle('on',x===b));}
+    const sub=q.querySelector('.sub');
+    if(sub){const show=q.dataset.type==='multi'?!!q.querySelector('[data-etc].on'):b.textContent.trim()===q.dataset.follow;sub.hidden=!show;}
+    update();});
+  q.addEventListener('input',update);}
+// 답하지 않은 문항으로 이동
+document.querySelector('.cta').addEventListener('click',e=>{if(!go.disabled)return;const q=qs.find(q=>!answer(q));if(q){q.classList.add('err');q.scrollIntoView({behavior:'smooth',block:'start'});}});
+
+async function send(rows){const U=window.DALZ_LOG_URL;if(!U)return false;
+  const body=JSON.stringify({sid:'survey-'+pid,meta:{start:new Date(t0).toISOString(),mobile:/Mobi|Android|iPhone/i.test(navigator.userAgent),vw:innerWidth,vh:innerHeight,ph:0,ua:'사전 질문지 · '+navigator.userAgent.slice(0,140)},ev:rows});
+  for(let i=0;i<3;i++){try{const r=await fetch(U,{method:'POST',body,headers:{'Content-Type':'text/plain;charset=utf-8'}});if(r.ok)return true;}catch(e){}await new Promise(r=>setTimeout(r,1200));}
+  try{return navigator.sendBeacon(U,new Blob([body],{type:'text/plain;charset=utf-8'}));}catch(e){return false;}}
+
+let sent=false;
+go.addEventListener('click',async()=>{if(sent){location.href='index.html';return;}if(go.disabled)return;go.disabled=true;go.textContent='보내는 중…';
+  const ms=Date.now()-t0;
+  const rows=qs.map((q,i)=>[i,ms,q.dataset.q,'survey',answer(q)]);
+  try{localStorage.setItem('dalz_survey',JSON.stringify({pid,at:new Date().toISOString(),a:rows.map(r=>[r[2],r[4]])}));}catch(e){}
+  await send(rows);sent=true;
+  document.getElementById('form').hidden=true;document.getElementById('done').hidden=false;scrollTo(0,0);
+  go.disabled=false;go.textContent='테스트 시작하기';hint.textContent='';});
+update();
+})();
+</script>
+</body>
+</html>
