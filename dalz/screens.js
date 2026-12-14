@@ -148,7 +148,7 @@ const noAnim=(c,cry,lb)=>[
 
 /* ---------- onboarding data ---------- */
 const OB4={concern:[[20,286,62,'체지방'],[90,286,50,'혈당'],[149,286,93,'소화·장 건강'],[250,286,107,'스트레스&수면'],[20,329,50,'피부'],[78,329,77,'해당 없음']],
- disease:[[20,436,50,'당뇨'],[78,436,128,'과민성 대장 증후군'],[215,436,98,'페닐케톤뇨증'],[78,479,77,'해당 없음']],special:[[20,646,78,'임신·수유'],[106,646,50,'음주'],[165,646,50,'흡연'],[223,646,77,'해당 없음']]};
+ disease:[[20,436,50,'당뇨'],[78,436,128,'과민성 대장 증후군'],[215,436,98,'페닐케톤뇨증'],[20,479,77,'해당 없음']],special:[[20,646,78,'임신·수유'],[106,646,50,'음주'],[165,646,50,'흡연'],[223,646,77,'해당 없음']]};
 const DISEASES=[['대사·내분비',[['2형 당뇨병','E11'],['1형 당뇨병','E10'],['이상지질혈증 (고지혈증)','E78'],['비만','E66'],['갑상선기능저하증','E03'],['갑상선기능항진증','E05'],['다낭성 난소 증후군','E28.2'],['통풍','M10']]],
  ['심뇌혈관',[['고혈압','I10'],['협심증','I20'],['심근경색','I21'],['심방세동','I48'],['심부전','I50'],['뇌경색 (뇌졸중)','I63']]],
  ['소화기',[['위식도 역류질환','K21'],['만성 위염','K29.5'],['크론병','K50'],['궤양성 대장염','K51'],['지방간','K76.0'],['간경변','K74']]],
@@ -228,7 +228,7 @@ ob3:{img:'s25',name:'OB3 이용 목적',hs:[[14,58,36,36,'back','','뒤로']],
   const p0=this.paint;this.paint=cc=>{p0(cc);sync();};this.paint(c);}},
 ob4:{img:'s26',h:1034,name:'OB4 건강 정보',top:['s26t',62],bot:['s26m',155],hs:[[14,58,36,36,'back','','뒤로'],[325,60,64,32,'go:ob7','','건너뛰기'],[20,785,362,56,()=>go('ob5'),'b','다음']],
  paint(c){c.cnt.querySelectorAll('.chip,.dyn').forEach(e=>e.remove());OB4.concern.forEach(r=>gChip(c.cnt,r,S.concern));if(S.disease.has('해당 없음')&&(S.dx||[]).length)S.dx=[];cover(c.cnt,16,474,250,46,'#fff',6).classList.add('dyn');OB4.disease.forEach(r=>gChip(c.cnt,r,S.disease));OB4.special.forEach(r=>gChip(c.cnt,r,S.special));
-  {const g=el('div','chip g dyn'+((S.dx||[]).length?' on':''),box(20,479,50,35),'기타');g.addEventListener('click',e=>{e.stopPropagation();log('tap','기타 질환 검색');go('disease');});c.cnt.appendChild(g);
+  {const g=el('div','chip g dyn'+((S.dx||[]).length?' on':''),box(321,436,50,35),'기타');g.addEventListener('click',e=>{e.stopPropagation();log('tap','기타 질환 검색');go('disease');});c.cnt.appendChild(g);
    cover(c.cnt,16,518,370,80,'#fff',6).classList.add('dyn');const dx=S.dx||[];if(dx.length){const box2=el('div','ov dyn',Object.assign(box(20,524,362,74),{display:'flex',flexWrap:'wrap',gap:'8px',alignContent:'flex-start',overflow:'hidden',zIndex:8}));
     dx.forEach(d=>{const ch=el('div','',{display:'inline-flex',alignItems:'center',gap:'6px',height:'34px',padding:'0 12px 0 14px',borderRadius:'17px',background:'#0d121c',color:'#fff',fontSize:'14px',fontWeight:600,cursor:'pointer',whiteSpace:'nowrap'},d+'<svg width="10" height="10" viewBox="0 0 10 10"><path d="M1 1l8 8M9 1l-8 8" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg>');ch.addEventListener('click',e=>{e.stopPropagation();S.dx=dx.filter(z=>z!==d);log('chip','기타 질환 해제 '+d);this.paint(c);});box2.appendChild(ch);});c.cnt.appendChild(box2);}}
   let x=20;for(const d of S.drugs){const w=d.length*15+30;const ch=el('div','chip g on dyn',box(x,813,w,35),d+' ✕');ch.addEventListener('click',e=>{e.stopPropagation();S.drugs=S.drugs.filter(z=>z!==d);this.paint(c);});c.cnt.appendChild(ch);x+=w+8;}
