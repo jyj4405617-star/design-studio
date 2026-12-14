@@ -369,7 +369,7 @@ write:{img:'s53',name:'글쓰기',hs:[[14,58,36,36,'back','','뒤로'],[20,690,3
  init(c){this.paint(c);const t=el('input','inp',Object.assign(box(20,225,362,45),{background:'#f2f4f6',borderRadius:'12px',padding:'0 16px',fontSize:'16px'}));t.placeholder='제목을 입력해 주세요';const a=el('textarea','inp',Object.assign(box(20,316,362,129),{background:'#f2f4f6',borderRadius:'12px',padding:'14px 16px',fontSize:'16px',resize:'none',lineHeight:'1.5'}));a.placeholder='먹어본 제품, 매장 정보, 몸의 반응 등을\n자유롭게 남겨주세요';c.cnt.append(t,a);
   hsEl(c.cnt,344,56,48,40,()=>{if(!t.value.trim()){toast('제목을 입력해 주세요');t.focus();return;}log('post',t.value);toast('글을 올렸어요');setTimeout(back,500);},'등록');}},
 village:{img:'s58',h:1493,bg:'#ecdfe6',name:'내 마을',noHome:false,
- hs:[[337,108,50,64,'toast:마을 상점은 곧 열려요','','상점'],[337,203,50,64,'toast:다른 주민의 마을로 놀러 갈 수 있어요','','다른 마을'],[140,112,80,80,'go:info_home'],[170,295,70,70,'go:info_home'],[205,470,70,70,'go:info_home'],[141,1103,120,32,'go:info_home','','매장 정보 더보기']],
+ hs:[[337,108,50,64,'toast:마을 상점은 곧 열려요','','상점'],[337,203,50,64,'toast:다른 주민의 마을로 놀러 갈 수 있어요','','다른 마을'],[140,112,80,80,'go:info_home'],[170,295,70,70,'go:info_home'],[205,470,70,70,'go:info_home'],[14,360,90,90,'toast:제로카페 연남점 — 아래 카드에서 매장 완성도를 볼 수 있어요','','제로카페 핀'],[276,212,70,70,'toast:식당 제로로 — 감미료 정보를 더 모으는 중이에요','','식당 제로로 핀'],[141,1103,120,32,'go:info_home','','매장 정보 더보기']],
  init(c){const b=el('div','hs',Object.assign(box(4,56,40,40),{display:'flex',alignItems:'center',justifyContent:'center'}),'<svg width="22" height="22" viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8" fill="none" stroke="#0d121c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>');b.addEventListener('click',e=>{e.stopPropagation();back();});c.s.appendChild(b);}},
 
 /* mission & quiz */
@@ -493,7 +493,7 @@ const DMORE={
  '사카린나트륨':['syn','Saccharin sodium, E954','가장 오래된 합성 감미료 중 하나예요. 뻥튀기·절임 식품 등에 쓰여요.','쓴맛이나 금속 같은 뒷맛이 날 수 있어요.','설탕의 약 300~500배','열량 없음'],
  '네오탐':['syn','Neotame, E961','아스파탐을 바탕으로 만든 합성 감미료로, 아주 적은 양만으로 단맛을 내요.','쓰는 양이 아주 적어 일반적으로는 걱정이 적지만, 표시사항을 확인하세요.','설탕의 약 7,000~13,000배','열량 없음']};
 const DIMG={'에리스리톨':'L_46260','알룰로스':'L_36069','스테비아':'L_35938','아스파탐':'L_36595'};
-const dictData=n=>{const hide=S._dictNew||S._lock;if(DICT[n]&&!hide)return DICT[n];const m=DMORE[n];if(!m)return DICT[n];const [cat,en,d,w,sw,kc]=m;const k=DCAT[cat];return {img:hide?null:DIMG[n]||null,en,col:k[0],bg:hide?'#f2f4f6':k[1],d,w,f:[['단맛 강도',sw],['칼로리',kc],['분류',k[2]]]};};
+const dictData=n=>{const hide=S._dictNew||(S._lock&&!DIMG[n]);if(DICT[n]&&!hide)return DICT[n];const m=DMORE[n];if(!m)return DICT[n];const [cat,en,d,w,sw,kc]=m;const k=DCAT[cat];return {img:hide?null:DIMG[n]||null,en,col:k[0],bg:hide?'#f2f4f6':k[1],d,w,f:[['단맛 강도',sw],['칼로리',kc],['분류',k[2]]]};};
 function openDict(n,lock=false){S._lock=lock;S.dictName=n;log('tap','사전 '+(lock?'미발견 ':'')+n);go('dict_x');}
 
 const DGRID=[['에리스리톨','자일리톨','소르비톨'],['말티톨','이소말트','만니톨'],['락티톨','폴리글리시톨시럽','알룰로스'],['D-리보오스','D-자일로오스','스테비아'],['감초추출물','글리실리진산이나트륨','토마틴'],['아스파탐','아세설팜칼륨','수크랄로스'],['사카린나트륨','네오탐']];
@@ -505,7 +505,7 @@ function dictNewMode(c){const shp=(n,sz,col)=>`<svg width="${sz}" height="${sz}"
    text(c.cnt,x-1,y-1,110,`<div style="position:relative;width:110px;height:148px;border-radius:17px;background:#f8fafc;box-shadow:0 0 0 2px #fff;overflow:hidden"><div style="position:absolute;left:15px;top:16px;filter:blur(7px)">${shp(n,80,'#cfd6df')}</div><div style="position:absolute;left:0;right:0;top:111px;text-align:center;font-size:15px;color:#9aa4b2;letter-spacing:-.3px">${n}</div></div>`);});
   DGRID.forEach((row,r)=>row.forEach((n,k)=>hsEl(c.cnt,[20,147,274][k],DROWY[r],108,146,()=>openDict(n),n)));}
 const ICON_REF='<svg width="12" height="12" viewBox="0 0 12 12" style="flex:none"><path fill="#0d121c" d="M 6 9.0005 C 6.8285 9.0005 7.5003 9.6723 7.5003 10.5008 C 7.5 11.329 6.8283 12 6 12 C 5.1718 11.9999 4.5 11.329 4.4997 10.5008 C 4.4997 9.6724 5.1716 9.0006 6 9.0005 Z M 11.4686 1.8124 L 7.28 6 L 11.4686 10.1886 L 10.1886 11.4686 L 6 7.28 L 1.8124 11.4686 L 0.5324 10.1886 L 4.72 6 L 0.5324 1.8124 L 1.8124 0.5324 L 6 4.72 L 10.1886 0.5324 L 11.4686 1.8124 Z M 1.5003 4.4997 C 2.3285 4.4999 3.0004 5.1717 3.0005 6 C 3.0005 6.8284 2.3286 7.5001 1.5003 7.5003 C 0.6718 7.5003 0 6.8285 0 6 C 0.0001 5.1716 0.6719 4.4997 1.5003 4.4997 Z M 10.5008 4.4997 C 11.329 4.5 11.9999 5.1718 12 6 C 12 6.8283 11.329 7.5 10.5008 7.5003 C 9.6723 7.5003 9.0005 6.8285 9.0005 6 C 9.0006 5.1716 9.6724 4.4997 10.5008 4.4997 Z M 6 0 C 6.8285 0 7.5003 0.6718 7.5003 1.5003 C 7.5001 2.3286 6.8284 3.0005 6 3.0005 C 5.1717 3.0004 4.4999 2.3285 4.4997 1.5003 C 4.4997 0.6719 5.1716 0.0001 6 0 Z"/></svg>';
-function dictPage(c){const n=S.dictName,d=dictData(n);c.cnt.style.background=d.bg;c.cnt.style.height='1100px';
+function dictPage(c){const n=S.dictName||'알룰로스',d=dictData(n);c.cnt.style.background=d.bg;c.cnt.style.height='1100px';
   if(d.img){const im=el('img','lay',box(101,110,200,200));im.src='assets/'+d.img+'.webp';c.cnt.appendChild(im);animate(im,'TY:0=0C,1.2=-10,2.4=0 R:0=0C,1.2=-4,2.4=0',2.4);}
   else{const g=el('div','lay',Object.assign(box(121,130,160,160),{filter:'blur(11px)'}),`<svg width="160" height="160" viewBox="0 0 24 24"><path d="${SHP[(SW[n]||['','circ'])[1]]}" fill="#cdd5df"/></svg>`);c.cnt.appendChild(g);text(c.cnt,0,312,402,'<div style="text-align:center;font-size:13px;color:#8b95a1">아직 만나지 못한 감미료 주민이에요 · 제보하면 모습을 볼 수 있어요</div>');}
   const card=el('div','ov',Object.assign(box(0,395,402,705),{background:'#fff',borderRadius:'32px 32px 0 0',boxShadow:'0 -10px 30px rgba(0,0,0,.05)',padding:'30px 24px'}),
@@ -576,7 +576,7 @@ SCREENS.ing_sheet={h:800,name:'내 성분 정보 (시트)',init(c){const draw=()
    `<div style="background:#f8fafc;border-radius:16px;padding:16px;margin-top:12px"><div style="font-size:15px;font-weight:700;margin-bottom:8px">건강 정보</div><div style="font-size:14px;color:#4e5968;line-height:1.6">${[...S.disease,...S.concern].join(', ')||'입력한 건강 정보가 없어요'}</div></div>`;c.cnt.appendChild(w);
    if(c.ed){const g=el('div','',{padding:'6px 22px 0'});g.innerHTML='<div style="font-size:13px;color:#6b7684;margin:14px 0 10px">감미료를 누를 때마다 <b style="color:#00b8ab">관심</b> → <b style="color:#ff427b">회피</b> → 선택 안 함 순서로 바뀌어요</div>'+SWN.map(n=>{const st=S.prefer.has(n)?'p':S.avoid.has(n)?'a':'';return `<span data-n="${n}" style="display:inline-flex;align-items:center;gap:4px;height:32px;padding:0 11px;margin:0 6px 7px 0;border-radius:16px;font-size:13.5px;font-weight:600;cursor:pointer;border:1.3px solid ${st==='p'?'#00b8ab':st==='a'?'#ff427b':'#d5dbe3'};background:${st==='p'?'#e3faf7':st==='a'?'#ffeef3':'#fff'};color:${st==='p'?'#00897f':st==='a'?'#e0245e':'#4e5968'}">${st==='p'?'♥ ':st==='a'?'✕ ':''}${n}</span>`;}).join('');
      g.addEventListener('click',e=>{const t=e.target.closest('[data-n]');if(!t)return;e.stopPropagation();const n=t.dataset.n;if(S.prefer.has(n)){S.prefer.delete(n);S.avoid.add(n);}else if(S.avoid.has(n)){S.avoid.delete(n);}else S.prefer.add(n);log('tap','성분 수정 '+n);draw();});c.cnt.appendChild(g);}
-   const hh=c.cnt.scrollHeight;const bt=btnLabel(c.cnt,20,0,362,54,c.ed?'저장하기':'성분 정보 수정하기',true,()=>{if(c.ed){toast('성분 정보를 저장했어요');townProf='';}c.ed=!c.ed;draw();});bt.style.position='relative';bt.style.top='';bt.style.left='';bt.style.margin='20px 20px 30px';c.cnt.style.height='auto';c.sh.style.height=Math.min(c.cnt.scrollHeight+4,PH-24)+'px';};draw();}};
+   const hh=c.cnt.scrollHeight;const bt=btnLabel(c.cnt,20,0,362,54,c.ed?'저장하기':'성분 정보 수정하기',true,()=>{if(c.ed){toast('성분 정보를 저장했어요');townProf='';}c.ed=!c.ed;draw();});bt.style.position='relative';bt.style.top='';bt.style.left='';bt.style.margin='20px 20px 30px';c.cnt.style.height='auto';if(c.sh)c.sh.style.height=Math.min(c.cnt.scrollHeight+4,PH-24)+'px';};draw();}};
 
 SCREENS.ob0b={img:'s30',name:'OB0-B 시작 (캐릭터 여러 개)',dur:2.4,noHome:true,
  anim:SCREENS.cover.anim.filter(a=>!(a.k==='star'&&a.b[1]<200)).map(a=>a.k==='img'?Object.assign({},a,{src:{L_31306:'L_32601',L_31332:'L_32628',L_31392:'L_32689'}[a.src]||a.src}):a),
@@ -622,16 +622,18 @@ const BADGES={
 function badgeInfo(k,prog){S._badge=k;S._badgeProg=prog||'';log('tap','뱃지 상세 '+k+(prog?' '+prog:''));sheet('badge_sheet');}
 
 /* ---------- TA 패널: 화면 바로가기 (검토용) ---------- */
+function gShow(id){S._guided.add(id);tab(id);setTimeout(()=>{if(cur()&&cur().id===id)coach(id,0);},id==='map3d'?1600:450);}
 const REVIEW=[
- ['온보딩',[['ob0b'],['ob1'],['ob2'],['year','출생년도 시트',()=>{tab('ob2');setTimeout(()=>sheet('year'),380);}],['ob3'],['ob4'],['drug'],['ob5'],['ob6'],['ob7']]],
+ ['온보딩',[['ob0','시작 · 앱 사용 가이드 버튼'],['guide','앱 사용 가이드 (스토리텔링)'],['ob0b'],['ob1'],['ob2'],['year','출생년도 시트',()=>{tab('ob2');setTimeout(()=>sheet('year'),380);}],['ob3'],['ob4'],['drug'],['ob5'],['ob6'],['ob7']]],
  ['지도·매장',[['map3d'],['map2d'],['store'],['info_home'],['info_menu'],['info_review'],['info_photo'],['info_info']]],
  ['제보',[['rp_menu'],['rp_menu_mfg','메뉴 선택 · 매장 제조'],['rp_menu_pkg','메뉴 선택 · 완제품'],['rp_a'],['sw_a','감미료 선택 시트',()=>{tab('rp_a');setTimeout(()=>sheet('sw_a'),380);}],['rp_b'],['rp_confirm'],['rp_done']]],
  ['제품',[['prod_home'],['prod_typing'],['prod_search'],['prod_detail'],['prod_sheet']]],
- ['감미료 사전',[['dict'],['dict_ery'],['dict_x','사전 · 알룰로스',()=>{tab('dict');setTimeout(()=>openDict('알룰로스'),50);}],['dict_x2','사전 · 스테비아',()=>{tab('dict');setTimeout(()=>openDict('스테비아'),50);}],['dict_x3','사전 · 아스파탐',()=>{tab('dict');setTimeout(()=>openDict('아스파탐'),50);}]]],
+ ['감미료 사전',[['dict'],['dict_ery'],['dict_lock','사전 · 미발견 감미료 (자일리톨)',()=>{tab('dict');setTimeout(()=>openDict('자일리톨',true),50);}],['dict_x','사전 · 알룰로스',()=>{tab('dict');setTimeout(()=>openDict('알룰로스'),50);}],['dict_x2','사전 · 스테비아',()=>{tab('dict');setTimeout(()=>openDict('스테비아'),50);}],['dict_x3','사전 · 아스파탐',()=>{tab('dict');setTimeout(()=>openDict('아스파탐'),50);}]]],
  ['커뮤니티',[['comm'],['post'],['prof1','프로필 시트 · 달지 주민',()=>{tab('comm');setTimeout(()=>sheet('prof1'),380);}],['prof2','프로필 시트 · 제로러버',()=>{tab('comm');setTimeout(()=>sheet('prof2'),380);}],['write'],['village']]],
  ['미션·퀴즈',[['mission'],['q1'],['q1ok'],['q1no'],['q2'],['q2ok'],['q2no'],['q3'],['q3ok'],['q3no'],['points']]],
  ['뱃지',[['badges'],['badge_sheet','뱃지 상세 시트',()=>{tab('badges');setTimeout(()=>badgeInfo('first'),380);}],['p48','획득 팝업 · 첫 제보',()=>{tab('rp_done');setTimeout(()=>popup('p48'),380);}],['p47','획득 팝업 · 동네 지킴이',()=>{tab('mission');setTimeout(()=>popup('p47'),380);}],['p49','획득 팝업 · 퀴즈 박사',()=>{tab('q3ok');setTimeout(()=>popup('p49'),380);}],['p50','획득 팝업 · 단맛 탐정',()=>{tab('my_record');setTimeout(()=>popup('p50'),380);}]]],
- ['기록·내 정보',[['my_record'],['my_report'],['record_view'],['record_new'],['my_edit']]],
+ ['기록·내 정보',[['my_record'],['ing_sheet','내 성분 정보 시트',()=>{tab('my_record');setTimeout(()=>sheet('ing_sheet'),380);}],['my_report'],['record_view'],['record_new','기록하기 (매장→메뉴→감미료)'],['my_edit']]],
+ ['첫 방문 가이드',[['g_map','지도 가이드',()=>gShow('map3d')],['g_prod','제품 가이드',()=>gShow('prod_home')],['g_comm','커뮤니티 가이드',()=>gShow('comm')],['g_rec','기록 가이드',()=>gShow('my_record')]]],
 ];
 let REVIEWED=new Set();try{REVIEWED=new Set(JSON.parse(localStorage.getItem('dalz.reviewed')||'[]'));}catch(e){}
 let navCur='',navLock=0;
