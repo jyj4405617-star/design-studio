@@ -273,9 +273,9 @@ drug:{img:'s32',name:'OB4 약물 검색',noHome:true,
   [[71,124,43,'메트'],[120,124,54,'삭센다'],[180,124,43,'위고'],[229,124,43,'타이']].forEach(([x,y,w,n])=>hsEl(c.cnt,x,y,w,28,()=>{i.value=n;draw();i.focus();},'최근 '+n));
   hsEl(c.cnt,14,64,38,40,'back','뒤로');cover(c.cnt,348,72,44,22,'#fff');text(c.cnt,330,71,74,'<div style="text-align:center;font-size:17px;font-weight:600;color:#0d121c">완료</div>');hsEl(c.cnt,330,64,66,40,()=>{log('select','복용 약='+(S.drugs.join('/')||'없음'));back();},'완료');draw();}},
 ob5:{img:'s27',h:1068,name:'OB5 회피 성분',top:['s26t',62],bot:['s27m',155],hs:[[14,58,36,36,'back','','뒤로'],[88,736,228,32,()=>{log('select','회피 성분=나중에 정할래요');go('ob6');},'b','나중에 정할래요'],[325,60,64,32,'go:ob7','','건너뛰기'],[20,785,362,56,()=>go('ob6'),'b','다음']],
- paint(c){c.cnt.querySelectorAll('.chip,.dyn').forEach(e=>e.remove());if(!S.disease.has('과민성 대장 증후군')){cover(c.cnt,18,255,366,72).classList.add('dyn');}OB5R.forEach(r=>sChip(c.cnt,r,S.avoid,()=>{S.prefer.delete(r[3]);refresh();}));
+ paint(c){c.cnt.querySelectorAll('.chip,.dyn').forEach(e=>e.remove());const off=c._off||0;OB5R.forEach(r=>sChip(c.cnt,[r[0],r[1]-off,r[2],r[3]],S.avoid,()=>{S.prefer.delete(r[3]);refresh();}));
   if(c.fb){c.fb.querySelectorAll('.dyn').forEach(e=>e.remove());if(S.avoid.size){const w=el('div','dyn',{position:'absolute',left:'40px',top:'14px',width:'322px',height:'40px',background:'#fff',zIndex:30});c.fb.appendChild(w);}}},
- init(c){this.paint(c);catInfo(c,[[77,344,'polyol'],[64,532,'rare'],[94,634,'natural'],[94,779,'synthetic']]);}},
+ init(c){const note=S.disease.has('과민성 대장 증후군');c._off=note?0:73;if(!note){const b=c.cnt.querySelector('img.base');if(b)b.src='assets/s27b.webp';c.cnt.style.height=(1068-73)+'px';}this.paint(c);const o=c._off;catInfo(c,[[77,344-o,'polyol'],[64,532-o,'rare'],[94,634-o,'natural'],[94,779-o,'synthetic']]);}},
 ob6:{img:'s28',h:995,name:'OB6 관심 성분',top:['s26t',62],bot:['s28m',155],hs:[[14,58,36,36,'back','','뒤로'],[325,60,64,32,'go:ob7','','건너뛰기'],[20,785,362,56,()=>go('ob7'),'b','다음']],
  paint(c){c.cnt.querySelectorAll('.chip').forEach(e=>e.remove());OB6R.forEach(r=>sChip(c.cnt,r,S.prefer,()=>{if(S.avoid.has(r[3])&&S.prefer.has(r[3])){S.prefer.delete(r[3]);toast('회피 성분으로 고른 감미료예요');}refresh();}));},
  init(c){this.paint(c);}},
