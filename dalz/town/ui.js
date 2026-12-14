@@ -57,13 +57,14 @@ export function createUI(root,{town3d,data,matches,state,colorFor,byId}){
  // ── chips: 대체당 ▾ (dropdown) · 내 기준 · categories
  const swBtn=h('button',{class:'chip sw-btn',type:'button','aria-haspopup':'true','aria-expanded':'false',onclick:()=>toggleSwMenu()},'대체당',icon('caret'));
  const mineBtn=h('button',{class:'chip mine',type:'button','aria-pressed':String(state.mine),onclick:()=>setMine(!state.mine,true)},'내 기준');
- const chips=h('div',{class:'chips',role:'toolbar','aria-label':'업종'},mineBtn,...CHIPS.map(([id,label])=>
+ const chips=h('div',{class:'chips',role:'toolbar','aria-label':'업종'},...CHIPS.map(([id,label])=>
   h('button',{class:'chip',type:'button','data-id':id,'aria-pressed':String(state.category===id),onclick:()=>setCategory(id)},label)));
  let openGroup=null;
  const checkBox=()=>h('span',{class:'box'},icon('check'));
  const allBtn=h('button',{class:'sw-all',type:'button',role:'checkbox','aria-checked':'false',onclick:()=>{
   const all=ALL_SW.every(id=>state.sweeteners.includes(id));state.sweeteners=all?[]:[...ALL_SW];state.mine=true;applySweeteners(true);}},checkBox(),h('span',{},'전체 선택'));
- const swMenu=h('div',{class:'sw-menu',hidden:true,role:'group','aria-label':'대체당'},allBtn,...SWEETENER_GROUPS.map(g=>{
+ const resetBtn=h('button',{class:'sw-reset',type:'button',onclick:()=>{setMine(true,true);toggleSwMenu(false);}},h('span',{class:'rs-ico',html:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>'}),h('span',{},'내 기준으로 초기화'));
+ const swMenu=h('div',{class:'sw-menu',hidden:true,role:'group','aria-label':'대체당'},resetBtn,allBtn,...SWEETENER_GROUPS.map(g=>{
   const head=h('button',{class:'sw-group',type:'button','aria-expanded':'false',onclick:()=>{openGroup=openGroup===g.id?null:g.id;syncSwMenu();}},
    h('i',{class:'gdot',style:`background:${g.color}`}),h('span',{},g.name),icon('caret'));
   const list=h('div',{class:'sw-items',hidden:true},...g.items.map(([id,name])=>h('button',{class:'sw-item',type:'button',role:'checkbox','data-id':id,'aria-checked':'false',onclick:()=>toggleSweetener(id)},checkBox(),h('span',{class:'sw-shape',style:`color:${g.color}`,html:shapeSVG(id)}),h('span',{},name))));
@@ -80,9 +81,10 @@ export function createUI(root,{town3d,data,matches,state,colorFor,byId}){
  const viewBtn=h('button',{class:'view-btn',type:'button','aria-label':'2D 보기','aria-pressed':'false',onclick:()=>{
   town3d.setView(town3d.view==='3d'?'2d':'3d');viewBtn.setAttribute('aria-pressed',String(town3d.view==='2d'));}},'2D');
 
+ const locBtn=h('button',{class:'loc-btn',type:'button','aria-label':'내 위치',onclick:()=>{closeSheet();town3d.focusMe?.();}},h('span',{html:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="2.6" fill="currentColor" stroke="none"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3"/></svg>'}));
  const top=h('div',{class:'top'},search,results);
  const chipRow=h('div',{class:'chip-row'},swBtn,chips);
- const filters=h('div',{class:'filters'},chipRow,swMenu,viewBtn);
+ const filters=h('div',{class:'filters'},chipRow,swMenu,viewBtn,locBtn);
 
  // ── store sheet ("새로운 기록"): half (top 491) ↔ full (top 113, under the search bar)
  const backdrop=h('div',{class:'backdrop',onclick:()=>setSheet('half')});
@@ -146,12 +148,13 @@ export function createUI(root,{town3d,data,matches,state,colorFor,byId}){
  // ── search
  input.addEventListener('input',()=>{
   const q=input.value.trim().toLowerCase();results.replaceChildren();if(!q){results.hidden=true;return;}
-  const hits=data.businesses.filter(b=>{if(state.isAvoided?.(b))return false;const k=know(b);return [b.name,b.branchName,b.address?.road,CATEGORY[b.category],...k.sweeteners.map(s=>SWEETENERS[s].name)].filter(Boolean).join(' ').toLowerCase().includes(q);}).slice(0,8);
-  results.append(...(hits.length?hits.map(b=>{const k=know(b);return h('button',{type:'button',role:'option',onclick:()=>{results.hidden=true;input.value='';input.blur();if(!(window.__zbOpen&&window.__zbOpen(b.id)))openStore(b.id);}},
+  const hits=data.businesses.filter(b=>{if(state.isAvoided?.(b))return false;const k=know(b);return [b.name,b.branchName,b.address?.road,CATEGORY[b.category],...k.sweeteners.map(s=>SWEETENERS[s].name),...(data.products||[]).filter(p=>p.businessId===b.id).map(p=>p.name)].filter(Boolean).join(' ').toLowerCase().includes(q);}).slice(0,8);
+  results.append(h('p',{class:'r-head'},hits.length?`매장 위치 ${hits.length}곳`:'매장 위치'),...(hits.length?hits.map(b=>{const k=know(b);return h('button',{type:'button',role:'option',onclick:()=>{results.hidden=true;input.value='';input.blur();if(!(window.__zbOpen&&window.__zbOpen(b.id)))openStore(b.id);}},
    h('span',{class:'r-name'},b.name),h('span',{class:'r-meta'},CATEGORY[b.category],' · ',b.address?.road?.replace('서울특별시 마포구 ','')||''),
    h('span',{class:'r-dots'},...k.sweeteners.map(s=>h('i',{class:'gdot',style:`background:${SWEETENERS[s].color}`,title:SWEETENERS[s].name}))));})
-   :[h('p',{class:'empty'},'검색 결과가 없어요')]));
-  results.hidden=false;toggleSwMenu(false);
+   :[h('p',{class:'empty'},'근처 매장에서는 찾지 못했어요')]),
+   h('a',{class:'to-prod',href:'./product.html?search='+encodeURIComponent(input.value.trim())},h('span',{},`‘${input.value.trim()}’ 제품 페이지에서 찾아보기`),h('span',{class:'arr'},'›')));
+  toggleSwMenu(false);results.hidden=false;
  });
 
  town3d.onPick=id=>{if(id==null){if(sheetState!=='closed')closeSheet();return;}const b=byBuilding.get(id);if(!b)return;

@@ -110,6 +110,8 @@ body.mobile.admin #device{display:none}body.mobile.admin #stage{align-items:stre
 .heatdot{position:absolute;width:18px;height:18px;border-radius:50%;background:rgba(255,66,123,.45);box-shadow:0 0 0 1.5px rgba(255,66,123,.9);z-index:50;pointer-events:none}
 .heatdot.miss{background:rgba(0,140,255,.4);box-shadow:0 0 0 1.5px rgba(0,120,255,.9)}
 @keyframes pfIn{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+@keyframes gFloat{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-14px) rotate(-5deg)}}@keyframes gAura{0%,100%{transform:scale(1);opacity:.75}50%{transform:scale(1.1);opacity:1}}@keyframes gShadow{0%,100%{transform:scaleX(1);opacity:1}50%{transform:scaleX(.82);opacity:.6}}@keyframes gInR{from{transform:translateX(60px);opacity:0}to{transform:none;opacity:1}}@keyframes gInL{from{transform:translateX(-60px);opacity:0}to{transform:none;opacity:1}}@keyframes gOutL{to{transform:translateX(-60px);opacity:0}}@keyframes gOutR{to{transform:translateX(60px);opacity:0}}@keyframes tipIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+@keyframes hintBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
 </style>
 </head>
 <body>
@@ -127,9 +129,9 @@ body.mobile.admin #device{display:none}body.mobile.admin #stage{align-items:stre
 </aside></div>
 <script src="config.js?v=2"></script>
 <script src="tabicons.js"></script>
-<script src="engine.js"></script>
+<script src="engine.js?v=1215"></script>
 <script src="track.js?v=4"></script>
-<script src="screens.js"></script>
+<script src="screens.js?v=1215"></script>
 <script src="stats.js?v=4"></script>
 <script src="townpal.js?v=2"></script>
 </body>

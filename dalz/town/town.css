@@ -56,7 +56,7 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
 .sw-item{gap:6px;padding:0 20px;font-size:12px;line-height:1.6}
 .box{width:21px;height:21px;flex:none;border-radius:50%;border:1px solid rgba(105,117,134,.3);display:grid;place-items:center;color:transparent}
 .box .ico{width:13px;height:13px}
-.sw-item[aria-checked=true] .box,.sw-all[aria-checked=true] .box{background:var(--pink);border-color:var(--pink);color:#fff}
+.sw-item[aria-checked=true] .box,.sw-all[aria-checked=true] .box{background:#0D121C;border-color:#0D121C;color:#fff}
 /* 2D button (1:6498): 41 px circle at right 12, top 171 */
 .view-btn{position:absolute;right:12px;top:52px;width:41px;height:41px;border:0;border-radius:50%;background:rgba(255,255,255,.8);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:var(--black);font-size:14px;transition:background .2s,color .2s}
 .view-btn[aria-pressed=true]{background:var(--pink);color:#fff}
@@ -188,3 +188,12 @@ body.map-only #phone{position:fixed;inset:0;width:auto;height:auto;border-radius
 .mode-hint.show{opacity:1;transform:translate(-50%,0)}
 @media (prefers-reduced-motion:reduce){.sheet,.backdrop,.toast,.nav,.filters{transition:none!important}}
 .sw-shape{width:12px;height:12px;flex:none;display:grid}.sw-shape svg{width:100%;height:100%}
+
+/* 1215 */
+.sw-reset{display:flex;align-items:center;gap:8px;width:100%;border:0;border-radius:10px;background:#0D121C;color:#fff;font-size:14px;font-weight:600;padding:9px 10px;letter-spacing:-.2px}
+.sw-reset .rs-ico{display:grid;place-items:center}
+.loc-btn{position:absolute;right:12px;top:103px;width:41px;height:41px;border:0;border-radius:50%;background:rgba(255,255,255,.8);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#0D121C;display:grid;place-items:center;box-shadow:0 2px 10px rgba(13,18,28,.08)}
+.loc-btn:active{transform:scale(.94)}
+.results .r-head{margin:6px 12px 4px;font-size:12px;font-weight:600;color:var(--sub)}
+.results .to-prod{display:flex;align-items:center;justify-content:space-between;margin:6px 4px 4px;padding:13px 14px;border-radius:14px;background:#0D121C;color:#fff;font-size:14px;font-weight:600;text-decoration:none;letter-spacing:-.2px;position:sticky;bottom:0;z-index:2;box-shadow:0 -8px 14px #fff}
+.results .to-prod .arr{font-size:18px;line-height:1}

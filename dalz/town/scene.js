@@ -96,10 +96,12 @@ function applyGlow(model,e){
 export function createTown(container,{town,matches,trees=[],colorFor,pinColorFor=colorFor,emphasisFor=()=>0,completenessFor=()=>0,labelFor=()=>'',flat=false}){
  const HALF=town.metadata.half,[lng0,lat0]=town.metadata.origin,[kx,ky]=town.metadata.metersPerDegree;
  const local=([lng,lat])=>new THREE.Vector3((lng-lng0)*kx,0,-(lat-lat0)*ky);
+ // 매장 정면(+Z)이 기본 시점(남동쪽 위) 카메라를 보도록: 같은 땅 모양을 유지하는 두 방향(θ, θ+π) 중 카메라 쪽을 고름
+ const faceCamera=a=>{const cam=.42,d=x=>Math.abs(Math.atan2(Math.sin(x-cam),Math.cos(x-cam)));return d(a)<=d(a+Math.PI)?a:a+Math.PI;};
 
  // ── renderer / scene / camera
  const renderer=new THREE.WebGLRenderer({antialias:false,powerPreference:'high-performance'});
- renderer.setPixelRatio(Math.min(devicePixelRatio,LITE?1.5:2));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.VSMShadowMap; // VSM = blurrable, very soft shadow edges
+ renderer.setPixelRatio(Math.min(devicePixelRatio,LITE?2:2.75));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.VSMShadowMap; // VSM = blurrable, very soft shadow edges
  renderer.toneMapping=THREE.NeutralToneMapping;renderer.toneMappingExposure=LOOK.exposure;renderer.outputColorSpace=THREE.SRGBColorSpace;
  container.append(renderer.domElement);
  const scene=new THREE.Scene();scene.background=new THREE.Color(LOOK.background); // no fog: keeps the map crisp
@@ -161,7 +163,7 @@ export function createTown(container,{town,matches,trees=[],colorFor,pinColorFor
   // roof emblem: same scale on every axis (never stretched by the footprint), a little larger than the house
   const em=model.userData.emblem,k=LOOK.emblemScale*Math.min(sx,sz);
   model.traverse(o=>{if(o.isMesh){o.castShadow=o.receiveShadow=true;}});glossy(model);
-  const root=new THREE.Group();root.add(model);root.rotation.y=building.fit.angle;root.position.copy(local(building.fit.coordinates));root.userData.buildingId=building.id;
+  const root=new THREE.Group();root.add(model);root.rotation.y=faceCamera(building.fit.angle);root.position.copy(local(building.fit.coordinates));root.userData.buildingId=building.id;
   applyGlow(model,e0);
   scene.add(root);
   const white=colorFor(building).toUpperCase()==='#FFFFFF',shop={root,model,building,em,k,emH,bodyH:size.y,sx,sz,sy0:sy,white,uniform,c};
@@ -278,7 +280,7 @@ export function createTown(container,{town,matches,trees=[],colorFor,pinColorFor
  const composer=new EffectComposer(renderer,target);composer.addPass(new RenderPass(scene,camera));
  const gtao=new GTAOPass(scene,camera,1,1);gtao.updateGtaoMaterial({radius:6,distanceExponent:1.4,thickness:2,scale:1.1,samples:12});gtao.updatePdMaterial({lumaPhi:10,depthPhi:2,normalPhi:3,radius:8,rings:2,samples:16});gtao.blendIntensity=1;if(!LITE)composer.addPass(gtao);
  // AO must not see the see-through fog layers as solid surfaces: hide them while AO renders.
- const gtaoRender=gtao.render.bind(gtao);gtao.render=(...args)=>{const v=fogLayers.visible;fogLayers.visible=false;gtaoRender(...args);fogLayers.visible=v;};
+ const gtaoRender=gtao.render.bind(gtao);gtao.render=(...args)=>{const v=fogLayers.visible;fogLayers.visible=false;const rv=meRing?meRing.visible:false;if(meRing)meRing.visible=false;gtaoRender(...args);fogLayers.visible=v;if(meRing)meRing.visible=rv;};
  const tiltH=new ShaderPass(TiltShift),tiltV=new ShaderPass(TiltShift);tiltH.uniforms.direction.value.set(1,0);tiltV.uniforms.direction.value.set(0,1);
  const overlayPass=new RenderPass(overlay,camera);overlayPass.clear=false;overlayPass.clearDepth=true;composer.addPass(overlayPass);
  if(LOOK.tiltShift>0){composer.addPass(tiltH);composer.addPass(tiltV);}composer.addPass(new OutputPass());
@@ -334,6 +336,7 @@ export function createTown(container,{town,matches,trees=[],colorFor,pinColorFor
    // drifting fog: redraw ~20×/s when nothing else moves (keeps the GPU calm)
    if(FOG.drift&&now-fogTick>50){fogTick=now;fogUniforms.time.value=now/1000;dirty=Math.max(dirty,1);}
   }
+  animateMe(now);
   if(dirty<=0)return;dirty--;
   const dist=camera.position.distanceTo(controls.target);
   sun.target.position.copy(controls.target);sun.position.copy(controls.target).addScaledVector(SUN_DIR,260);
@@ -374,6 +377,23 @@ export function createTown(container,{town,matches,trees=[],colorFor,pinColorFor
  renderer.domElement.addEventListener('pointerdown',e=>{down={x:e.clientX,y:e.clientY,t:performance.now()};});
  renderer.domElement.addEventListener('pointerup',e=>{if(!down)return;const moved=Math.hypot(e.clientX-down.x,e.clientY-down.y);if(moved<6&&performance.now()-down.t<500)api.onPick?.(pick(e.clientX,e.clientY));down=null;});
 
+ // ── 내 위치: 프로필 감미료 캐릭터가 둥둥 떠 있음 (3D 지도 = 3D 모델 렌더, 2D 지도 = 2D 캐릭터)
+ const ME_POS=local([126.92388,37.56255]);let me=null,meRing=null,meTex={},meTick=0;
+ function ringTexture(){const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d');
+  const gr=g.createRadialGradient(128,128,20,128,128,128);gr.addColorStop(0,'rgba(255,66,123,.55)');gr.addColorStop(.55,'rgba(255,66,123,.22)');gr.addColorStop(1,'rgba(255,66,123,0)');g.fillStyle=gr;g.fillRect(0,0,256,256);
+  g.beginPath();g.arc(128,128,46,0,Math.PI*2);g.lineWidth=10;g.strokeStyle='rgba(255,255,255,.95)';g.stroke();g.beginPath();g.arc(128,128,38,0,Math.PI*2);g.fillStyle='rgba(255,66,123,.95)';g.fill();
+  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t;}
+ function setMe({img3d,img2d}){const L=new THREE.TextureLoader();let n=0;const done=()=>{if(++n<2)return;
+   if(!me){me=new THREE.Sprite(new THREE.SpriteMaterial({map:meTex['3d'],transparent:true,toneMapped:false,depthWrite:false}));me.center.set(.5,0);me.renderOrder=40;overlay.add(me);
+    meRing=new THREE.Mesh(new THREE.CircleGeometry(1,48),new THREE.MeshBasicMaterial({map:ringTexture(),transparent:true,depthWrite:false,toneMapped:false}));meRing.rotation.x=-Math.PI/2;meRing.position.copy(ME_POS).setY(.12);meRing.renderOrder=39;scene.add(meRing);}
+   syncMe();dirty=6;};
+  for(const [k,u] of [['3d',img3d],['2d',img2d]])L.load(u,t=>{t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=renderer.capabilities.getMaxAnisotropy();t.generateMipmaps=true;meTex[k]=t;done();},undefined,()=>done());}
+ function syncMe(){if(!me)return;const t=is2D?meTex['2d']||meTex['3d']:meTex['3d'];if(me.material.map!==t){me.material.map=t;me.material.needsUpdate=true;}}
+ function animateMe(now){if(!me)return;const t=now/1000,dist=camera.position.distanceTo(controls.target);
+  const k=THREE.MathUtils.clamp(dist/160,.55,2.6)*(is2D?1.15:1),img=me.material.map&&me.material.map.image,ar=img?img.height/img.width:1;
+  me.scale.set(9*k,9*k*ar,1);me.material.rotation=Math.sin(t*1.6)*.06;
+  me.position.copy(ME_POS).setY((is2D?2:3.2)*k+Math.sin(t*2.2)*.9*k);meRing.scale.setScalar(5.2*k*(1+.08*Math.sin(t*2.2)));
+  if(now-meTick>45){meTick=now;dirty=Math.max(dirty,1);}}
  const api={
   renderer,scene,camera,controls,shops,LOOK,
   onPick:null,
@@ -389,7 +409,7 @@ export function createTown(container,{town,matches,trees=[],colorFor,pinColorFor
   },
   clearFocus(){selected=null;viewShiftGoal=0;focusGoal={y:.52,band:.2};dirty=6;},
   setSheetShift(sheetPx,topPx=0){if(selected)viewShiftGoal=Math.max(0,(sheetPx-topPx)/2);},
-  setView(mode){is2D=mode==='2d';const s=new THREE.Spherical().setFromVector3(camera.position.clone().sub(controls.target));
+  setView(mode){is2D=mode==='2d';syncMe();const s=new THREE.Spherical().setFromVector3(camera.position.clone().sub(controls.target));
    controls.maxPolarAngle=flat?1.48:is2D?.06:1.08;
    // 2D pulls back to show the whole neighbourhood; going back to 3D returns to the previous distance.
    if(is2D)radius3D=s.radius;const distance=is2D?THREE.MathUtils.clamp(s.radius*1.8,320,560):(radius3D??s.radius);
@@ -397,6 +417,13 @@ export function createTown(container,{town,matches,trees=[],colorFor,pinColorFor
    if(pinStyle==='figma')shops.forEach((sh,id)=>{if(sh.pin)setPin(id,sh.pin.userData.color);});dirty=6;}, // 2D uses the round pin
   saveStartView,
   resetStartView(){localStorage.removeItem('zeroTown.startView');},
+  setMe,
+  focusMe(){selected=null;viewShiftGoal=0;focusGoal={y:.52,band:.2};const s=new THREE.Spherical().setFromVector3(camera.position.clone().sub(controls.target));flyTo({target:ME_POS.clone(),distance:is2D?340:130,polar:is2D?.04:.78,azimuth:is2D?0:s.theta},800);},
+  /** 매장 정면이 보이게: 건물 앞쪽(+Z를 건물 각도만큼 돌린 방향)에서 살짝 비스듬히 */
+  focusFront(id,{sheetPx=0,topPx=0,turn=0}={}){const s=shops.get(id);if(!s)return;selected=id;
+   const distance=THREE.MathUtils.clamp(s.height*2.2+34,46,92);viewShiftGoal=Math.max(0,(sheetPx-topPx)/2);
+   flyTo({target:s.root.position.clone().setY(s.height*.48),distance,polar:.98,azimuth:s.root.rotation.y+turn},900);focusGoal.band=.1;dirty=10;},
+  buildingAngle(id){const s=shops.get(id);return s?s.root.rotation.y:null;},
   recenter(){selected=null;viewShiftGoal=0;focusGoal={y:.52,band:.2};flyTo({...START,polar:is2D?.04:START.polar});},
   get view(){return is2D?'2d':'3d';},
   screenOfBuilding(id){const s=shops.get(id);return s?screenOf(tmp.copy(s.root.position).setY(s.height)):null;},

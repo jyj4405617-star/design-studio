@@ -1,10 +1,10 @@
 // ZERO MAP · town prototype entry.
 // Real locations (SEMAS stores, real footprints/roads); sweetener info is the
 // existing seeded demo overlay and is always labelled as 데모 데이터.
-import {createTown} from './scene.js';
+import {createTown} from './scene.js?v=5';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {SHOP_MODEL_FILES,prepareShopTemplate,setShopTemplate} from '../real/models.js';
-import {createUI} from './ui.js';
+import {createUI} from './ui.js?v=5';
 import {PIN_STYLES,PIN_STYLE_NAMES} from './pins.js';
 import {SWEETENERS,businessColor,decorateBusiness,zeroSpecialtyVerified,LIGHT_TINT} from '../domain/knowledge.js';
 import {createMockInformation} from '../domain/mock-information.js';
@@ -91,6 +91,12 @@ try{
  {const pick0=town3d.onPick;const toApp=()=>{try{if(parent!==window&&typeof parent.go==='function'){parent.log&&parent.log('tap','지도 → 제로베이커리 연남점');parent.go('store');return true;}}catch(e){}return false;};
   town3d.onPick=id=>{const b=id!=null&&matches.buildings.find(x=>x.id===id);if(b&&b.businessIds.includes(ZB)&&toApp())return;pick0(id);};
   window.__zbOpen=bid=>bid===ZB&&toApp();setTimeout(()=>{try{town3d.focusBuilding('686520677');setTimeout(()=>town3d.clearFocus(),1100);}catch(e){}},300);const open0=ui.openStore;ui.openStore=(bid,...r)=>{if(bid===ZB&&toApp())return;return open0(bid,...r);};}
+ // 내 위치 캐릭터: 프로필(선호 감미료 계열) → 캐릭터. 선호가 없으면 닉네임 기준 랜덤.
+ if(!FLAT&&town3d.setMe){let prof=null;try{prof=JSON.parse(localStorage.getItem('zeroTown.profile')||'null');}catch(e){}
+  const C3={polyol:'flower',rare:'sun',natural:'star',synthetic:'hexagon'},C2={polyol:'erythritol',rare:'allulose',natural:'stevia',synthetic:'aspartame'};
+  let cat=prof&&prof.char;if(!C3[cat]){const first=(prof&&prof.interest||[]).map(id=>SWEETENERS[id]).find(Boolean);cat=first?first.group:null;}
+  if(!C3[cat]){const keys=Object.keys(C3);const seed=[...String((prof&&prof.nickname)||'zero')].reduce((a,c)=>a+c.charCodeAt(0),0);cat=keys[seed%keys.length];}
+  town3d.setMe({img3d:`../assets/c3_${C3[cat]}.webp`,img2d:`../assets/ch_${C2[cat]}.webp`});}
  window.zeroTown={town3d,ui,data,matches,state}; // for debugging in the browser console
  // ← / → : switch between the app UI and a full-screen, map-only page.
  const hint=document.createElement('div');hint.className='mode-hint';document.querySelector('#phone').append(hint);
