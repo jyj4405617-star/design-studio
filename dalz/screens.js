@@ -50,7 +50,7 @@ function catInfo(c,list){let tip=null,curK='';
   const close=()=>{if(tip){tip.remove();tip=null;curK='';}};
   for(const [x,y,k] of list){hsEl(c.cnt,x-10,y-10,36,36,()=>{if(curK===k){close();return;}close();curK=k;const [t,d,ex]=CATINFO[k];
     tip=el('div','ov',Object.assign(box(20,y+30,320,10),{height:'auto',zIndex:40,background:'#191f28',borderRadius:'14px',padding:'12px 16px 13px',boxShadow:'0 6px 18px rgba(0,0,0,.16)',animation:'tipIn .18s ease both'}),
-     `<div style="position:absolute;left:${x-20+1}px;top:-7px;width:0;height:0;border-left:7px solid transparent;border-right:7px solid transparent;border-bottom:8px solid #191f28"></div><div style="font-size:14px;font-weight:700;color:#fff;letter-spacing:-.2px">${t}</div><div style="font-size:13px;font-weight:500;color:#d1d6db;line-height:19px;margin-top:4px;letter-spacing:-.2px">${d}</div><div style="font-size:12px;color:#8b95a1;margin-top:6px">${ex}</div>`);
+     `<div style="position:absolute;left:${x-20+1}px;top:-7px;width:0;height:0;border-left:7px solid transparent;border-right:7px solid transparent;border-bottom:8px solid #191f28"></div><div style="font-size:14px;font-weight:700;color:#fff;letter-spacing:-.2px">${t}</div><div style="font-size:13px;font-weight:500;color:#d1d6db;line-height:19px;margin-top:4px;letter-spacing:-.2px">${d}</div>`);
     tip.addEventListener('click',e=>{e.stopPropagation();close();});c.cnt.appendChild(tip);log('tap','i 정보 '+t);},'i 정보 '+k);}
   c.cnt.addEventListener('click',e=>{if(tip&&!e.target.closest('.hs'))close();});}
 
@@ -149,6 +149,14 @@ const noAnim=(c,cry,lb)=>[
 /* ---------- onboarding data ---------- */
 const OB4={concern:[[20,286,62,'체지방'],[90,286,50,'혈당'],[149,286,93,'소화·장 건강'],[250,286,107,'스트레스&수면'],[20,329,50,'피부'],[78,329,77,'해당 없음']],
  disease:[[20,436,50,'당뇨'],[78,436,128,'과민성 대장 증후군'],[215,436,98,'페닐케톤뇨증'],[20,479,77,'해당 없음']],special:[[20,646,78,'임신·수유'],[106,646,50,'음주'],[165,646,50,'흡연'],[223,646,77,'해당 없음']]};
+const DISEASES=[['대사·내분비',[['2형 당뇨병','E11'],['1형 당뇨병','E10'],['이상지질혈증 (고지혈증)','E78'],['비만','E66'],['갑상선기능저하증','E03'],['갑상선기능항진증','E05'],['다낭성 난소 증후군','E28.2'],['통풍','M10']]],
+ ['심뇌혈관',[['고혈압','I10'],['협심증','I20'],['심근경색','I21'],['심방세동','I48'],['심부전','I50'],['뇌경색 (뇌졸중)','I63']]],
+ ['소화기',[['위식도 역류질환','K21'],['만성 위염','K29.5'],['크론병','K50'],['궤양성 대장염','K51'],['지방간','K76.0'],['간경변','K74']]],
+ ['신장·비뇨',[['만성 신장병','N18']]],
+ ['호흡기',[['천식','J45'],['만성 폐쇄성 폐질환 (COPD)','J44']]],
+ ['근골격·피부',[['류마티스 관절염','M06'],['골다공증','M81'],['아토피 피부염','L20']]],
+ ['정신·신경',[['우울증','F32'],['편두통','G43'],['알츠하이머 치매','G30']]],
+ ['기타',[['암 (악성 신생물)','C00–C97']]]];
 const SWN=['에리스리톨','말티톨','자일리톨','소르비톨','이소말트','락티톨','만니톨','폴리글리시톨시럽','알룰로스','D-리보오스','D-자일로오스','스테비아','감초추출물','토마틴','글리실리진산이나트륨','수크랄로스','아스파탐','아세설팜칼륨','사카린나트륨','네오탐'];
 const SWX=[[20,131,219],[20,119,219],[20,107],[20,119,235],[20,119,231],[20],[20,131,231],[20,143]];
 const SWW=[[103,79,91],[91,91,79],[79,139],[91,107,119],[91,103,79],[163],[103,91,115],[115,79]];
@@ -220,9 +228,27 @@ ob3:{img:'s25',name:'OB3 이용 목적',hs:[[14,58,36,36,'back','','뒤로']],
   const p0=this.paint;this.paint=cc=>{p0(cc);sync();};this.paint(c);}},
 ob4:{img:'s26',h:1034,name:'OB4 건강 정보',top:['s26t',62],bot:['s26m',155],hs:[[14,58,36,36,'back','','뒤로'],[325,60,64,32,'go:ob7','','건너뛰기'],[20,785,362,56,()=>go('ob5'),'b','다음']],
  paint(c){c.cnt.querySelectorAll('.chip,.dyn').forEach(e=>e.remove());OB4.concern.forEach(r=>gChip(c.cnt,r,S.concern));OB4.disease.forEach(r=>gChip(c.cnt,r,S.disease));OB4.special.forEach(r=>gChip(c.cnt,r,S.special));
+  {const g=el('div','chip g dyn',box(105,479,92,35),'기타 질환 +');g.addEventListener('click',e=>{e.stopPropagation();log('tap','기타 질환 검색');go('disease');});c.cnt.appendChild(g);
+   cover(c.cnt,16,518,370,80,'#fff',6).classList.add('dyn');const dx=S.dx||[];if(dx.length){const box2=el('div','ov dyn',Object.assign(box(20,524,362,74),{display:'flex',flexWrap:'wrap',gap:'8px',alignContent:'flex-start',overflow:'hidden',zIndex:8}));
+    dx.forEach(d=>{const ch=el('div','',{display:'inline-flex',alignItems:'center',gap:'6px',height:'34px',padding:'0 12px 0 14px',borderRadius:'17px',background:'#0d121c',color:'#fff',fontSize:'14px',fontWeight:600,cursor:'pointer',whiteSpace:'nowrap'},d+'<svg width="10" height="10" viewBox="0 0 10 10"><path d="M1 1l8 8M9 1l-8 8" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg>');ch.addEventListener('click',e=>{e.stopPropagation();S.dx=dx.filter(z=>z!==d);log('chip','기타 질환 해제 '+d);this.paint(c);});box2.appendChild(ch);});c.cnt.appendChild(box2);}}
   let x=20;for(const d of S.drugs){const w=d.length*15+30;const ch=el('div','chip g on dyn',box(x,813,w,35),d+' ✕');ch.addEventListener('click',e=>{e.stopPropagation();S.drugs=S.drugs.filter(z=>z!==d);this.paint(c);});c.cnt.appendChild(ch);x+=w+8;}
   if(!S.drugs.length)gChip(c.cnt,[20,813,77,'해당 없음'],S.special.has('__')?new Set():(S.drugNone=S.drugNone||new Set()));},
- init(c){this.paint(c);const etc=el('input','inp',Object.assign(box(20,526,362,48),{fontSize:'15px',background:'#f8fafc',border:'1px solid #e5e8eb',borderRadius:'12px',padding:'0 18px',boxSizing:'border-box',zIndex:7}));etc.placeholder='그 밖의 질환을 직접 입력해 주세요';etc.value=S.diseaseEtc||'';etc.addEventListener('input',()=>{S.diseaseEtc=etc.value.trim();});c.cnt.appendChild(etc);const f=el('div','hs',Object.assign(box(14,750,374,56),{zIndex:9}));f.addEventListener('click',e=>{e.stopPropagation();log('tap','약 검색');go('drug');});c.cnt.appendChild(f);}},
+ init(c){this.paint(c);const f=el('div','hs',Object.assign(box(14,750,374,56),{zIndex:9}));f.addEventListener('click',e=>{e.stopPropagation();log('tap','약 검색');go('drug');});c.cnt.appendChild(f);}},
+disease:{name:'OB4 기타 질환 검색',noHome:true,bg:'#fff',
+ init(c){c.cnt.style.height='874px';const sel=new Set(S.dx||[]);const esc=t=>t.replace(/[<>&"]/g,m=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[m]));
+  const sb=el('img','',{position:'absolute',left:0,top:0,width:'402px',zIndex:5,pointerEvents:'none'});sb.src='assets/statusbar.webp';c.cnt.appendChild(sb);
+  const top=el('div','ov',Object.assign(box(0,56,402,58),{display:'flex',alignItems:'center',gap:'10px',padding:'0 20px 0 14px',boxSizing:'border-box',zIndex:6}),'<div class="bk" style="width:36px;height:40px;display:flex;align-items:center;justify-content:center;cursor:pointer"><svg width="14" height="22" viewBox="0 0 14 22"><path d="M11.5 2L2.5 11l9 9" fill="none" stroke="#0d121c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div style="flex:1;height:44px;border-radius:12px;background:#f2f4f6;display:flex;align-items:center;gap:8px;padding:0 14px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="10.5" cy="10.5" r="7" stroke="#8b95a1" stroke-width="2.2"/><path d="M16 16l5 5" stroke="#8b95a1" stroke-width="2.2" stroke-linecap="round"/></svg><input placeholder="질환 이름 검색" style="flex:1;border:none;outline:none;background:transparent;font:inherit;font-size:16px;color:#191f28;min-width:0"></div>');c.cnt.appendChild(top);
+  const inp=top.querySelector('input');top.querySelector('.bk').addEventListener('click',e=>{e.stopPropagation();back();});inp.addEventListener('click',e=>e.stopPropagation());
+  const info=el('div','ov',Object.assign(box(20,120,362,22),{fontSize:'12.5px',color:'#8b95a1'}),'한국표준질병·사인분류(KCD-8) 기준 · 여러 개 고를 수 있어요');c.cnt.appendChild(info);
+  const list=el('div','ov',Object.assign(box(0,148,402,620),{overflowY:'auto',paddingBottom:'20px',boxSizing:'border-box'}));c.cnt.appendChild(list);
+  const btn=btnLabel(c.cnt,20,785,362,56,'완료',true,()=>{S.dx=[...sel];if(sel.size)S.disease.delete('해당 없음');log('select','기타 질환='+[...sel].join(','));back();});
+  const draw=()=>{const q=inp.value.trim();let h='';
+   for(const [g,items] of DISEASES){const m=items.filter(([n,k])=>!q||n.includes(q)||k.toLowerCase().startsWith(q.toLowerCase()));if(!m.length)continue;
+    h+=`<div style="padding:16px 20px 6px;font-size:13px;font-weight:700;color:#6b7684">${g}</div>`+m.map(([n,k])=>{const on=sel.has(n);return `<div data-n="${esc(n)}" style="display:flex;align-items:center;gap:12px;padding:12px 20px;cursor:pointer"><div style="flex:1;min-width:0"><div style="font-size:16px;color:#191f28;font-weight:${on?700:500}">${esc(n)}</div><div style="font-size:12px;color:#b0b8c1;margin-top:2px">${k}</div></div>${on?'<svg width="24" height="24" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#0d121c"/><path d="M7 12.5l3.2 3L17 9" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>':'<svg width="24" height="24" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.5" fill="none" stroke="#d1d6db" stroke-width="1.5"/></svg>'}</div>`;}).join('');}
+   list.innerHTML=h||`<div style="padding:60px 20px;text-align:center;color:#8b95a1;font-size:15px">‘${esc(q)}’에 맞는 질환이 없어요</div>`;
+   btn.textContent=sel.size?`완료 (${sel.size})`:'완료';};
+  list.addEventListener('click',e=>{const r=e.target.closest('[data-n]');if(!r)return;e.stopPropagation();const n=r.dataset.n;sel.has(n)?sel.delete(n):sel.add(n);log('select',(sel.has(n)?'질환 선택=':'질환 해제=')+n);draw();});
+  inp.addEventListener('input',draw);draw();}},
 drug:{img:'s32',name:'OB4 약물 검색',noHome:true,
  init(c){cover(c.cnt,16,66,22,30,'#fff');text(c.cnt,20.5,72.75,14,'<svg width="14" height="22" viewBox="0 0 14 22" style="display:block"><path d="M11.5 2L2.5 11l9 9" fill="none" stroke="#0d121c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>');const i=el('input','inp',Object.assign(box(64,68.25,214,34),{fontSize:'17px',background:'#f8fafc',paddingLeft:'6px'}));i.placeholder='약 이름 검색';i.setAttribute('enterkeyhint','search');c.cnt.appendChild(i);setTimeout(()=>i.focus(),350);
   const CH='ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ';const cho=t=>[...t].map(ch=>{const k=ch.charCodeAt(0)-0xAC00;return k>=0&&k<11172?CH[Math.floor(k/588)]:ch;}).join('');
@@ -630,7 +656,7 @@ function badgeInfo(k,prog){S._badge=k;S._badgeProg=prog||'';log('tap','뱃지 �
 /* ---------- TA 패널: 화면 바로가기 (검토용) ---------- */
 function gShow(id){S._guided.add(id);tab(id);setTimeout(()=>{if(cur()&&cur().id===id)coach(id,0);},id==='map3d'?1600:450);}
 const REVIEW=[
- ['온보딩',[['ob0b','OB0-B 시작 (첫 화면)'],['guide','앱 소개 (캐릭터 스와이프)'],['ob0','OB0 시작 (이전 시안)'],['ob1'],['ob2'],['year','출생년도 시트',()=>{tab('ob2');setTimeout(()=>sheet('year'),380);}],['ob3'],['ob4'],['drug'],['ob5'],['ob6'],['ob7']]],
+ ['온보딩',[['ob0b','OB0-B 시작 (첫 화면)'],['guide','앱 소개 (캐릭터 스와이프)'],['ob0','OB0 시작 (이전 시안)'],['ob1'],['ob2'],['year','출생년도 시트',()=>{tab('ob2');setTimeout(()=>sheet('year'),380);}],['ob3'],['ob4'],['disease','기타 질환 검색'],['drug'],['ob5'],['ob6'],['ob7']]],
  ['지도·매장',[['map3d'],['map2d'],['store'],['info_home'],['info_menu'],['info_review'],['info_photo'],['info_info']]],
  ['제보',[['rp_menu'],['rp_menu_mfg','메뉴 선택 · 매장 제조'],['rp_menu_pkg','메뉴 선택 · 완제품'],['rp_a'],['sw_a','감미료 선택 시트',()=>{tab('rp_a');setTimeout(()=>sheet('sw_a'),380);}],['rp_b'],['rp_confirm'],['rp_done']]],
  ['제품',[['prod_home'],['prod_typing'],['prod_search'],['prod_detail'],['prod_sheet']]],
