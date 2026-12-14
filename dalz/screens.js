@@ -121,6 +121,11 @@ function coach(id,k){document.querySelectorAll('.coach').forEach(e=>e.remove());
   cl.addEventListener('click',e=>{e.stopPropagation();log('tap','가이드 닫기 '+id);wrap.remove();});
   card.querySelector('.cnext').addEventListener('click',e=>{e.stopPropagation();log('tap','가이드 '+(k+2));if(last)wrap.remove();else coach(id,k+1);});
   wrap.addEventListener('click',e=>e.stopPropagation());wrap.appendChild(cl);phone.appendChild(wrap);log('guide',id+' '+(k+1));}
+
+/* 스크롤 안내: 아래 내용이 더 있을 때 고정 버튼 위로 흐림 + '아래로 더 있어요' 안내 */
+function scrollHint(c,botH){if(!c.sc||!c.s)return;const fade=el('div','',{position:'absolute',left:0,width:'402px',height:'56px',bottom:botH+'px',background:'linear-gradient(to bottom,rgba(255,255,255,0),#fff 92%)',pointerEvents:'none',zIndex:19,transition:'opacity .25s'});
+  const pill=el('div','',{position:'absolute',left:0,width:'402px',bottom:(botH+10)+'px',textAlign:'center',pointerEvents:'none',zIndex:21,transition:'opacity .25s'},'<span style="display:inline-flex;align-items:center;gap:5px;padding:7px 13px;border-radius:16px;background:#0d121c;color:#fff;font-size:12.5px;font-weight:600;box-shadow:0 4px 12px rgba(13,18,28,.18);animation:hintBob 1.4s ease-in-out infinite">아래에 더 있어요<svg width="11" height="11" viewBox="0 0 12 12"><path d="M2 4l4 4 4-4" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>');
+  c.s.append(fade,pill);const upd=()=>{const left=c.sc.scrollHeight-c.sc.clientHeight-c.sc.scrollTop;fade.style.opacity=left>8?1:0;pill.style.opacity=c.sc.scrollTop<40&&left>40?1:0;};c.sc.addEventListener('scroll',upd,{passive:true});setTimeout(upd,60);}
 const refresh=()=>{const s=phone.querySelector('.scr:not(.leaving)');if(s&&s._ctx&&s._ctx.D.paint)s._ctx.D.paint(s._ctx);};
 function layerBox(id){return id;}
 
@@ -233,7 +238,7 @@ ob4:{img:'s26',h:1034,name:'OB4 건강 정보',top:['s26t',62],bot:['s26m',155],
     dx.forEach(d=>{const ch=el('div','',{display:'inline-flex',alignItems:'center',gap:'6px',height:'34px',padding:'0 12px 0 14px',borderRadius:'17px',background:'#0d121c',color:'#fff',fontSize:'14px',fontWeight:600,cursor:'pointer',whiteSpace:'nowrap'},d+'<svg width="10" height="10" viewBox="0 0 10 10"><path d="M1 1l8 8M9 1l-8 8" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg>');ch.addEventListener('click',e=>{e.stopPropagation();S.dx=dx.filter(z=>z!==d);log('chip','기타 질환 해제 '+d);this.paint(c);});box2.appendChild(ch);});c.cnt.appendChild(box2);}}
   let x=20;for(const d of S.drugs){const w=d.length*15+30;const ch=el('div','chip g on dyn',box(x,813,w,35),d+' ✕');ch.addEventListener('click',e=>{e.stopPropagation();S.drugs=S.drugs.filter(z=>z!==d);this.paint(c);});c.cnt.appendChild(ch);x+=w+8;}
   if(!S.drugs.length)gChip(c.cnt,[20,813,77,'해당 없음'],S.special.has('__')?new Set():(S.drugNone=S.drugNone||new Set()));},
- init(c){this.paint(c);const f=el('div','hs',Object.assign(box(14,750,374,56),{zIndex:9}));f.addEventListener('click',e=>{e.stopPropagation();log('tap','약 검색');go('drug');});c.cnt.appendChild(f);}},
+ init(c){this.paint(c);const f=el('div','hs',Object.assign(box(14,750,374,56),{zIndex:9}));f.addEventListener('click',e=>{e.stopPropagation();log('tap','약 검색');go('drug');});c.cnt.appendChild(f);scrollHint(c,155);}},
 disease:{name:'OB4 기타 질환 검색',noHome:true,bg:'#fff',
  init(c){c.cnt.style.height='874px';const sel=new Set(S.dx||[]);const esc=t=>t.replace(/[<>&"]/g,m=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[m]));
   const sb=el('img','',{position:'absolute',left:0,top:0,width:'402px',zIndex:5,pointerEvents:'none'});sb.src='assets/statusbar.webp';c.cnt.appendChild(sb);
@@ -275,10 +280,10 @@ drug:{img:'s32',name:'OB4 약물 검색',noHome:true,
 ob5:{img:'s27',h:1068,name:'OB5 회피 성분',top:['s26t',62],bot:['s27m',155],hs:[[14,58,36,36,'back','','뒤로'],[88,736,228,32,()=>{log('select','회피 성분=나중에 정할래요');go('ob6');},'b','나중에 정할래요'],[325,60,64,32,'go:ob7','','건너뛰기'],[20,785,362,56,()=>go('ob6'),'b','다음']],
  paint(c){c.cnt.querySelectorAll('.chip,.dyn').forEach(e=>e.remove());const off=c._off||0;OB5R.forEach(r=>sChip(c.cnt,[r[0],r[1]-off,r[2],r[3]],S.avoid,()=>{S.prefer.delete(r[3]);refresh();}));
   if(c.fb){c.fb.querySelectorAll('.dyn').forEach(e=>e.remove());if(S.avoid.size){const w=el('div','dyn',{position:'absolute',left:'40px',top:'14px',width:'322px',height:'40px',background:'#fff',zIndex:30});c.fb.appendChild(w);}}},
- init(c){const note=S.disease.has('과민성 대장 증후군');c._off=note?0:73;if(!note){const b=c.cnt.querySelector('img.base');if(b)b.src='assets/s27b.webp';c.cnt.style.height=(1068-73)+'px';}this.paint(c);const o=c._off;catInfo(c,[[77,344-o,'polyol'],[64,532-o,'rare'],[94,634-o,'natural'],[94,779-o,'synthetic']]);}},
+ init(c){const note=S.disease.has('과민성 대장 증후군');c._off=note?0:73;if(!note){const b=c.cnt.querySelector('img.base');if(b)b.src='assets/s27b.webp';c.cnt.style.height=(1068-73)+'px';}this.paint(c);const o=c._off;catInfo(c,[[77,344-o,'polyol'],[64,532-o,'rare'],[94,634-o,'natural'],[94,779-o,'synthetic']]);scrollHint(c,155);}},
 ob6:{img:'s28',h:995,name:'OB6 관심 성분',top:['s26t',62],bot:['s28m',155],hs:[[14,58,36,36,'back','','뒤로'],[325,60,64,32,'go:ob7','','건너뛰기'],[20,785,362,56,()=>go('ob7'),'b','다음']],
  paint(c){c.cnt.querySelectorAll('.chip').forEach(e=>e.remove());OB6R.forEach(r=>sChip(c.cnt,r,S.prefer,()=>{if(S.avoid.has(r[3])&&S.prefer.has(r[3])){S.prefer.delete(r[3]);toast('회피 성분으로 고른 감미료예요');}refresh();}));},
- init(c){this.paint(c);}},
+ init(c){this.paint(c);scrollHint(c,155);}},
 ob7:{img:'s29',name:'OB7 설정 완료',dur:2.4,
  anim:[...sparks([[85.5,359.5,9,[.95],-1],[364.5,312.5,11,[1.15],1],[202,326,8,[.65,1.85],-1],[311,251,18,[.55,1.75],1],[227.5,233.5,13,[1.35],-1],[127,283,10,[.75,1.95],1],[28,238,16,[.25,1.45],1]],['#ff8fb1','#7fa9ff','#ffcf3e','#ff5c8d','#2cd3d4','#9b7bff','#ffb23e']),
   {k:'ell',b:[58,406.5,40,7],c:'#ff991f38',bl:4,t:'O:0=1C,0.45=0.4O,0.9=1I,1.2=1C,1.65=0.4O,2.1=1I SX:0=1C,0.45=0.55O,0.9=1I,0.95=1.15O,1.15=1C,1.2=1C,1.65=0.55O,2.1=1I,2.15=1.15O,2.35=1C'},
