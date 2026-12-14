@@ -206,7 +206,7 @@ year:{img:'s31',h:522,name:'출생년도 시트',
   draw();L.addEventListener('click',e=>{const d=e.target.closest('[data-y]');if(!d)return;e.stopPropagation();sel=d.dataset.y;const st=L.scrollTop;draw();L.scrollTop=st;});c.cnt.appendChild(L);
   requestAnimationFrame(()=>{L.scrollTop=(2026-sel)*48;});
   btnLabel(c.cnt,20,421,362,56,'선택 완료',true,()=>{S.year=sel;log('select','출생년도='+sel);closeOverlay();setTimeout(refresh,10);});}},
-ob3:{img:'s25',name:'OB3 이용 목적',hs:[[14,58,36,36,'back','','뒤로'],[325,60,64,32,'go:ob7','','건너뛰기']],
+ob3:{img:'s25',name:'OB3 이용 목적',hs:[[14,58,36,36,'back','','뒤로']],
  init(c){const items=['몸에 안 맞는 감미료','당·체중 관리','제로 식품 궁금','키토·저탄수','제로 디저트'];
   const TX=[['몸에 안 맞는 감미료가 있어요','복통·더부룩함 같은 반응을 피하고 싶어요'],['당·체중을 관리하고 있어요','혈당과 칼로리를 낮추고 싶어요'],['제로 식품이 궁금해요','어떤 대체당 성분이 들어갔는지 알고 먹고 싶어요'],['키토·저탄수 식단을 해요','탄수화물이 적은 단맛을 찾고 있어요'],['맛있는 제로 디저트를 찾아요','근처 카페·베이커리를 탐험하고 싶어요']];
   cover(c.cnt,14,284,374,420,'#fff');
@@ -214,7 +214,10 @@ ob3:{img:'s25',name:'OB3 이용 목적',hs:[[14,58,36,36,'back','','뒤로'],[32
    items.forEach((t,i)=>{const y=290+i*83;const on=S.purpose.has(t);const f=el('div','ov dyn',Object.assign(box(20,y,362,74),{border:'1px solid '+(on?'#0d121c':'#e3e7ec'),boxShadow:on?'inset 0 0 0 .8px #0d121c':'none',borderRadius:'16px',cursor:'pointer',background:'#fff',boxSizing:'border-box',padding:'13px 0 0 16px',transition:'none'}),
     `<div style="font-size:17px;font-weight:600;color:#0d121c;letter-spacing:-.3px;line-height:24px">${TX[i][0]}</div><div style="font-size:14px;color:#6b7684;letter-spacing:-.2px;line-height:21px;margin-top:2px">${TX[i][1]}</div>`);
     f.addEventListener('click',e=>{e.stopPropagation();on?S.purpose.delete(t):S.purpose.add(t);log('select','이용목적 '+t);this.paint(c);});c.cnt.appendChild(f);const d=checkDot(c.cnt,355,y+37,on,12);d.classList.add('dyn');d.style.pointerEvents='none';});};
-  this.paint(c);btnLabel(c.cnt,20,785,362,56,'다음',true,()=>go('ob4'));}},
+  cover(c.cnt,318,58,74,36,'#fff');
+  const nb=btnLabel(c.cnt,20,785,362,56,'다음',true,()=>{if(!S.purpose.size){toast('이용 목적을 하나 이상 골라 주세요');log('block','이용목적 미선택');try{nb.animate([{transform:'translateX(0)'},{transform:'translateX(-6px)'},{transform:'translateX(6px)'},{transform:'translateX(-3px)'},{transform:'translateX(0)'}],{duration:280});}catch(_){}return;}go('ob4');});
+  const sync=()=>{const ok=S.purpose.size>0;Object.assign(nb.style,{background:ok?'#0d121c':'#e5e8eb',color:ok?'#fff':'#b0b8c1',transition:'background .2s,color .2s'});};
+  const p0=this.paint;this.paint=cc=>{p0(cc);sync();};this.paint(c);}},
 ob4:{img:'s26',h:1034,name:'OB4 건강 정보',top:['s26t',62],bot:['s26m',155],hs:[[14,58,36,36,'back','','뒤로'],[325,60,64,32,'go:ob7','','건너뛰기'],[20,785,362,56,()=>go('ob5'),'b','다음']],
  paint(c){c.cnt.querySelectorAll('.chip,.dyn').forEach(e=>e.remove());OB4.concern.forEach(r=>gChip(c.cnt,r,S.concern));OB4.disease.forEach(r=>gChip(c.cnt,r,S.disease));OB4.special.forEach(r=>gChip(c.cnt,r,S.special));
   let x=20;for(const d of S.drugs){const w=d.length*15+30;const ch=el('div','chip g on dyn',box(x,813,w,35),d+' ✕');ch.addEventListener('click',e=>{e.stopPropagation();S.drugs=S.drugs.filter(z=>z!==d);this.paint(c);});c.cnt.appendChild(ch);x+=w+8;}
