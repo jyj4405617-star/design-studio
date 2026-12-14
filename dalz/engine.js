@@ -134,7 +134,7 @@ function mount(id,dir){const old=phone.querySelector('.scr:not(.leaving)');const
 function go(id,mode='push',replace=false){if(overlayEl)closeOverlay(true);if(replace)stack.pop();stack.push({id});mount(id,mode==='fade'?'fade':'push');}
 function back(){if(overlayEl){closeOverlay();return;}if(stack.length<2)return;stack.pop();mount(cur().id,'back');}
 function tab(id){if(overlayEl)closeOverlay(true);if(cur()&&cur().id===id)return;stack.length=0;stack.push({id});mount(id,'fade');}
-function reset(){stack.length=0;Object.assign(S,{nick:'',gender:'',year:'',drugs:[],points:1250,quiz:{},shareDone:false,comments:[]});['purpose','concern','disease','special','avoid','prefer','menuSel'].forEach(k=>S[k]=new Set());S.rep={a:[],b:[],pa:new Set(),pb:new Set()};S.likes={};S.follow={};go(START,'fade');}
+function reset(){stack.length=0;Object.assign(S,{nick:'',gender:'',year:'',drugs:[],points:1250,quiz:{},shareDone:false,comments:[]});['purpose','concern','disease','special','avoid','prefer','menuSel'].forEach(k=>S[k]=new Set());S.rep={a:[],b:[],pa:new Set(),pb:new Set()};S.likes={};S.follow={};['_guided'].forEach(k=>S[k]=new Set());['_char','records','recDay','recOpen','commTab','commF','commQ','_firstReport','diseaseEtc','_lock','dictName','cat','_dictNew','noGuide'].forEach(k=>delete S[k]);try{localStorage.removeItem('zeroTown.profile');}catch(e){}go(START,'fade');}
 
 /* ---------- overlays ---------- */
 function closeOverlay(instant){if(!overlayEl)return;const o=overlayEl;overlayEl=null;if(instant){o.forEach(e=>e.remove());return;}o.forEach(e=>e.classList.add('closing'));setTimeout(()=>o.forEach(e=>e.remove()),240);log('overlay','close');}

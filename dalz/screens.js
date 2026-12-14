@@ -1,6 +1,6 @@
 /* Dal:Z screens — coordinates in design px (402 × 874) */
 'use strict';
-const START='ob0b';
+const START='splash';
 const NEXT='M20 785h362v56H20z';
 const TB_STD=[12,99,186,273];
 const backTo=id=>{if(overlayEl)closeOverlay(true);while(stack.length>1&&cur().id!==id)stack.pop();if(cur().id!==id){stack.length=0;stack.push({id});mount(id,'fade');}else mount(id,'back');};
