@@ -1,6 +1,6 @@
 /* Dal:Z screens — coordinates in design px (402 × 874) */
 'use strict';
-const START='splash';
+const START='ob0b';
 const NEXT='M20 785h362v56H20z';
 const TB_STD=[12,99,186,273];
 const backTo=id=>{if(overlayEl)closeOverlay(true);while(stack.length>1&&cur().id!==id)stack.pop();if(cur().id!==id){stack.length=0;stack.push({id});mount(id,'fade');}else mount(id,'back');};
@@ -12,29 +12,30 @@ function checkDot(host,cx,cy,on,r=11){const d=el('div','ov',Object.assign(box(cx
 
 /* ---------- 1215: 앱 사용 가이드 (스토리텔링) ---------- */
 const GUIDE=[
- {k:'stevia',cat:'천연 감미료',col:'#00C2B5',aura:'#21ccd1',title:'안녕! 나는 스테비아야',body:'식물 잎에서 온 천연 감미료예요.<br>설탕보다 200~300배 달아서 아주 조금만 넣어요.<br>끝맛이 살짝 쓰게 느껴질 수 있어요.'},
- {k:'allulose',cat:'희소당',col:'#F5A800',aura:'#ff991f',title:'나는 알룰로스야',body:'자연에 아주 적게 있는 희소당이에요.<br>설탕과 맛이 비슷하지만 열량이 거의 없고<br>혈당을 잘 올리지 않아요.'},
- {k:'erythritol',cat:'당알코올',col:'#FF427B',aura:'#ff4d80',title:'나는 에리스리톨이야',body:'열량이 거의 없는 당알코올이에요.<br>제로 음료·과자에 많이 쓰여요.<br>한꺼번에 많이 먹으면 배가 더부룩할 수 있어요.'},
- {k:'aspartame',cat:'합성 감미료',col:'#AF52DE',aura:'#8c6bf2',title:'나는 아스파탐이야',body:'설탕보다 약 200배 단 합성 감미료예요.<br>제로 탄산음료에 흔하게 들어가요.<br>페닐케톤뇨증이 있다면 꼭 피해야 해요.'}];
+ {k:'stevia',cat:'지도',col:'#00C2B5',aura:'#21ccd1',title:'안녕! 나는 스테비아야<br>단맛 지도를 보여줄게',body:'내 기준에 맞는 감미료를 쓰는 매장이<br>지도 위에 색으로 표시돼요.<br>건물을 누르면 어떤 감미료가 들었는지 보여요.'},
+ {k:'allulose',cat:'제품',col:'#F5A800',aura:'#ff991f',title:'나는 알룰로스야<br>궁금한 제품은 나한테 물어봐',body:'제품을 검색하면 들어 있는 감미료를<br>태그로 한눈에 보여줘요.<br>피하는 성분이 든 제품은 미리 알려줘요.'},
+ {k:'erythritol',cat:'커뮤니티',col:'#FF427B',aura:'#ff4d80',title:'나는 에리스리톨이야<br>우리 마을에 놀러 와',body:'주민들과 감미료 정보를 나누고<br>궁금한 건 바로 물어봐요.<br>제보할수록 나의 마을에 매장과 친구들이 늘어나요.'},
+ {k:'aspartame',cat:'기록',col:'#AF52DE',aura:'#8c6bf2',title:'나는 아스파탐이야<br>먹은 걸 같이 기록해 줄게',body:'먹은 메뉴와 감미료, 몸의 반응을 남기면<br>나에게 맞는 단맛을 리포트로 알려줘요.'}];
 function guidePages(c){let i=0;const host=c.cnt;
   const sb=el('img','',{position:'absolute',left:0,top:0,width:'402px',zIndex:5,pointerEvents:'none'});sb.src='assets/statusbar.webp';host.appendChild(sb);
   const skip=text(host,300,62,82,'<div style="text-align:right;font-size:14px;font-weight:500;color:#8b95a1;padding:6px 0">건너뛰기</div>');skip.style.zIndex=6;
-  hsEl(host,290,56,104,40,()=>{log('tap','가이드 건너뛰기 '+(i+1)+'/4');go('ob1');},'가이드 건너뛰기');
+  hsEl(host,290,56,104,40,()=>{log('tap','앱 소개 건너뛰기 '+(i+1)+'/4');go('ob1');},'앱 소개 건너뛰기');
   const stage=el('div','ov',Object.assign(box(0,96,402,560),{overflow:'hidden'}));host.appendChild(stage);
   const dots=el('div','ov',Object.assign(box(0,688,402,10),{display:'flex',justifyContent:'center',gap:'6px'}));host.appendChild(dots);
   const btn=btnLabel(host,20,785,362,56,'다음',true,()=>next(1));
+  const hint=el('div','ov',Object.assign(box(0,712,402,24),{display:'flex',justifyContent:'center',alignItems:'center',gap:'6px',fontSize:'13px',fontWeight:500,color:'#8b95a1',transition:'opacity .3s',pointerEvents:'none'}),'옆으로 넘겨서 친구들을 만나 보세요<span style="display:inline-block;animation:hintSwipe 1.4s ease-in-out infinite">›</span>');host.appendChild(hint);
   const draw=(dir)=>{const g=GUIDE[i];
     const pg=el('div','gpage',{position:'absolute',left:0,top:0,width:'402px',height:'560px',animation:dir?`gIn${dir>0?'R':'L'} .42s cubic-bezier(.2,.8,.2,1) both`:'none'});
     pg.innerHTML=`<div style="display:flex;justify-content:center;margin-top:12px"><span style="display:inline-block;padding:5px 12px;border-radius:20px;border:1.2px solid ${g.col};color:${g.col};font-size:13px;font-weight:600;letter-spacing:-.2px">${g.cat}</span></div>
-     <div style="text-align:center;font-size:24px;font-weight:700;color:#0d121c;letter-spacing:-.6px;margin-top:14px;line-height:32px">${g.title}</div>
+     <div style="text-align:center;font-size:24px;font-weight:700;color:#0d121c;letter-spacing:-.6px;margin-top:14px;line-height:33px">${g.title}</div>
      <div style="text-align:center;font-size:15px;font-weight:500;color:#6b7684;letter-spacing:-.3px;line-height:23px;margin-top:10px">${g.body}</div>
-     <div style="position:absolute;left:66px;top:190px;width:269px;height:269px;border-radius:50%;background:radial-gradient(circle,${g.aura}80 0%,${g.aura}33 45%,${g.aura}00 70%);filter:blur(16px);animation:gAura 2.4s ease-in-out infinite"></div>
-     <img src="assets/ch_${g.k}.webp" alt="" draggable="false" style="position:absolute;left:101px;top:260px;width:200px;height:200px;object-fit:contain;animation:gFloat 2.4s ease-in-out infinite">
-     <div style="position:absolute;left:146px;top:478px;width:110px;height:12px;border-radius:50%;background:${g.aura}38;filter:blur(4px);animation:gShadow 2.4s ease-in-out infinite"></div>`;
+     <div style="position:absolute;left:66px;top:205px;width:269px;height:269px;border-radius:50%;background:radial-gradient(circle,${g.aura}80 0%,${g.aura}33 45%,${g.aura}00 70%);filter:blur(16px);animation:gAura 2.4s ease-in-out infinite"></div>
+     <img src="assets/ch_${g.k}.webp" alt="" draggable="false" style="position:absolute;left:101px;top:280px;width:200px;height:200px;object-fit:contain;animation:gFloat 2.4s ease-in-out infinite">
+     <div style="position:absolute;left:146px;top:498px;width:110px;height:12px;border-radius:50%;background:${g.aura}38;filter:blur(4px);animation:gShadow 2.4s ease-in-out infinite"></div>`;
     stage.querySelectorAll('.gpage').forEach(o=>{o.style.animation=`gOut${dir>0?'L':'R'} .3s ease both`;setTimeout(()=>o.remove(),300);});
     stage.appendChild(pg);
     dots.innerHTML=GUIDE.map((_,j)=>`<span style="height:6px;width:${j===i?18:6}px;border-radius:3px;background:${j===i?'#0d121c':'#d1d6db'};transition:width .25s"></span>`).join('');
-    btn.textContent=i===GUIDE.length-1?'내 기준 만들러 가기':'다음';log('guide',(i+1)+'/4 '+g.k);};
+    btn.textContent=i===GUIDE.length-1?'내 기준 만들러 가기':'다음';hint.style.opacity=i===0?1:0;log('intro',(i+1)+'/4 '+g.k);};
   const next=d=>{const n=i+d;if(n<0)return;if(n>=GUIDE.length){go('ob1');return;}i=n;draw(d);};
   let sx=null;host.addEventListener('pointerdown',e=>{sx=e.clientX;});host.addEventListener('pointerup',e=>{if(sx==null)return;const dx=(e.clientX-sx)/(SCALE||1);sx=null;if(Math.abs(dx)>45)next(dx<0?1:-1);});
   draw(0);}
@@ -188,7 +189,7 @@ ob0:{img:'s22',name:'OB0 시작',
   {k:'aura',b:[266.7,422.7,110.7,110.7],c:['#ff991f','80','33'],bl:16,op:.8,t:'TY:0=0C,0.08=0C,0.43=-18O,0.78=0I,1.2=0C,1.28=0C,1.63=-18O,1.98=0I,2.4=0C'},
   {k:'img',src:'L_31707',b:[276.5,432.5,91.1,91.1],t:'TY:0=0C,0.35=-24O,0.7=0I,1.2=0C,1.55=-24O,1.9=0I,2.4=0C SX:0=1C,0.66=1C,0.76=1.12O,0.98=1C,1.86=1C,1.96=1.12O,2.18=1C SY:0=1C,0.66=1C,0.76=0.86O,0.98=1C,1.86=1C,1.96=0.86O,2.18=1C'}],
  init(c){btnLabel(c.cnt,20,785,362,56,'앱 사용 가이드 보기',true,()=>go('guide'));text(c.cnt,0,745,402,'<div style="text-align:center;font-size:14px;font-weight:500;color:#6b7684;letter-spacing:-.2px">건너뛰고 바로 시작하기 ›</div>');hsEl(c.cnt,100,734,202,42,()=>go('ob1'),'가이드 건너뛰기');}},
-guide:{name:'앱 사용 가이드 (스토리텔링)',bg:'#fff',init(c){guidePages(c);}},
+guide:{name:'앱 소개 (캐릭터 스와이프)',bg:'#fff',init(c){guidePages(c);}},
 ob1:{img:'s23',name:'OB1 닉네임',hs:[[14,58,36,36,'back','','뒤로']],
  init(c){cover(c.cnt,30,310,340,36,'#fff');const i=el('input','inp',Object.assign(box(37,301,330,54),{fontSize:'17px'}));i.placeholder='닉네임을 입력해 주세요';i.maxLength=10;i.value=S.nick;i.addEventListener('input',()=>{S.nick=i.value.trim();});i.addEventListener('change',()=>log('input','닉네임='+S.nick));c.cnt.appendChild(i);
   btnLabel(c.cnt,20,785,362,56,'다음',true,()=>{if(S.nick.length<2){toast('닉네임을 2자 이상 입력해 주세요');i.focus();return;}go('ob2');});}},
@@ -580,7 +581,7 @@ SCREENS.ing_sheet={h:800,name:'내 성분 정보 (시트)',init(c){const draw=()
 
 SCREENS.ob0b={img:'s30',name:'OB0-B 시작 (캐릭터 여러 개)',dur:2.4,noHome:true,
  anim:SCREENS.cover.anim.filter(a=>!(a.k==='star'&&a.b[1]<200)).map(a=>a.k==='img'?Object.assign({},a,{src:{L_31306:'L_32601',L_31332:'L_32628',L_31392:'L_32689'}[a.src]||a.src}):a),
- hs:[[20,785,362,56,'go:ob1','','시작하기'],[140,742,122,26,'toast:로그인은 데모에서 지원하지 않아요. 시작하기를 눌러 주세요','','이미 계정이 있어요']],
+ hs:[[20,785,362,56,'go:guide','','시작하기'],[140,742,122,26,'toast:로그인은 데모에서 지원하지 않아요. 시작하기를 눌러 주세요','','이미 계정이 있어요']],
  /* 캐릭터를 누르면 피그마 '웃는 눈' 컴포넌트 표정으로 바뀌며 통통 튀어요 */
  init(c){const NM={L_32601:'스테비아',L_32628:'아스파탐',L_32689:'알룰로스'};
   c.cnt.querySelectorAll('img.lay').forEach(im=>{const k=(im.getAttribute('src')||'').match(/(L_32601|L_32628|L_32689)\.webp/);if(!k)return;const base=k[1];new Image().src='assets/'+base+'s.webp';
@@ -624,7 +625,7 @@ function badgeInfo(k,prog){S._badge=k;S._badgeProg=prog||'';log('tap','뱃지 �
 /* ---------- TA 패널: 화면 바로가기 (검토용) ---------- */
 function gShow(id){S._guided.add(id);tab(id);setTimeout(()=>{if(cur()&&cur().id===id)coach(id,0);},id==='map3d'?1600:450);}
 const REVIEW=[
- ['온보딩',[['ob0','시작 · 앱 사용 가이드 버튼'],['guide','앱 사용 가이드 (스토리텔링)'],['ob0b'],['ob1'],['ob2'],['year','출생년도 시트',()=>{tab('ob2');setTimeout(()=>sheet('year'),380);}],['ob3'],['ob4'],['drug'],['ob5'],['ob6'],['ob7']]],
+ ['온보딩',[['ob0b','OB0-B 시작 (첫 화면)'],['guide','앱 소개 (캐릭터 스와이프)'],['ob0','OB0 시작 (이전 시안)'],['ob1'],['ob2'],['year','출생년도 시트',()=>{tab('ob2');setTimeout(()=>sheet('year'),380);}],['ob3'],['ob4'],['drug'],['ob5'],['ob6'],['ob7']]],
  ['지도·매장',[['map3d'],['map2d'],['store'],['info_home'],['info_menu'],['info_review'],['info_photo'],['info_info']]],
  ['제보',[['rp_menu'],['rp_menu_mfg','메뉴 선택 · 매장 제조'],['rp_menu_pkg','메뉴 선택 · 완제품'],['rp_a'],['sw_a','감미료 선택 시트',()=>{tab('rp_a');setTimeout(()=>sheet('sw_a'),380);}],['rp_b'],['rp_confirm'],['rp_done']]],
  ['제품',[['prod_home'],['prod_typing'],['prod_search'],['prod_detail'],['prod_sheet']]],
