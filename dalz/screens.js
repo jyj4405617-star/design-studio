@@ -12,30 +12,32 @@ function checkDot(host,cx,cy,on,r=11){const d=el('div','ov',Object.assign(box(cx
 
 /* ---------- 1215: 앱 사용 가이드 (스토리텔링) ---------- */
 const GUIDE=[
- {k:'stevia',cat:'지도',col:'#00C2B5',aura:'#21ccd1',title:'안녕! 나는 스테비아야<br>단맛 지도를 보여줄게',body:'내 기준에 맞는 감미료를 쓰는 매장이<br>지도 위에 색으로 표시돼요.<br>건물을 누르면 어떤 감미료가 들었는지 보여요.'},
- {k:'allulose',cat:'제품',col:'#F5A800',aura:'#ff991f',title:'나는 알룰로스야<br>궁금한 제품은 나한테 물어봐',body:'제품을 검색하면 들어 있는 감미료를<br>태그로 한눈에 보여줘요.<br>피하는 성분이 든 제품은 미리 알려줘요.'},
- {k:'erythritol',cat:'커뮤니티',col:'#FF427B',aura:'#ff4d80',title:'나는 에리스리톨이야<br>우리 마을에 놀러 와',body:'주민들과 감미료 정보를 나누고<br>궁금한 건 바로 물어봐요.<br>제보할수록 나의 마을에 매장과 친구들이 늘어나요.'},
- {k:'aspartame',cat:'기록',col:'#AF52DE',aura:'#8c6bf2',title:'나는 아스파탐이야<br>먹은 걸 같이 기록해 줄게',body:'먹은 메뉴와 감미료, 몸의 반응을 남기면<br>나에게 맞는 단맛을 리포트로 알려줘요.'}];
+ {all:true,col:'#0d121c',aura:'#21ccd1',title:'반가워요!<br>저희는 감미료 친구들이에요',body:'Dal:Z는 제로·저당 식품 속 대체감미료를<br>쉽게 알아보고, 나에게 맞는 단맛을<br>찾아가는 앱이에요. 함께 둘러볼까요?'},
+ {k:'stevia',cat:'지도',col:'#00C2B5',aura:'#21ccd1',title:'내 기준에 맞는 매장을<br>지도에서 찾아요',body:'선호·비선호 감미료에 맞는 매장이<br>지도 위에 색으로 표시돼요.<br>건물을 누르면 어떤 감미료가 들었는지 볼 수 있어요.'},
+ {k:'allulose',cat:'제품',col:'#F5A800',aura:'#ff991f',title:'제품 속 감미료를<br>한눈에 확인해요',body:'제품을 검색하면 들어 있는 감미료를<br>태그로 보여 드려요.<br>피하는 성분이 든 제품은 미리 알려 드려요.'},
+ {k:'erythritol',cat:'커뮤니티',col:'#FF427B',aura:'#ff4d80',title:'주민들과 정보를 나누고<br>나의 마을을 키워요',body:'감미료 정보를 나누고 궁금한 건 물어볼 수 있어요.<br>제보할수록 나의 마을에<br>매장과 친구들이 늘어나요.'},
+ {k:'aspartame',cat:'기록',col:'#AF52DE',aura:'#8c6bf2',title:'먹은 것과 몸의 반응을<br>기록해요',body:'먹은 메뉴와 감미료, 몸의 반응을 남기면<br>나에게 맞는 단맛을 리포트로 알려 드려요.'}];
 function guidePages(c){let i=0;const host=c.cnt;
   const sb=el('img','',{position:'absolute',left:0,top:0,width:'402px',zIndex:5,pointerEvents:'none'});sb.src='assets/statusbar.webp';host.appendChild(sb);
   const skip=text(host,300,62,82,'<div style="text-align:right;font-size:14px;font-weight:500;color:#8b95a1;padding:6px 0">건너뛰기</div>');skip.style.zIndex=6;
-  hsEl(host,290,56,104,40,()=>{log('tap','앱 소개 건너뛰기 '+(i+1)+'/4');go('ob1');},'앱 소개 건너뛰기');
+  hsEl(host,290,56,104,40,()=>{log('tap','앱 소개 건너뛰기 '+(i+1)+'/'+GUIDE.length);go('ob1');},'앱 소개 건너뛰기');
   const stage=el('div','ov',Object.assign(box(0,96,402,560),{overflow:'hidden'}));host.appendChild(stage);
   const dots=el('div','ov',Object.assign(box(0,688,402,10),{display:'flex',justifyContent:'center',gap:'6px'}));host.appendChild(dots);
   const btn=btnLabel(host,20,785,362,56,'다음',true,()=>next(1));
-  const hint=el('div','ov',Object.assign(box(0,712,402,24),{display:'flex',justifyContent:'center',alignItems:'center',gap:'6px',fontSize:'13px',fontWeight:500,color:'#8b95a1',transition:'opacity .3s',pointerEvents:'none'}),'옆으로 넘겨서 친구들을 만나 보세요<span style="display:inline-block;animation:hintSwipe 1.4s ease-in-out infinite">›</span>');host.appendChild(hint);
+  const hint=el('div','ov',Object.assign(box(0,712,402,24),{display:'flex',justifyContent:'center',alignItems:'center',gap:'6px',fontSize:'13px',fontWeight:500,color:'#8b95a1',transition:'opacity .3s',pointerEvents:'none'}),'옆으로 넘겨서 둘러보세요<span style="display:inline-block;animation:hintSwipe 1.4s ease-in-out infinite">›</span>');host.appendChild(hint);
   const draw=(dir)=>{const g=GUIDE[i];
     const pg=el('div','gpage',{position:'absolute',left:0,top:0,width:'402px',height:'560px',animation:dir?`gIn${dir>0?'R':'L'} .42s cubic-bezier(.2,.8,.2,1) both`:'none'});
-    pg.innerHTML=`<div style="display:flex;justify-content:center;margin-top:12px"><span style="display:inline-block;padding:5px 12px;border-radius:20px;border:1.2px solid ${g.col};color:${g.col};font-size:13px;font-weight:600;letter-spacing:-.2px">${g.cat}</span></div>
+    const ALL=[['allulose',40,250,120,0],['aspartame',250,240,118,.6],['stevia',112,300,178,.3],['erythritol',262,380,96,.9]];
+    pg.innerHTML=(g.all?`<div style="height:41px"></div>`:`<div style="display:flex;justify-content:center;margin-top:12px"><span style="display:inline-block;padding:5px 12px;border-radius:20px;border:1.2px solid ${g.col};color:${g.col};font-size:13px;font-weight:600;letter-spacing:-.2px">${g.cat}</span></div>`)+`
      <div style="text-align:center;font-size:24px;font-weight:700;color:#0d121c;letter-spacing:-.6px;margin-top:14px;line-height:33px">${g.title}</div>
      <div style="text-align:center;font-size:15px;font-weight:500;color:#6b7684;letter-spacing:-.3px;line-height:23px;margin-top:10px">${g.body}</div>
      <div style="position:absolute;left:66px;top:205px;width:269px;height:269px;border-radius:50%;background:radial-gradient(circle,${g.aura}80 0%,${g.aura}33 45%,${g.aura}00 70%);filter:blur(16px);animation:gAura 2.4s ease-in-out infinite"></div>
-     <img src="assets/ch_${g.k}.webp" alt="" draggable="false" style="position:absolute;left:101px;top:280px;width:200px;height:200px;object-fit:contain;animation:gFloat 2.4s ease-in-out infinite">
+     ${g.all?ALL.map(([k,x,y,w,d])=>`<img src="assets/ch_${k}.webp" alt="" draggable="false" style="position:absolute;left:${x}px;top:${y}px;width:${w}px;height:${w}px;object-fit:contain;animation:gFloat 2.4s ease-in-out ${d}s infinite">`).join(''):`<img src="assets/ch_${g.k}.webp" alt="" draggable="false" style="position:absolute;left:101px;top:280px;width:200px;height:200px;object-fit:contain;animation:gFloat 2.4s ease-in-out infinite">`}
      <div style="position:absolute;left:146px;top:498px;width:110px;height:12px;border-radius:50%;background:${g.aura}38;filter:blur(4px);animation:gShadow 2.4s ease-in-out infinite"></div>`;
     stage.querySelectorAll('.gpage').forEach(o=>{o.style.animation=`gOut${dir>0?'L':'R'} .3s ease both`;setTimeout(()=>o.remove(),300);});
     stage.appendChild(pg);
     dots.innerHTML=GUIDE.map((_,j)=>`<span style="height:6px;width:${j===i?18:6}px;border-radius:3px;background:${j===i?'#0d121c':'#d1d6db'};transition:width .25s"></span>`).join('');
-    btn.textContent=i===GUIDE.length-1?'내 기준 만들러 가기':'다음';hint.style.opacity=i===0?1:0;log('intro',(i+1)+'/4 '+g.k);};
+    btn.textContent=i===GUIDE.length-1?'내 기준 만들러 가기':'다음';hint.style.opacity=i===0?1:0;log('intro',(i+1)+'/'+GUIDE.length+' '+(g.k||'all'));};
   const next=d=>{const n=i+d;if(n<0)return;if(n>=GUIDE.length){go('ob1');return;}i=n;draw(d);};
   let sx=null;host.addEventListener('pointerdown',e=>{sx=e.clientX;});host.addEventListener('pointerup',e=>{if(sx==null)return;const dx=(e.clientX-sx)/(SCALE||1);sx=null;if(Math.abs(dx)>45)next(dx<0?1:-1);});
   draw(0);}
