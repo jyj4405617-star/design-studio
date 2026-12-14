@@ -9,7 +9,7 @@ function fit(){
   const mob=isMobile();document.body.classList.toggle('mobile',mob);document.body.classList.toggle('pc',!mob);
   /* 모바일: 가로를 꽉 채우고 세로는 기기 높이에 맞춤(PH). 실제 폰엔 자체 상태바·홈 표시가 있으니
      디자인의 가짜 상태바(위 44)와 홈 표시줄 여백(아래 13)은 잘라 냄. 짧은 기기에선 본문이 스크롤되고 하단 버튼은 아래에 고정 */
-  if(mob){const T=44,B=13;SCALE=innerWidth/W;const vis=innerHeight/SCALE;PH=Math.round(vis+T+B);CROP=T;
+  if(mob){const T=50,B=24;SCALE=innerWidth/W;const vis=innerHeight/SCALE;PH=Math.round(vis+T+B);CROP=T;
     device.style.height=innerHeight+'px';device.style.overflow='hidden';}
   else{PH=H;CROP=0;SCALE=Math.min(1,(innerHeight-48)/H,(innerWidth-360)/W);if(SCALE<.5)SCALE=Math.min(1,(innerHeight-48)/H);device.style.height=H*SCALE+'px';device.style.overflow='';}
   phone.style.height=PH+'px';
@@ -101,6 +101,7 @@ function build(id){const D=SCREENS[id];if(!D)throw new Error('no screen '+id);co
   if(D.tabs)addTabs(ctx,D.tabs,D);
   if(D.anim)ctx.anims=addLayers(cnt,D.anim,D.dur||2.4);
   if(D.init)D.init(ctx);
+  if(D.img&&!D.bot&&document.body.classList.contains('mobile')){const hh=D.h||H;const cv=el('div','',{position:'absolute',left:'124px',top:(hh-27)+'px',width:'154px',height:'23px',background:D.homeBg||(D.bg&&D.bg!=='transparent'?D.bg:'#fff'),zIndex:5,pointerEvents:'none'});cnt.appendChild(cv);}
   if(!D.noHome)s.appendChild(el('div','homeind'));
   if(PH<H&&!D.bot&&!D.tabs&&!D.noPin&&D.img&&(D.h||H)<=H)pinBottom(ctx);
   s._ctx=ctx;return s;}

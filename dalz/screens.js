@@ -472,7 +472,7 @@ my_edit:{img:'s36',bg:'#f8fafc',name:'내 정보 수정',hs:[[12,66,40,40,'back'
 prod_home:{img:'s67',name:'제품 탐색',tabs:['c',[12,99,186,273],793,56],
  hs:[[22,118,361,49,'go:prod_typing','','검색창'],[20,195,362,50,'toast:내 기준에 맞는 제품 전체 보기','','나의 기준에 맞는 제품'],[20,265,103,150,'toast:라라스윗 저당 초코퐁당 상세는 준비 중이에요','','저당 초코퐁당'],[149,265,103,150,'go:prod_search','','립톤 제로 아이스티'],[278,265,103,150,'toast:롯데 밀키스 제로 상세는 준비 중이에요','','밀키스 제로'],[20,458,362,50,'toast:새롭게 발견된 단맛 전체 보기','','새롭게 발견된 단맛'],[20,528,362,64,'toast:닥터유 에너지바 저당 — 사용자 제보 상품이에요','','닥터유 에너지바 저당'],[20,603,362,64,'toast:라라스윗 생요거트바 — 사용자 제보 상품이에요','','라라스윗 생요거트바'],[20,679,362,64,'toast:제로 펩시 요거트향 — 사용자 제보 상품이에요','','제로 펩시 요거트향']],
  init(c){prodHomeTags(c);}},
-prod_typing:{img:'s68',name:'제품 탐색 · 검색 입력',
+prod_typing:{img:'s68',homeBg:'#d0d5dc',name:'제품 탐색 · 검색 입력',
  hs:[[0,0,402,112,'back','','닫기'],[0,172,402,358,'back','','키보드 내리기'],[304,748,96,48,()=>prodSearch(),'','return'],[105,748,196,48,()=>prodType(' '),'','space']],
  init(c){cover(c.cnt,58,124,318,36,'#eef2f6');const i=el('input','inp',Object.assign(box(60,121,316,42),{fontSize:'16px',background:'#eef2f6',paddingLeft:'6px'}));i.placeholder='어떤 제품이 궁금하신가요?';i.setAttribute('enterkeyhint','search');i.value=S.pq||'';
   i.addEventListener('input',()=>{S.pq=i.value;});i.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();prodSearch();}});c.cnt.appendChild(i);S._pqEl=i;setTimeout(()=>i.focus(),350);
