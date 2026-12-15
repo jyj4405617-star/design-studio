@@ -655,7 +655,7 @@ village:{img:'s58k',h:874,bg:'#e2d6d9',name:'내 마을',noHome:false,
 
 /* mission & quiz */
 mission:{img:'s39',h:942,name:'미션 홈',top:['s39t',104],bot:['s39m',95],tabs:['b',TB_STD,795,54],
- hs:[[12,56,40,40,'back','t','뒤로'],[31,268,117,38,()=>{S.quiz={};go('q1');},'','퀴즈 풀러 가기'],[20,160,362,155,()=>{S.quiz={};go('q1');},'','퀴즈 카드'],[20,400,290,76,'go:store','','연남동 가게 정보 3개'],[20,476,290,76,'go:map3d','','FIRST SCOUT'],[20,552,290,76,'go:info_info','','다시 확인하기'],[20,705,362,80,'go:badges','','꾸준한 탐험가']],
+ hs:[[12,56,40,40,'back','t','뒤로'],[31,268,117,38,()=>{S.quiz={};go('q1');},'','퀴즈 풀러 가기'],[20,160,362,155,()=>{S.quiz={};go('q1');},'','퀴즈 카드'],[20,705,362,80,'go:badges','','꾸준한 탐험가']],
  paint(c){c.cnt.querySelectorAll('.dyn').forEach(e=>e.remove());const pb=cover(c.cnt,314,630,76,48,'#fff',5);pb.classList.add('dyn');const done=!!S.shareDone;const pill=el('div','ov dyn',Object.assign(box(322.3,640.3,59.4,27.3),{zIndex:6,borderRadius:'14px',background:done?'#f2f4f6':'#0d121c',color:done?'#8b95a1':'#fff',fontSize:'14px',fontWeight:700,display:'flex',alignItems:'center',justifyContent:'center',letterSpacing:'-.2px',pointerEvents:'none'}),done?'완료':'받기');c.cnt.appendChild(pill);if(!done){const h=el('div','hs dyn',box(314,632,76,44));h.addEventListener('click',e=>{e.stopPropagation();S.shareDone=true;S.points+=30;log('tap','공유 포인트 받기');toast('+30P를 받았어요');this.paint(c);});c.cnt.appendChild(h);}},
  init(c){this.paint(c);cover(c.cnt,86,768,240,20,'#fff',5);text(c.cnt,90.3,769.5,236,'<div style="font-size:13px;line-height:17px;color:#697586;letter-spacing:-.2px">미션 3개만 더 하면 뱃지를 받아요 ›</div>').style.zIndex=6;}},
 q1:qScreen('s40','Q1 아스파탐',1,'X','q1ok','q1no'),q2:qScreen('s42','Q2 스테비아',2,'O','q2ok','q2no'),q3:qScreen('s43','Q3 에리스리톨',3,'O','q3ok','q3no'),
