@@ -86,7 +86,7 @@ export function createUI(root,{town3d,data,matches,state,colorFor,byId}){
 
  const locBtn=h('button',{class:'loc-btn',type:'button','aria-label':'내 위치',onclick:()=>{closeSheet();town3d.focusMe?.();}},h('span',{html:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="2.6" fill="currentColor" stroke="none"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3"/></svg>'}));
  const top=h('div',{class:'top'},search,results);
- chips.prepend(mineBtn);const chipRow=h('div',{class:'chip-row'},swBtn,chips);
+ const chipRow=h('div',{class:'chip-row'},swBtn,chips);
  const filters=h('div',{class:'filters'},chipRow,swMenu,viewBtn,locBtn);
 
  // ── store sheet ("새로운 기록"): half (top 491) ↔ full (top 113, under the search bar)
