@@ -570,7 +570,7 @@ store:{name:'매장 반 시트 (실제 지도)',bg:'transparent',noHome:true,
 ...Object.fromEntries([['info_home','s2i',1300,'홈'],['info_menu','s3h',1518,'메뉴'],['info_review','s4g',996,'리뷰'],['info_photo','s5g',942,'사진'],['info_info','s6g',930,'정보']].map(([id,img,h,nm])=>[id,{img,h,bg:'#fff',name:'매장 정보 · '+nm,top:['s26t',62],topShow:'scroll',
  hs:IHS([[12,57,378,50,'go:prod_search','','검색'],[340,130,48,48,()=>tab('map3d'),'','닫기'],[20,316,83,41,'toast:길찾기는 지도 앱으로 연결돼요','','길찾기'],[111,316,99,41,'go:rp_menu','','제보하기'],
   [20,580,72,44,'replace:info_home','','탭 홈'],[95,580,75,44,'replace:info_menu','','탭 메뉴'],[172,580,75,44,'replace:info_review','','탭 리뷰'],[249,580,75,44,'replace:info_photo','','탭 사진'],[326,580,72,44,'replace:info_info','','탭 정보'],
-  ...(id==='info_home'?[[20,1208,362,56,()=>{S._recStore='제로베이커리 연남점';go('record_new');},'','오늘 먹은 메뉴 기록하기'],[20,700,362,90,'replace:info_menu'],[20,790,362,90,'replace:info_menu'],[20,968,362,60,'go:prod_detail','','칠성사이다 제로']]:[])]),init(c){favBtn(c.cnt,306,140);addrDrop(c.cnt,237);if(id==='info_info'){cover(c.cnt,98,846,260,22,'#fff',6);text(c.cnt,100,846,240,'<div style="font-size:15px;line-height:21px;color:#191f28">02-332-1234</div>').style.zIndex=7;}if(id==='info_home'){myVisits(c);infoMenuRows(c);}if(id==='info_photo')photoFilter(c);}}])),
+  ...(id==='info_home'?[[20,1201,362,56,()=>{S._recStore='제로베이커리 연남점';go('record_new');},'','오늘 먹은 메뉴 기록하기'],[20,700,362,90,'replace:info_menu'],[20,790,362,90,'replace:info_menu'],[20,945,362,66,'go:prod_detail','','칠성사이다 제로']]:[])]),init(c){favBtn(c.cnt,306,140);addrDrop(c.cnt,237);if(id==='info_info'){cover(c.cnt,98,846,260,22,'#fff',6);text(c.cnt,100,846,240,'<div style="font-size:15px;line-height:21px;color:#191f28">02-332-1234</div>').style.zIndex=7;}if(id==='info_home'){infoMenuRows(c);myVisits(c);}if(id==='info_photo')photoFilter(c);}}])),
 
 /* 제보 */
 ...Object.fromEntries([['rp_menu','s9b','all'],['rp_menu_pkg','s11b','pkg'],['rp_menu_mfg','s12b','mfg']].map(([id,img,kind])=>[id,{img,top:['s26t',62],name:'제보 · 메뉴 선택',
@@ -1016,12 +1016,13 @@ function favBtn(host,x,y,w=32){const on=el('img','',Object.assign(box(x,y,w,w),{
 function infoMenuRows(c){const CHV='<svg width="8" height="14" viewBox="0 0 8 14" style="flex:none"><path d="M1.5 1.5L6.5 7l-5 5.5" fill="none" stroke="#b0b8c1" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
  const T=66;const row=(top,h,img,n,sw)=>{const r=el('div','ov',Object.assign(box(20,top,362,h),{zIndex:7,display:'flex',alignItems:'center',gap:'16px',pointerEvents:'none'}),`<img src="assets/rpm_${img}.webp" alt="" style="width:${T}px;height:${T}px;border-radius:14px;flex:none;display:block"><div style="flex:1;min-width:0"><div style="font-size:18px;font-weight:600;color:#191f28;letter-spacing:-.36px;line-height:24px;white-space:nowrap">${n}</div><div style="display:flex;margin-top:6px">${sprT(sw)}</div></div>${CHV}`);c.cnt.appendChild(r);};
  cover(c.cnt,0,664,402,191,'#fff',6);row(664,95.5,'muffin','초콜릿 머핀','스테비아');c.cnt.appendChild(el('div','ov',Object.assign(box(20,759,362,1),{background:'#f2f4f6',zIndex:7})));row(760,95,'latte','아이스 카페 라떼','스테비아');
- cover(c.cnt,0,930.7,402,102.3,'#fff',6);row(930.7,102.3,'chilsung','칠성사이다 제로','수크랄로스');}
-function myVisits(c){const y=1104;cover(c.cnt,0,1090,402,210,'#fff',6);
+ cover(c.cnt,0,930.7,402,160,'#fff',6);row(930.7,95.5,'chilsung','칠성사이다 제로','수크랄로스');
+ c.cnt.appendChild(el('div','ov',Object.assign(box(0,1026,402,57),{zIndex:6,pointerEvents:'none',background:'url(assets/s2i.webp) 0 -1033px/402px auto no-repeat'})));}
+function myVisits(c){const y=1097;cover(c.cnt,0,1083,402,217,'#fff',6);
  const row=el('div','ov',Object.assign(box(20,y,362,84),{display:'flex',gap:'14px',zIndex:7}));c.cnt.appendChild(row);
  const card=(lab,val,sub)=>{const d=el('div','',{flex:'1',minWidth:'0',height:'84px',background:'#f2f4f6',borderRadius:'14px',padding:'0 18px',boxSizing:'border-box',display:'flex',flexDirection:'column',justifyContent:'center'},`<div style="font-size:13px;color:#8b95a1;font-weight:500">${lab}</div><div style="display:flex;align-items:baseline;gap:6px;margin-top:4px;white-space:nowrap"><span style="font-size:22px;font-weight:700;color:#191f28;letter-spacing:-.4px">${val}</span><span style="font-size:12.5px;color:#8b95a1;font-weight:500">${sub}</span></div>`);row.appendChild(d);};
  card('방문 횟수','4회','이번 달 2회');card('마지막 방문','3일 전','12월 6일');
- const b=btnLabel(c.cnt,20,1208,362,56,'오늘 먹은 메뉴 기록하기');b.style.pointerEvents='none';b.style.zIndex=7;}
+ const b=btnLabel(c.cnt,20,1201,362,56,'오늘 먹은 메뉴 기록하기');b.style.pointerEvents='none';b.style.zIndex=7;}
 
 /* 메뉴 제보: 검색창 실제 동작 (이름·설명으로 찾고, 결과에서 바로 고르기) */
 /* 온보딩과 같은 감미료 계열 설명 말풍선 (ⓘ 누르면) — 성분 정보 수정 · 감미료 선택 시트 공용 */
