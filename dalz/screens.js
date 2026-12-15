@@ -889,8 +889,8 @@ function onMount(id,dir){document.querySelectorAll('.coach').forEach(e=>e.remove
   if(id==='store'&&TOWN_OK){let n=0;clearInterval(window.__stT);window.__stT=setInterval(()=>{let z=null;try{z=townEl&&townEl.contentWindow&&townEl.contentWindow.zeroTown;}catch(e){}if(z&&z.town3d.focusFront){clearInterval(window.__stT);try{z.ui.closeSheet&&z.ui.closeSheet();z.town3d.focusFront('686520677',{sheetPx:384});}catch(e){}}if(++n>60)clearInterval(window.__stT);},120);}
   else if(id==='map3d'){try{const z=townEl&&townEl.contentWindow&&townEl.contentWindow.zeroTown;if(z&&dir==='back')z.town3d.clearFocus();}catch(e){}}
   if(on){const p=townProfile();try{localStorage.setItem('zeroTown.profile',p);}catch(e){}
-    if(!townEl){townEl=el('iframe','',{position:'absolute',left:0,top:0,width:'402px',height:'100%',border:'0',zIndex:0,background:'#eef1f5'});townEl.title='3D 지도';townEl.addEventListener('load',hookTown);townEl.src='town/index.html';phone.insertBefore(townEl,phone.firstChild);}
-    else if(p!==townProf){try{townEl.contentWindow.location.reload();}catch(e){townEl.src='town/index.html';}}
+    if(!townEl){townEl=el('iframe','',{position:'absolute',left:0,top:0,width:'402px',height:'100%',border:'0',zIndex:0,background:'#eef1f5'});townEl.title='3D 지도';townEl.addEventListener('load',hookTown);townEl.src='town/index.html?v=7';phone.insertBefore(townEl,phone.firstChild);}
+    else if(p!==townProf){try{townEl.contentWindow.location.reload();}catch(e){townEl.src='town/index.html?v=7';}}
     townProf=p;clearTimeout(townHideT);townEl.style.visibility='visible';}
   else if(townEl&&townEl.style.visibility!=='hidden'){clearTimeout(townHideT);townHideT=setTimeout(()=>{if(cur()&&cur().id!=='map3d')townEl.style.visibility='hidden';},360);}}
 const BADGES={
@@ -972,7 +972,7 @@ function rpSearchList(c,repaint){const q=(S._rpq||'').replace(/\s/g,'');if(!q)re
 
 /* 「서울 마포구 ⌄」 누르면 전체 주소가 펼쳐짐 */
 function addrDrop(host,y0){let open=false,pop=null;cover(host,144,y0-1,14,15,'#fff',6);
- const ch=el('div','ov',Object.assign(box(145,y0+2,12,10),{zIndex:7,pointerEvents:'none',transition:'transform .2s'}),'<svg width="12" height="10" viewBox="0 0 12 10"><path d="M1.5 3l4.5 4.5L10.5 3" fill="none" stroke="#4e5968" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>');host.appendChild(ch);
+ const ch=el('div','ov',Object.assign(box(144.7,y0+1.3,12,12),{zIndex:7,pointerEvents:'none',transition:'transform .2s',display:'flex',alignItems:'center',justifyContent:'center'}),'<svg width="10" height="6" viewBox="0 0 10 6" style="display:block;overflow:visible"><path d="M1 1l4 4 4-4" fill="none" stroke="#6b7684" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>');host.appendChild(ch);
  const close=()=>{open=false;ch.style.transform='';if(pop){pop.remove();pop=null;}};
  const h=el('div','hs',box(66,y0-9,100,30));h.dataset.l='주소 펼치기';h.style.zIndex=8;host.appendChild(h);
  h.addEventListener('click',e=>{e.stopPropagation();if(open){close();return;}open=true;ch.style.transform='rotate(180deg)';log('tap','주소 펼치기');
