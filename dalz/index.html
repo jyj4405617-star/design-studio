@@ -114,10 +114,14 @@ body.mobile.admin #device{display:none}body.mobile.admin #stage{align-items:stre
 @keyframes gFloat{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-14px) rotate(-5deg)}}@keyframes gAura{0%,100%{transform:scale(1);opacity:.75}50%{transform:scale(1.1);opacity:1}}@keyframes gShadow{0%,100%{transform:scaleX(1);opacity:1}50%{transform:scaleX(.82);opacity:.6}}@keyframes gInR{from{transform:translateX(60px);opacity:0}to{transform:none;opacity:1}}@keyframes gInL{from{transform:translateX(-60px);opacity:0}to{transform:none;opacity:1}}@keyframes gOutL{to{transform:translateX(-60px);opacity:0}}@keyframes gOutR{to{transform:translateX(60px);opacity:0}}@keyframes tipIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
 @keyframes hintBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
 .vchar{position:absolute}.vfl{width:100%;height:100%;animation:vFloat 3s ease-in-out infinite}
-@keyframes vFloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-6px) rotate(2deg)}}
-.vbd{position:relative;width:100%;height:100%;transform-origin:50% 100%}.vbd img{width:100%;height:100%;object-fit:contain;display:block;pointer-events:none;filter:drop-shadow(0 6px 6px rgba(60,30,60,.18))}
+@keyframes vFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.vsh{position:absolute;border-radius:50%;background:radial-gradient(closest-side,rgba(40,70,50,.22),rgba(40,70,50,0));animation:vShadow 3s ease-in-out infinite;pointer-events:none}
+@keyframes vShadow{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(.82);opacity:.7}}
+.vheart{position:absolute;transform:translate(-50%,0);animation:vHeart .9s ease-out forwards;pointer-events:none;z-index:2}
+@keyframes vHeart{0%{opacity:0;transform:translate(-50%,6px) scale(.5)}25%{opacity:1;transform:translate(-50%,-6px) scale(1.1)}100%{opacity:0;transform:translate(-50%,-26px) scale(.9)}}
+.vbd{position:relative;width:100%;height:100%;transform-origin:50% 100%}.vbd img{width:100%;height:100%;display:block;pointer-events:none}
 .vbd.hop{animation:vHop .7s cubic-bezier(.3,.7,.4,1)}
-@keyframes vHop{0%{transform:scale(1,1)}15%{transform:scale(1.14,.84)}40%{transform:translateY(-22px) scale(.92,1.1)}62%{transform:translateY(0) scale(1.1,.9)}80%{transform:scale(.97,1.04)}100%{transform:scale(1,1)}}
+@keyframes vHop{0%{transform:scale(1,1)}15%{transform:scale(1.08,.9)}40%{transform:translateY(-18px) scale(.96,1.05)}62%{transform:translateY(0) scale(1.05,.95)}80%{transform:scale(.99,1.02)}100%{transform:scale(1,1)}}
 .vsm{position:absolute;left:50%;width:30%;transform:translate(-50%,-10%) scale(.2);opacity:0;transition:.25s;filter:drop-shadow(0 1px 1px rgba(0,0,0,.15))}
 .vbl{position:absolute;width:16%;height:9%;border-radius:50%;background:rgba(255,120,150,.55);opacity:0;transition:.25s;filter:blur(1px)}
 .vbd.happy .vsm{opacity:1;transform:translate(-50%,-10%) scale(1)}.vbd.happy .vbl{opacity:1}
@@ -145,7 +149,7 @@ body.mobile.admin #device{display:none}body.mobile.admin #stage{align-items:stre
 <script src="tabicons.js"></script>
 <script src="engine.js?v=1217d"></script>
 <script src="track.js?v=4"></script>
-<script src="screens.js?v=1217g"></script>
+<script src="screens.js?v=1217h"></script>
 <script src="stats.js?v=4"></script>
 <script src="townpal.js?v=2"></script>
 </body>

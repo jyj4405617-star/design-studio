@@ -238,7 +238,7 @@ const VSTORES=[
  {name:'제로초이스 연남점',cat:'편의점',cp:90,sw:['에리스리톨','스테비아','알룰로스'],msg:'거의 모든 정보가 모였어요!',bid:'MA0101202601A0036217',hs:[[181,466,90,83],[150,555,150,150]]}];
 const VOWNERS={p1:{name:'달지 주민',n:7},p2:{name:'제로러버',n:4},p3:{name:'슈가헌터',n:9},p4:{name:'연남동 빵순이',n:3}};
 const VLINES=['성분표 먼저 확인하는 습관, 멋져요!','에리스리톨은 혈당을 거의 올리지 않아요','알룰로스는 무화과에도 아주 조금 들어 있어요','오늘 먹은 단맛, 기록해 볼까요?','매장 정보를 제보하면 포인트가 쌓여요','당알코올은 많이 먹으면 배가 더부룩할 수 있어요','스테비아는 설탕보다 훨씬 달아요','새 매장을 발견하면 마을이 커져요!','오늘도 나에게 맞는 단맛 찾기, 응원해요!','PKU가 있다면 아스파탐은 꼭 피해 주세요'];
-const VCHARS=[['sun',84,457,58,.68],['hexagon',275,507,62,.66],['star',288,346,62,.66],['flower',313,693,70,.64],['square',104,694,56,.66]];
+const VCHARS=[["orange", 55.33, 424.33, 49.0, 57.0, [47.33, 416.33, 40.67, 29.0]], ["star", 260.33, 316.0, 45.33, 58.33, null], ["hex", 246.33, 477.67, 51.0, 50.33, [238.33, 473.0, 34.0, 63.0]], ["blue", 276.67, 669.0, 61.33, 57.0, null]];
 function villageInit(c){const host=c.cnt,own=S._vOwner&&VOWNERS[S._vOwner];
  // 뒤로
  const bk=el('div','hs',Object.assign(box(4,56,40,40),{display:'flex',alignItems:'center',justifyContent:'center',zIndex:30}),'<svg width="22" height="22" viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8" fill="none" stroke="#0d121c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>');bk.addEventListener('click',e=>{e.stopPropagation();back();});host.appendChild(bk);
@@ -253,17 +253,18 @@ function villageInit(c){const host=c.cnt,own=S._vOwner&&VOWNERS[S._vOwner];
  hsEl(host,337,203,50,64,()=>sheet('vlist'),'다른 마을');
  // 매장 핀·건물 → 반 시트
  VSTORES.forEach((st,i)=>st.hs.forEach(([x,y,w,h])=>{const b=el('div','hs',Object.assign(box(x,y,w,h),{zIndex:8}));b.addEventListener('click',e=>{e.stopPropagation();S._vs=i;log('tap','마을 매장 '+st.name);sheet('vstore');});host.appendChild(b);}));
- // 라벨(제로카페)이 캐릭터 위에 오도록
- const lab=el('img','',Object.assign(box(6.67,430,85,18.3),{position:'absolute',zIndex:12,pointerEvents:'none'}));lab.src='assets/s58_lab.webp';host.appendChild(lab);
- // 떠다니는 캐릭터
- const chars=VCHARS.map(([k,x,y,sz,my],n)=>{const w=el('div','vchar',Object.assign(box(x-sz/2,y-sz/2,sz,sz),{zIndex:n===0?11:13,cursor:'pointer'}));
-  w.innerHTML=`<div class="vfl" style="animation-delay:${-n*0.7}s;animation-duration:${2.6+n*0.35}s"><div class="vbd"><img src="assets/vc_${k}.webp?v=2" draggable="false"><svg class="vsm" viewBox="0 0 40 20" style="top:${my*100}%"><path d="M8 5q12 12 24 0" fill="none" stroke="#fff" stroke-width="4.2" stroke-linecap="round"/></svg><i class="vbl" style="left:14%;top:${(my-.08)*100}%"></i><i class="vbl" style="right:14%;top:${(my-.08)*100}%"></i></div></div>`;
-  w.addEventListener('click',e=>{e.stopPropagation();vSay(w,true);});host.appendChild(w);return w;});
+ // 떠다니는 캐릭터: 피그마 「Frame 2147227551 · 수정본」의 캐릭터를 그 자리에서 그대로 잘라 와 움직임만 더함
+ const chars=VCHARS.map(([k,x,y,w,h,lab],n)=>{const sh=el('div','vsh',Object.assign(box(x+w*.18,y+h*.86,w*.64,h*.16),{zIndex:10,animationDelay:`${-n*0.7}s`,animationDuration:`${2.6+n*0.35}s`}));host.appendChild(sh);
+  const wr=el('div','vchar',Object.assign(box(x,y,w,h),{zIndex:11,cursor:'pointer'}));
+  wr.innerHTML=`<div class="vfl" style="animation-delay:${-n*0.7}s;animation-duration:${2.6+n*0.35}s"><div class="vbd"><img src="assets/vo_${k}.webp" draggable="false"></div></div>`;
+  wr.addEventListener('click',e=>{e.stopPropagation();vSay(wr,true);});host.appendChild(wr);
+  if(lab){const L=el('img','',Object.assign(box(lab[0],lab[1],lab[2],lab[3]),{position:'absolute',zIndex:12,pointerEvents:'none'}));L.src=`assets/vo_${k}_lab.webp`;host.appendChild(L);}
+  return wr;});
  let last=-1;const idle=()=>{if(!host.isConnected)return;let n;do{n=Math.floor(Math.random()*chars.length);}while(n===last&&chars.length>1);last=n;vSay(chars[n],false);c._vt=setTimeout(idle,5200+Math.random()*2500);};
  c._vt=setTimeout(idle,own?900:1800);
  if(own)setTimeout(()=>toast(own.name+'님의 마을에 놀러 왔어요'),350);}
 let _vLine=-1;
-function vSay(w,tap){const bd=w.querySelector('.vbd');if(tap){log('tap','마을 캐릭터');bd.classList.remove('hop','happy');void bd.offsetWidth;bd.classList.add('hop','happy');clearTimeout(w._ht);w._ht=setTimeout(()=>bd.classList.remove('happy'),1500);}
+function vSay(w,tap){const bd=w.querySelector('.vbd');if(tap){log('tap','마을 캐릭터');bd.classList.remove('hop');void bd.offsetWidth;bd.classList.add('hop');const hp=el('div','vheart',{left:'50%',top:'0'},'<svg width="16" height="15" viewBox="0 0 24 22"><path d="M12 21S2 14.5 2 7.5A5 5 0 0 1 12 5a5 5 0 0 1 10 2.5C22 14.5 12 21 12 21z" fill="#ff5c8d"/></svg>');w.appendChild(hp);setTimeout(()=>hp.remove(),900);}
  w.parentNode.querySelectorAll('.vbub').forEach(b=>b.remove());let n;do{n=Math.floor(Math.random()*VLINES.length);}while(n===_vLine);_vLine=n;
  const r=w.getBoundingClientRect(),hr=w.parentNode.getBoundingClientRect(),k=(SCALE||1);const cx=(r.left+r.width/2-hr.left)/k,ty=(r.top-hr.top)/k;
  const bw=Math.min(220,VLINES[n].length*12.5+28),lx=Math.max(10,Math.min(392-bw,cx-bw/2));
@@ -601,7 +602,7 @@ write:{img:'s53',name:'글쓰기',hs:[[14,58,36,36,'back','','뒤로'],[106,490,
  paint(c){c.cnt.querySelectorAll('.seg').forEach(e=>e.remove());c.cnt.querySelectorAll('.segc').length||cover(c.cnt,16,130,370,54,'#fff').classList.add('segc');[[20,'정보 공유',177],[205,'궁금해요',177]].forEach(([x,t,w])=>{const on=(S.cat||'정보 공유')===t;const b=el('div','chip seg',Object.assign(box(x,135,w,44),{borderRadius:'12px',fontSize:'16px',background:on?'#fff':'#f2f4f6',border:on?'1.5px solid #0d121c':'1.5px solid #f2f4f6',color:on?'#0d121c':'#6b7684',fontWeight:on?700:500}),t);b.addEventListener('click',e=>{e.stopPropagation();S.cat=t;this.paint(c);});c.cnt.appendChild(b);});},
  init(c){this.paint(c);const t=el('input','inp',Object.assign(box(20,225,362,45),{background:'#f2f4f6',borderRadius:'12px',padding:'0 16px',fontSize:'16px'}));t.placeholder='제목을 입력해 주세요';const a=el('textarea','inp',Object.assign(box(20,316,362,129),{background:'#f2f4f6',borderRadius:'12px',padding:'14px 16px',fontSize:'16px',resize:'none',lineHeight:'1.5'}));a.placeholder='먹어본 제품, 매장 정보, 몸의 반응 등을\n자유롭게 남겨주세요';c.cnt.append(t,a);
   writeExtra(c,t,a);}},
-village:{img:'s58v',h:874,bg:'#e2d6d9',name:'내 마을',noHome:false,
+village:{img:'s58c',h:874,bg:'#e2d6d9',name:'내 마을',noHome:false,
  init(c){villageInit(c);}},
 
 /* mission & quiz */
