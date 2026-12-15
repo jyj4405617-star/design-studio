@@ -1215,9 +1215,9 @@ Object.entries(STDHEAD).forEach(([id,[t,bg,ly]])=>{const D=SCREENS[id];if(!D)ret
 
 
 /* 우리 동네 공동 미션: 커뮤니티 홈 → 미션 화면으로 이동 */
-function shiftBelow(host,y0,dy){const sh=e=>{if(e.nodeType!==1||e.dataset.sh||e.classList.contains('base'))return;e.dataset.sh=1;const t=parseFloat(e.style.top);if(!isNaN(t)&&t>=y0)e.style.top=(t+dy)+'px';};
+function shiftBelow(host,y0,dy){const sh=e=>{if(e.nodeType!==1||e.dataset.sh||e.classList.contains('base'))return;e.dataset.sh=1;const t=parseFloat(e.style.top);if(!isNaN(t)&&t>=y0)e.style.top=(t+(typeof dy==='function'?dy(t):dy))+'px';};
  [...host.children].forEach(sh);new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(sh))).observe(host,{childList:true});}
-{const C=SCREENS.comm,o=C.init;C.init=function(c){const H=c.cnt,D=155;const bg=el('div','',Object.assign(box(0,434,402,1660-589),{position:'absolute',zIndex:1,pointerEvents:'none',background:'#fff url(assets/s59.webp) 0 -589px/402px auto no-repeat'}));bg.dataset.sh=1;H.appendChild(bg);H.style.height=(1660-D)+'px';shiftBelow(H,590,-D);if(o)o.call(this,c);};}
+{const C=SCREENS.comm,o=C.init;C.init=function(c){const H=c.cnt,D=155,E=18;const bg=el('div','',Object.assign(box(0,434,402,1660-434),{position:'absolute',zIndex:1,pointerEvents:'none',background:'linear-gradient(#fff 0,#fff 197px,#f4f6f9 197px)'}));bg.dataset.sh=1;H.appendChild(bg);const bg2=el('div','',Object.assign(box(0,816-D-E,402,1660-816),{position:'absolute',zIndex:1,pointerEvents:'none',background:'url(assets/s59.webp) 0 -816px/402px auto no-repeat'}));bg2.dataset.sh=1;H.appendChild(bg2);H.style.height=(1660-D-E)+'px';shiftBelow(H,590,t=>t>=816?-D-E:-D);if(o)o.call(this,c);};}
 {const M=SCREENS.mission,o=M.init;M.init=function(c){const H=c.cnt,I=187;shiftBelow(H,347,I);
  const bg=el('div','',Object.assign(box(0,347,402,942-347+I),{position:'absolute',zIndex:1,pointerEvents:'none',background:'#fff'}));bg.dataset.sh=1;H.appendChild(bg);
  const card=el('div','',Object.assign(box(16,367,370,139),{position:'absolute',zIndex:2,pointerEvents:'none',background:'url(assets/s59.webp) -16px -449.7px/402px auto no-repeat'}));card.dataset.sh=1;H.appendChild(card);
