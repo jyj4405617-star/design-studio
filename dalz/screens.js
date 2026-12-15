@@ -55,12 +55,14 @@ function guidePages(c){let i=0;const host=c.cnt;
   host.addEventListener('pointerup',e=>{if(e.pointerType==='touch')return;end();});host.addEventListener('pointerleave',e=>{if(e.pointerType==='touch')return;end();});
   draw(0);}
 /* ---------- 1215: 감미료 계열 i 정보 (OB5·OB6) ---------- */
-const CATINFO={polyol:['당알코올이란?','설탕보다 열량이 낮은 당류 대체제예요. 혈당을 덜 올리지만, 많이 먹으면 배가 더부룩하거나 설사를 할 수 있어요.','에리스리톨 · 말티톨 · 자일리톨 등'],
+const CATINFO={polyol:['당알코올이란?','설탕보다 열량이 낮은 당이에요. 혈당을 덜 올리지만 많이 먹으면 배가 불편할 수 있어요.','에리스리톨 · 말티톨 · 자일리톨 등'],
  rare:['희소당이란?','자연에 아주 적게 있는 당이에요. 설탕과 맛이 비슷하지만 열량이 거의 없고 혈당을 잘 올리지 않아요.','알룰로스 · D-리보오스 등'],
- natural:['천연 감미료란?','식물에서 얻은 고감미 감미료예요. 아주 적은 양으로 단맛을 내고 열량이 거의 없어요. 특유의 쓴 뒷맛이 날 수 있어요.','스테비아 · 감초추출물 등'],
- synthetic:['합성 감미료란?','화학적으로 만든 고감미 감미료예요. 설탕보다 수백 배 달아 아주 적은 양만 넣어요. 제로 음료에 흔해요.','수크랄로스 · 아스파탐 등']};
+ natural:['천연 감미료란?','식물에서 얻은 감미료예요. 아주 적은 양으로도 단맛이 강하고 열량이 거의 없어요.','스테비아 · 감초추출물 등'],
+ synthetic:['합성 감미료란?','화학적으로 만든 감미료예요. 설탕보다 수백 배 달아서 아주 적은 양만 넣어요.','수크랄로스 · 아스파탐 등']};
 function catInfo(c,list){let tip=null,curK='';
   const close=()=>{if(tip){tip.remove();tip=null;curK='';}};
+  const ICS='<svg width="15" height="15" viewBox="0 0 16 16" style="display:block"><circle cx="8" cy="8" r="7.1" fill="none" stroke="#8b95a1" stroke-width="1.35"/><rect x="7.33" y="6.9" width="1.34" height="4.7" rx=".67" fill="#8b95a1"/><circle cx="8" cy="4.75" r=".88" fill="#8b95a1"/></svg>';
+  for(const [x,y] of list){cover(c.cnt,x-1,y-1.5,19,19,'#fff',3);const ic=el('div','ov',Object.assign(box(x+0.5,y-0.3,15,15),{zIndex:4,pointerEvents:'none'}),ICS);c.cnt.appendChild(ic);}
   for(const [x,y,k] of list){hsEl(c.cnt,x-10,y-10,36,36,()=>{if(curK===k){close();return;}close();curK=k;const [t,d,ex]=CATINFO[k];
     tip=el('div','ov',Object.assign(box(20,y+30,320,10),{height:'auto',zIndex:40,background:'#191f28',borderRadius:'14px',padding:'12px 16px 13px',boxShadow:'0 6px 18px rgba(0,0,0,.16)',animation:'tipIn .18s ease both'}),
      `<div style="position:absolute;left:${x-20+1}px;top:-7px;width:0;height:0;border-left:7px solid transparent;border-right:7px solid transparent;border-bottom:8px solid #191f28"></div><div style="font-size:14px;font-weight:700;color:#fff;letter-spacing:-.2px">${t}</div><div style="font-size:13px;font-weight:500;color:#d1d6db;line-height:19px;margin-top:4px;letter-spacing:-.2px">${d}</div>`);
@@ -496,7 +498,7 @@ ob6:{img:'s28',h:995,name:'OB6 관심 성분',top:['s26t',62],bot:['s28m',155],h
  paint(c){c.cnt.querySelectorAll('.chip').forEach(e=>e.remove());OB6R.forEach(r=>sChip(c.cnt,r,S.prefer,()=>{if(S.avoid.has(r[3])&&S.prefer.has(r[3])){S.prefer.delete(r[3]);toast('회피 성분으로 고른 감미료예요');}refresh();}));},
  init(c){this.paint(c);cover(c.cnt,16,170,370,40,'#fff',6);text(c.cnt,20,174,362,'<div style="font-size:24px;line-height:32px;color:#0d121c;letter-spacing:0;white-space:nowrap"><b style="font-weight:700">관심 있는</b><span style="font-weight:500"> 감미료가 있나요?</span></div>');
   const IC='<svg width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7.2" fill="none" stroke="#8b95a1" stroke-width="1.3"/><rect x="7.35" y="7" width="1.3" height="4.6" rx=".65" fill="#8b95a1"/><circle cx="8" cy="4.9" r=".85" fill="#8b95a1"/></svg>';
-  const L=[[77,270,'polyol'],[64,458,'rare'],[94,560,'natural'],[94,705,'synthetic']];L.forEach(([x,y])=>{const ic=text(c.cnt,x,y+1,16,IC);ic.style.pointerEvents='none';});catInfo(c,L);scrollHint(c,155);}},
+  const L=[[77,270,'polyol'],[64,458,'rare'],[94,560,'natural'],[94,705,'synthetic']];catInfo(c,L.map(([x,y,k])=>[x,y+1,k]));scrollHint(c,155);}},
 ob7:{img:'s29',name:'OB7 설정 완료',dur:2.4,
  anim:[...sparks([[85.5,359.5,9,[.95],-1],[364.5,312.5,11,[1.15],1],[202,326,8,[.65,1.85],-1],[311,251,18,[.55,1.75],1],[227.5,233.5,13,[1.35],-1],[127,283,10,[.75,1.95],1],[28,238,16,[.25,1.45],1]],['#ff8fb1','#7fa9ff','#ffcf3e','#ff5c8d','#2cd3d4','#9b7bff','#ffb23e']),
   {k:'ell',b:[58,406.5,40,7],c:'#ff991f38',bl:4,t:'O:0=1C,0.45=0.4O,0.9=1I,1.2=1C,1.65=0.4O,2.1=1I SX:0=1C,0.45=0.55O,0.9=1I,0.95=1.15O,1.15=1C,1.2=1C,1.65=0.55O,2.1=1I,2.15=1.15O,2.35=1C'},
