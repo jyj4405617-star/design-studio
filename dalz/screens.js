@@ -527,6 +527,7 @@ ob7:{img:'s29',name:'OB7 설정 완료',dur:2.4,
   const hv=hl.length?hl[0]+(hl.length>1?' 외 '+(hl.length-1):''):'해당 없음';
   const blk=text(c.cnt,20,430,362,sec('선호 감미료',S.prefer)+sec('비선호 감미료',S.avoid)+`<div data-l="건강 정보" style="display:flex;align-items:center;justify-content:space-between;height:54px;border-top:1px solid #eef1f5;border-bottom:1px solid #eef1f5;cursor:pointer"><span style="font-size:16px;font-weight:600;color:#191f28">건강 정보</span><span style="display:flex;align-items:center;gap:6px;font-size:14px;color:#8b95a1">${hv}<svg width="7" height="12" viewBox="0 0 7 12"><path d="M1 1l5 5-5 5" fill="none" stroke="#b0b8c1" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>`,{maxHeight:'300px',overflowY:'auto',zIndex:8});
   blk.querySelector('[data-l]').addEventListener('click',e=>{e.stopPropagation();log('tap','건강 정보');go('ob4');});
+  cover(c.cnt,20,740,362,28,'#fff',8);text(c.cnt,20,743,362,'<div style="text-align:center;font-size:14px;line-height:22px;font-weight:500;color:#697586;letter-spacing:-.2px;white-space:nowrap">마이 › 내 정보 수정에서 언제든 바꿀 수 있어요</div>').style.zIndex=9;
   btnLabel(c.cnt,20,785,362,56,'내 기준으로 지도 보기',true,()=>tab('map3d'));}},
 
 /* map */
