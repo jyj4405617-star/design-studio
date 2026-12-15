@@ -391,7 +391,8 @@ export function createTown(container,{town,matches,trees=[],colorFor,pinColorFor
   for(const [k,u] of [['3d',img3d],['2d',img2d]])L.load(u,t=>{t.colorSpace=THREE.SRGBColorSpace;if(meFrames>1){t.repeat.set(1/meFrames,1);t.offset.set(Math.floor(meFrames/2)/meFrames,0);t.wrapS=THREE.ClampToEdgeWrapping;}t.anisotropy=renderer.capabilities.getMaxAnisotropy();t.generateMipmaps=true;meTex[k]=t;done();},undefined,()=>done());}
  function syncMe(){if(!me)return;const t=meTex['2d']||meTex['3d'];if(me.material.map!==t){me.material.map=t;me.material.needsUpdate=true;}}
  function animateMe(now){if(!me)return;const t=now/1000,dist=camera.position.distanceTo(controls.target);
-  const k=THREE.MathUtils.clamp(dist/160,.55,2.6)*(is2D?1.15:1),img=me.material.map&&me.material.map.image,ar=img?img.height/(img.width/meFrames):1;
+  const k=is2D?THREE.MathUtils.clamp(dist/160,.55,2.6)*1.15:1.5, // 3D: 실제 크기 고정 → 지도를 확대·축소하면 캐릭터도 건물과 같이 커지고 작아짐
+  img=me.material.map&&me.material.map.image,ar=img?img.height/(img.width/meFrames):1;
   if(meFrames>1){const f=Math.floor(meFrames/2);if(f!==meFrame){meFrame=f;for(const tx of Object.values(meTex))tx.offset.x=f/meFrames;}}
   if(is2D){ // 2D(위에서 내려다봄): 떠 있지 않고 링 위에 납작한 위치 표시처럼
    me.center.set(.5,.5);me.scale.set(3.3*k,3.3*k*ar,1);me.material.rotation=0;me.position.copy(ME_POS).setY(.4);meRing.scale.setScalar(3.1*k*(1+.05*Math.sin(t*2.2)));}

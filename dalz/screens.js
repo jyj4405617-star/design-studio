@@ -918,8 +918,8 @@ function onMount(id,dir){document.querySelectorAll('.coach').forEach(e=>e.remove
   if(id==='store'&&TOWN_OK){let n=0;clearInterval(window.__stT);window.__stT=setInterval(()=>{let z=null;try{z=townEl&&townEl.contentWindow&&townEl.contentWindow.zeroTown;}catch(e){}if(z&&z.town3d.focusFront){clearInterval(window.__stT);try{z.ui.closeSheet&&z.ui.closeSheet();z.town3d.focusFront('686520677',{sheetPx:384});}catch(e){}}if(++n>60)clearInterval(window.__stT);},120);}
   else if(id==='map3d'){try{const z=townEl&&townEl.contentWindow&&townEl.contentWindow.zeroTown;if(z&&dir==='back')z.town3d.clearFocus();}catch(e){}}
   if(on){const p=townProfile();try{localStorage.setItem('zeroTown.profile',p);}catch(e){}
-    if(!townEl){townEl=el('iframe','',{position:'absolute',left:0,top:0,width:'402px',height:'100%',border:'0',zIndex:0,background:'#eef1f5'});townEl.title='3D 지도';townEl.addEventListener('load',hookTown);townEl.src='town/index.html?v=9';phone.insertBefore(townEl,phone.firstChild);}
-    else if(p!==townProf){try{townEl.contentWindow.location.reload();}catch(e){townEl.src='town/index.html?v=9';}}
+    if(!townEl){townEl=el('iframe','',{position:'absolute',left:0,top:0,width:'402px',height:'100%',border:'0',zIndex:0,background:'#eef1f5'});townEl.title='3D 지도';townEl.addEventListener('load',hookTown);townEl.src='town/index.html?v=10';phone.insertBefore(townEl,phone.firstChild);}
+    else if(p!==townProf){try{townEl.contentWindow.location.reload();}catch(e){townEl.src='town/index.html?v=10';}}
     townProf=p;clearTimeout(townHideT);townEl.style.visibility='visible';}
   else if(townEl&&townEl.style.visibility!=='hidden'){clearTimeout(townHideT);townHideT=setTimeout(()=>{if(cur()&&cur().id!=='map3d'&&cur().id!=='map2d')townEl.style.visibility='hidden';},360);}}
 const BADGES={
@@ -977,8 +977,8 @@ function favBtn(host,x,y,w=32){const on=el('img','',Object.assign(box(x,y,w,w),{
  const h=el('div','hs',box(x-6,y-6,w+12,w+12));h.style.zIndex=8;h.dataset.l='즐겨찾기';h.addEventListener('click',e=>{e.stopPropagation();S.fav=!S.fav;on.style.opacity=S.fav?1:0;on.style.transform=S.fav?'scale(1)':'scale(.6)';log('tap',S.fav?'즐겨찾기 추가':'즐겨찾기 해제');toast(S.fav?'즐겨찾기에 담았어요':'즐겨찾기에서 뺐어요');});host.appendChild(h);}
 /* 이 매장에서 나의 기록: 라벨 → 큰 숫자 → 보조 설명이 숫자 바로 옆에 붙도록 다시 그림 */
 function myVisits(c){const y=1104;cover(c.cnt,0,1090,402,210,'#fff',6);
- const row=el('div','ov',Object.assign(box(20,y,362,64),{display:'flex',justifyContent:'center',gap:'10px',zIndex:7}));c.cnt.appendChild(row);
- const card=(lab,val,sub)=>{const d=el('div','',{width:'162px',height:'64px',background:'#f2f4f6',borderRadius:'14px',padding:'0 18px',boxSizing:'border-box',display:'flex',flexDirection:'column',justifyContent:'center',flex:'none'},`<div style="font-size:13px;color:#8b95a1;font-weight:500">${lab}</div><div style="display:flex;align-items:baseline;gap:6px;margin-top:4px;white-space:nowrap"><span style="font-size:22px;font-weight:700;color:#191f28;letter-spacing:-.4px">${val}</span><span style="font-size:12.5px;color:#8b95a1;font-weight:500">${sub}</span></div>`);row.appendChild(d);};
+ const row=el('div','ov',Object.assign(box(20,y,362,64),{display:'flex',gap:'8px',zIndex:7}));c.cnt.appendChild(row);
+ const card=(lab,val,sub)=>{const d=el('div','',{flex:'1',minWidth:'0',height:'64px',background:'#f2f4f6',borderRadius:'14px',padding:'0 18px',boxSizing:'border-box',display:'flex',flexDirection:'column',justifyContent:'center'},`<div style="font-size:13px;color:#8b95a1;font-weight:500">${lab}</div><div style="display:flex;align-items:baseline;gap:6px;margin-top:4px;white-space:nowrap"><span style="font-size:22px;font-weight:700;color:#191f28;letter-spacing:-.4px">${val}</span><span style="font-size:12.5px;color:#8b95a1;font-weight:500">${sub}</span></div>`);row.appendChild(d);};
  card('방문 횟수','4회','이번 달 2회');card('마지막 방문','3일 전','12월 6일');
  const b=btnLabel(c.cnt,20,1188,362,56,'오늘 먹은 메뉴 기록하기');b.style.pointerEvents='none';b.style.zIndex=7;}
 
