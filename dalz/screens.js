@@ -238,38 +238,44 @@ const VSTORES=[
  {name:'제로초이스 연남점',cat:'편의점',cp:90,sw:['에리스리톨','스테비아','알룰로스'],msg:'거의 모든 정보가 모였어요!',bid:'MA0101202601A0036217',hs:[[181,466,90,83],[150,555,150,150]]}];
 const VOWNERS={p1:{name:'달지 주민',n:7},p2:{name:'제로러버',n:4},p3:{name:'슈가헌터',n:9},p4:{name:'연남동 빵순이',n:3}};
 const VLINES=['성분표 먼저 확인하는 습관, 멋져요!','에리스리톨은 혈당을 거의 올리지 않아요','알룰로스는 무화과에도 아주 조금 들어 있어요','오늘 먹은 단맛, 기록해 볼까요?','매장 정보를 제보하면 포인트가 쌓여요','당알코올은 많이 먹으면 배가 더부룩할 수 있어요','스테비아는 설탕보다 훨씬 달아요','새 매장을 발견하면 마을이 커져요!','오늘도 나에게 맞는 단맛 찾기, 응원해요!','PKU가 있다면 아스파탐은 꼭 피해 주세요'];
-const VCHARS=[["orange", 55.33, 424.33, 49.0, 57.0, [47.33, 416.33, 40.67, 29.0]], ["star", 260.33, 316.0, 45.33, 58.33, null], ["hex", 246.33, 477.67, 51.0, 50.33, [238.33, 473.0, 34.0, 63.0]], ["blue", 276.67, 669.0, 61.33, 57.0, null]];
+const VCHARS=[["orange", 56.33, 426.33, 46.33, 55.0, [[128, 522], [160, 548], [125, 578], [104, 546]]], ["star", 261.67, 317.67, 55.33, 55.33, [[255, 335], [215, 306], [247, 352]]], ["hex", 247.67, 479.0, 49.0, 47.67, [[300, 500], [330, 540], [296, 566], [262, 533]]], ["blue", 277.67, 666.0, 59.33, 59.0, [[340, 705], [355, 748], [300, 772], [242, 780], [282, 752]]]];
 function villageInit(c){const host=c.cnt,own=S._vOwner&&VOWNERS[S._vOwner];
  // 뒤로
  const bk=el('div','hs',Object.assign(box(4,56,40,40),{display:'flex',alignItems:'center',justifyContent:'center',zIndex:30}),'<svg width="22" height="22" viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8" fill="none" stroke="#0d121c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>');bk.addEventListener('click',e=>{e.stopPropagation();back();});host.appendChild(bk);
  // 제목 · 발견한 매장 수 (조금 더 크게)
- cover(host,40,50,240,64,'#e2d6d9',6);
- text(host,44,53,300,`<div style="font-size:24px;font-weight:700;color:#191f28;letter-spacing:-.4px;line-height:34px">${own?own.name:(S.nick||'김제로')}님의 마을</div><div style="font-size:15px;font-weight:600;color:#4e5968;margin-top:3px">발견한 매장 <b style="color:#ff427b">${own?own.n:5}곳</b></div>`).style.zIndex=7;
+ cover(host,40,50,240,64,'#e1d5d7',16);
+ text(host,44,53,300,`<div style="font-size:24px;font-weight:700;color:#191f28;letter-spacing:-.4px;line-height:34px">${own?own.name:(S.nick||'김제로')}님의 마을</div><div style="font-size:15px;font-weight:600;color:#4e5968;margin-top:3px">발견한 매장 <b style="color:#ff427b">${own?own.n:5}곳</b></div>`).style.zIndex=17;
  // 포인트: 노란 코인 (내 마을만)
- if(own){cover(host,290,52,100,36,'#e2d6d9',6);cover(host,334,100,60,90,'#e2d6d9',6);}
- else{const coin=el('div','ov',Object.assign(box(302,58,24,24),{zIndex:7,pointerEvents:'none'}),'<svg width="24" height="24" viewBox="0 0 24 24"><defs><linearGradient id="cg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE066"/><stop offset="1" stop-color="#FFB703"/></linearGradient></defs><circle cx="12" cy="12" r="10.5" fill="url(#cg)" stroke="#F59F00" stroke-width="1.2"/><circle cx="12" cy="12" r="7.6" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1"/><path d="M9.6 16.4V7.8h3.1a2.6 2.6 0 010 5.2H9.6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>');
-  const wb=el('div','ov',Object.assign(box(300,56,28,28),{background:'#fff',borderRadius:'50%',zIndex:6}));host.appendChild(wb);host.appendChild(coin);
+ if(own){cover(host,288,50,104,40,'#e2d3db',16);cover(host,330,98,64,94,'#e2d3db',16);}
+ else{const coin=el('div','ov',Object.assign(box(302,58,24,24),{zIndex:17,pointerEvents:'none'}),'<svg width="24" height="24" viewBox="0 0 24 24"><defs><linearGradient id="cg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE066"/><stop offset="1" stop-color="#FFB703"/></linearGradient></defs><circle cx="12" cy="12" r="10.5" fill="url(#cg)" stroke="#F59F00" stroke-width="1.2"/><circle cx="12" cy="12" r="7.6" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1"/><path d="M9.6 16.4V7.8h3.1a2.6 2.6 0 010 5.2H9.6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>');
+  const wb=el('div','ov',Object.assign(box(300,56,28,28),{background:'#fff',borderRadius:'50%',zIndex:16}));host.appendChild(wb);host.appendChild(coin);
   hsEl(host,290,52,100,36,'go:points','포인트');hsEl(host,337,108,50,64,'toast:마을 상점은 곧 열려요','상점');}
  hsEl(host,337,203,50,64,()=>sheet('vlist'),'다른 마을');
  // 매장 핀·건물 → 반 시트
  VSTORES.forEach((st,i)=>st.hs.forEach(([x,y,w,h])=>{const b=el('div','hs',Object.assign(box(x,y,w,h),{zIndex:8}));b.addEventListener('click',e=>{e.stopPropagation();S._vs=i;log('tap','마을 매장 '+st.name);sheet('vstore');});host.appendChild(b);}));
- // 떠다니는 캐릭터: 피그마 「Frame 2147227551 · 수정본」의 캐릭터를 그 자리에서 그대로 잘라 와 움직임만 더함
- const chars=VCHARS.map(([k,x,y,w,h,lab],n)=>{const sh=el('div','vsh',Object.assign(box(x+w*.18,y+h*.86,w*.64,h*.16),{zIndex:10,animationDelay:`${-n*0.7}s`,animationDuration:`${2.6+n*0.35}s`}));host.appendChild(sh);
-  const wr=el('div','vchar',Object.assign(box(x,y,w,h),{zIndex:11,cursor:'pointer'}));
-  wr.innerHTML=`<div class="vfl" style="animation-delay:${-n*0.7}s;animation-duration:${2.6+n*0.35}s"><div class="vbd"><img src="assets/vo_${k}.webp" draggable="false"></div></div>`;
-  wr.addEventListener('click',e=>{e.stopPropagation();vSay(wr,true);});host.appendChild(wr);
-  if(lab){const L=el('img','',Object.assign(box(lab[0],lab[1],lab[2],lab[3]),{position:'absolute',zIndex:12,pointerEvents:'none'}));L.src=`assets/vo_${k}_lab.webp`;host.appendChild(L);}
-  return wr;});
- let last=-1;const idle=()=>{if(!host.isConnected)return;let n;do{n=Math.floor(Math.random()*chars.length);}while(n===last&&chars.length>1);last=n;vSay(chars[n],false);c._vt=setTimeout(idle,5200+Math.random()*2500);};
- c._vt=setTimeout(idle,own?900:1800);
+ // 마을 위 레이어(핀·라벨·버튼)는 캐릭터보다 위에
+ const ovl=el('img','',Object.assign(box(0,0,402,874),{position:'absolute',zIndex:14,pointerEvents:'none'}));ovl.src='assets/s58ov.webp';host.appendChild(ovl);
+ // 캐릭터: 피그마 수정본의 캐릭터를 온전한 모양으로 오려 와서 마을을 돌아다니게
+ const chars=VCHARS.map(([k,x,y,w,h,path],n)=>{const c={k,w,h,fx:x+w/2,fy:y+h,path,i:0,wait:600+n*700,t0:performance.now(),hop:0,phase:n*1.7};
+  c.sh=el('div','vsh',Object.assign(box(0,0,w*.62,h*.15),{zIndex:10}));host.appendChild(c.sh);
+  c.el=el('div','vchar',Object.assign(box(0,0,w,h),{zIndex:11,cursor:'pointer'}));c.el.innerHTML=`<div class="vbd"><img src="assets/vw_${k}.webp" draggable="false"></div>`;
+  c.el.addEventListener('click',e=>{e.stopPropagation();c.wait=Math.max(c.wait,1800);vSay(c,true);});host.appendChild(c.el);return c;});
+ let last=performance.now();const tick=now=>{if(!host.isConnected)return;const dt=Math.min(64,now-last)/1000;last=now;
+  for(const c of chars){let moving=false;if(c.wait>0){c.wait-=dt*1000;}else{const [tx,ty]=c.path[c.i],dx=tx-c.fx,dy=ty-c.fy,d=Math.hypot(dx,dy),sp=20*dt;
+    if(d<=sp){c.fx=tx;c.fy=ty;c.i=(c.i+1)%c.path.length;c.wait=1400+Math.random()*2600;}else{c.fx+=dx/d*sp;c.fy+=dy/d*sp;moving=true;c.dir=dx<0?-1:1;}}
+   const t=now/1000+c.phase;const lift=moving?Math.abs(Math.sin(t*8))*5:2.5+Math.sin(t*2.2)*2.5;const sq=moving?1+0.05*Math.cos(t*16):1;const tilt=moving?c.dir*4:0;
+   c.el.style.left=px(c.fx-c.w/2);c.el.style.top=px(c.fy-c.h-lift);c.el.style.zIndex=11+Math.round(c.fy/10)%3;
+   c.el.firstChild.style.transform=`rotate(${tilt}deg) scale(${2-sq},${sq})`;
+   const sw=c.w*.62*(1-lift/40);c.sh.style.width=px(sw);c.sh.style.left=px(c.fx-sw/2);c.sh.style.top=px(c.fy-c.h*.08);c.sh.style.opacity=1-lift/14;
+   if(c.bub){const bw=c.bub._w;c.bub.style.left=px(Math.max(8,Math.min(394-bw,c.fx-bw/2)));c.bub.style.top=px(c.fy-c.h-lift-c.bub._h-6);c.bub.lastChild.style.left=px(c.fx-parseFloat(c.bub.style.left)-5);}}
+  requestAnimationFrame(tick);};requestAnimationFrame(tick);
  if(own)setTimeout(()=>toast(own.name+'님의 마을에 놀러 왔어요'),350);}
 let _vLine=-1;
-function vSay(w,tap){const bd=w.querySelector('.vbd');if(tap){log('tap','마을 캐릭터');bd.classList.remove('hop');void bd.offsetWidth;bd.classList.add('hop');const hp=el('div','vheart',{left:'50%',top:'0'},'<svg width="16" height="15" viewBox="0 0 24 22"><path d="M12 21S2 14.5 2 7.5A5 5 0 0 1 12 5a5 5 0 0 1 10 2.5C22 14.5 12 21 12 21z" fill="#ff5c8d"/></svg>');w.appendChild(hp);setTimeout(()=>hp.remove(),900);}
- w.parentNode.querySelectorAll('.vbub').forEach(b=>b.remove());let n;do{n=Math.floor(Math.random()*VLINES.length);}while(n===_vLine);_vLine=n;
- const r=w.getBoundingClientRect(),hr=w.parentNode.getBoundingClientRect(),k=(SCALE||1);const cx=(r.left+r.width/2-hr.left)/k,ty=(r.top-hr.top)/k;
- const bw=Math.min(220,VLINES[n].length*12.5+28),lx=Math.max(10,Math.min(392-bw,cx-bw/2));
- const b=el('div','vbub',Object.assign(box(lx,ty-46,bw,38),{zIndex:20,height:'auto',minHeight:'36px',padding:'8px 12px'}),`<span>${VLINES[n]}</span><i style="left:${cx-lx-6}px"></i>`);w.parentNode.appendChild(b);b.style.top=px(ty-b.offsetHeight/k-10);
- setTimeout(()=>{b.classList.add('out');setTimeout(()=>b.remove(),300);},tap?2600:2200);}
+function vSay(c,tap){const bd=c.el.querySelector('.vbd');log('tap','마을 캐릭터');bd.classList.remove('hop');void bd.offsetWidth;bd.classList.add('hop');
+ const hp=el('div','vheart',{left:'50%',top:'0'},'<svg width="14" height="13" viewBox="0 0 24 22"><path d="M12 21S2 14.5 2 7.5A5 5 0 0 1 12 5a5 5 0 0 1 10 2.5C22 14.5 12 21 12 21z" fill="#ff5c8d"/></svg>');c.el.appendChild(hp);setTimeout(()=>hp.remove(),900);
+ const host=c.el.parentNode;host.querySelectorAll('.vbub').forEach(b=>b.remove());let n;do{n=Math.floor(Math.random()*VLINES.length);}while(n===_vLine);_vLine=n;
+ const b=el('div','vbub',{position:'absolute',zIndex:20,maxWidth:'150px',left:'0',top:'0'},`<span>${VLINES[n]}</span><i></i>`);host.appendChild(b);b._w=b.offsetWidth/(SCALE||1)||b.getBoundingClientRect().width/(SCALE||1);b._h=b.getBoundingClientRect().height/(SCALE||1);
+ b._w=Math.min(150,b.getBoundingClientRect().width/(SCALE||1));c.bub=b;clearTimeout(c._bt);c._bt=setTimeout(()=>{b.classList.add('out');setTimeout(()=>{b.remove();if(c.bub===b)c.bub=null;},260);},2400);}
 SCREENS.vstore={h:352,name:'마을 · 매장 반 시트',init(c){const st=VSTORES[S._vs||0],col=st.cp>=70?'#2fc1b5':st.cp>=50?'#5ccde0':st.cp>=30?'#ffa63d':'#ff6b8a';
  const w=el('div','',{padding:'8px 20px 0'});w.innerHTML=`<div style="width:40px;height:5px;border-radius:3px;background:#d1d6db;margin:0 auto 18px"></div>
  <div style="display:flex;align-items:center;gap:8px"><span style="padding:5px 12px;border-radius:14px;background:${col};color:#fff;font-size:13px;font-weight:700">정보 ${st.cp}% 참</span><span style="font-size:13px;color:#8b95a1;font-weight:500">${st.cat} · 연남동</span></div>
@@ -602,7 +608,7 @@ write:{img:'s53',name:'글쓰기',hs:[[14,58,36,36,'back','','뒤로'],[106,490,
  paint(c){c.cnt.querySelectorAll('.seg').forEach(e=>e.remove());c.cnt.querySelectorAll('.segc').length||cover(c.cnt,16,130,370,54,'#fff').classList.add('segc');[[20,'정보 공유',177],[205,'궁금해요',177]].forEach(([x,t,w])=>{const on=(S.cat||'정보 공유')===t;const b=el('div','chip seg',Object.assign(box(x,135,w,44),{borderRadius:'12px',fontSize:'16px',background:on?'#fff':'#f2f4f6',border:on?'1.5px solid #0d121c':'1.5px solid #f2f4f6',color:on?'#0d121c':'#6b7684',fontWeight:on?700:500}),t);b.addEventListener('click',e=>{e.stopPropagation();S.cat=t;this.paint(c);});c.cnt.appendChild(b);});},
  init(c){this.paint(c);const t=el('input','inp',Object.assign(box(20,225,362,45),{background:'#f2f4f6',borderRadius:'12px',padding:'0 16px',fontSize:'16px'}));t.placeholder='제목을 입력해 주세요';const a=el('textarea','inp',Object.assign(box(20,316,362,129),{background:'#f2f4f6',borderRadius:'12px',padding:'14px 16px',fontSize:'16px',resize:'none',lineHeight:'1.5'}));a.placeholder='먹어본 제품, 매장 정보, 몸의 반응 등을\n자유롭게 남겨주세요';c.cnt.append(t,a);
   writeExtra(c,t,a);}},
-village:{img:'s58c',h:874,bg:'#e2d6d9',name:'내 마을',noHome:false,
+village:{img:'s58k',h:874,bg:'#e2d6d9',name:'내 마을',noHome:false,
  init(c){villageInit(c);}},
 
 /* mission & quiz */
