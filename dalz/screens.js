@@ -437,9 +437,9 @@ year:{img:'s31b',h:522,name:'출생년도 시트',
 ob3:{img:'s25',name:'OB3 이용 목적',hs:[[14,58,36,36,'back','','뒤로']],
  init(c){const items=['몸에 안 맞는 감미료','당·체중 관리','제로 식품 궁금','키토·저탄수','제로 디저트'];
   const TX=[['몸에 안 맞는 감미료가 있어요','복통·더부룩함 같은 반응을 피하고 싶어요'],['당·체중을 관리하고 있어요','혈당과 칼로리를 낮추고 싶어요'],['제로 식품이 궁금해요','어떤 대체당 성분이 들어갔는지 알고 먹고 싶어요'],['키토·저탄수 식단을 해요','탄수화물이 적은 단맛을 찾고 있어요'],['맛있는 제로 디저트를 찾아요','근처 카페·베이커리를 탐험하고 싶어요']];
-  cover(c.cnt,14,284,374,420,'#fff');
+  cover(c.cnt,14,168,374,536,'#fff');text(c.cnt,20,174,362,'<div style="font-size:24px;line-height:32px;font-weight:700;color:#0d121c;letter-spacing:0;white-space:nowrap">DalZ를 어떤 이유로 쓰시나요?</div>');text(c.cnt,20,213,362,'<div style="font-size:15px;line-height:22px;font-weight:500;color:#6b7684;letter-spacing:-.2px">여러 개 골라도 괜찮아요</div>');
   this.paint=c=>{c.cnt.querySelectorAll('.dyn').forEach(e=>e.remove());
-   items.forEach((t,i)=>{const y=290+i*83;const on=S.purpose.has(t);const f=el('div','ov dyn',Object.assign(box(20,y,362,74),{border:'1px solid '+(on?'#0d121c':'#e3e7ec'),boxShadow:on?'inset 0 0 0 .8px #0d121c':'none',borderRadius:'16px',cursor:'pointer',background:'#fff',boxSizing:'border-box',padding:'13px 0 0 16px',transition:'none'}),
+   items.forEach((t,i)=>{const y=258+i*83;const on=S.purpose.has(t);const f=el('div','ov dyn',Object.assign(box(20,y,362,74),{border:'1px solid '+(on?'#0d121c':'#e3e7ec'),boxShadow:on?'inset 0 0 0 .8px #0d121c':'none',borderRadius:'16px',cursor:'pointer',background:'#fff',boxSizing:'border-box',padding:'13px 0 0 16px',transition:'none'}),
     `<div style="font-size:17px;font-weight:600;color:#0d121c;letter-spacing:-.3px;line-height:24px">${TX[i][0]}</div><div style="font-size:14px;color:#6b7684;letter-spacing:-.2px;line-height:21px;margin-top:2px">${TX[i][1]}</div>`);
     f.addEventListener('click',e=>{e.stopPropagation();on?S.purpose.delete(t):S.purpose.add(t);log('select','이용목적 '+t);this.paint(c);});c.cnt.appendChild(f);const d=checkDot(c.cnt,355,y+37,on,12);d.classList.add('dyn');d.style.pointerEvents='none';});};
   cover(c.cnt,318,58,74,36,'#fff');
