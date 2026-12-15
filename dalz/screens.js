@@ -1192,3 +1192,13 @@ const QTIP={1:['#8b6bff','아스파탐은 설탕보다 <b>약 200</b>배 달아�
 function qTip(c,n){const [col,t,b]=QTIP[n];cover(c.cnt,34,468,342,b-468,'#f8fafc',5);
  text(c.cnt,40,472,322,`<div style="font-size:14px;line-height:18px;font-weight:700;color:${col}">지식 한 입</div><div style="margin-top:6px;font-size:15px;line-height:24px;color:#333d4b;word-break:keep-all">${t.replace(/<b>/g,`<b style="color:${col};font-weight:700">`)}</div>`).style.zIndex=6;}
 ['q1ok','q1no','q2ok','q2no','q3ok','q3no'].forEach(id=>{const D=SCREENS[id];if(!D)return;const o=D.init;D.init=function(c){if(o)o.call(this,c);qTip(c,+id[1]);};});
+
+/* 상단 헤더 통일: 글쓰기 화면 기준 (‹ 21,66 · 제목 18px 굵게 가운데) */
+function stdHead(c,t,bg,layer){const L=layer==='s'?c.s:(layer==='ft'?(c.ft||c.cnt):c.cnt);const z=30;
+ const h=el('div','ov',Object.assign(box(0,52,402,48),{background:bg,zIndex:z,pointerEvents:'none'}),`<svg width="12" height="20" viewBox="0 0 12 20" style="position:absolute;left:20.8px;top:13.2px"><path d="M10 1.6L2 10l8 8.4" fill="none" stroke="#0d121c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>${t?`<div style="position:absolute;left:60px;right:60px;top:11px;text-align:center;font-size:18px;line-height:24px;font-weight:700;color:#191f28;letter-spacing:-.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${t}</div>`:''}`);L.appendChild(h);}
+const STDHEAD={mission:['미션','#fff','ft'],badges:['내 뱃지','#fff'],points:['포인트','#fff','ft'],dict:['감미료 사전','#fff','ft'],dict_ery:['감미료 사전','#fff','ft'],dict_x:['감미료 사전','#fff','ft'],
+ my_edit:['내 정보 수정','#f8fafc'],record_new:['기록하기','#f8fafc','s'],record_view:['','#f8fafc'],record_view2:['','#f8fafc'],
+ rp_menu:['제로베이커리 연남점','#fff'],rp_menu_pkg:['제로베이커리 연남점','#fff'],rp_menu_mfg:['제로베이커리 연남점','#fff'],
+ rp_a:['제로베이커리 연남점','#f8fafc','s'],rp_b:['제로베이커리 연남점','#f8fafc','s'],rp_confirm:['제로베이커리 연남점','#f8fafc','s'],
+ ing_edit:['','#fff','s'],prod_x:['','#fff'],q1:['오늘의 퀴즈','#fff'],q2:['오늘의 퀴즈','#fff'],q3:['오늘의 퀴즈','#fff'],q1ok:['오늘의 퀴즈','#fff'],q1no:['오늘의 퀴즈','#fff'],q2ok:['오늘의 퀴즈','#fff'],q2no:['오늘의 퀴즈','#fff'],q3ok:['오늘의 퀴즈','#fff'],q3no:['오늘의 퀴즈','#fff']};
+Object.entries(STDHEAD).forEach(([id,[t,bg,ly]])=>{const D=SCREENS[id];if(!D)return;const o=D.init;D.init=function(c){if(o)o.call(this,c);stdHead(c,t,bg,ly);};});
