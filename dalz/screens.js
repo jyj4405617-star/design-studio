@@ -683,6 +683,24 @@ my_report:{img:'s33b',h:1308,name:'마이 · 리포트',top:['s34t',194],bot:['s
  init(c){cover(c.cnt,0,1210,402,98);cover(c.fb,330,0,72,60).style.zIndex=9;
   myHeader(c,'rep');reportMonth(c);}},
 record_view:{img:'s35',bg:'#f8fafc',name:'기록 보기',hs:[[12,56,40,40,'back','','뒤로'],[20,350,362,70,'go:dict_ery','','첨가된 감미료']]},
+record_view2:{img:'s35',bg:'#f8fafc',name:'기록 보기 (다른 기록)',hs:[[12,56,40,40,'back','','뒤로']],
+ init(c){const r=S.recOpen||REC_BASE[1];const E=t=>String(t||'').replace(/[<>&]/g,'');cover(c.cnt,0,112,402,700,'#f8fafc',5);
+  const fac=!!r.fac||r.st==='공장제 식품';const store=r.st==='공장제 식품'?'':r.st;const dt=(r.d||'').slice(0,10).replace(/\./g,'. ');
+  const CHK=on=>on?'<svg width="22" height="22" viewBox="0 0 22 22"><circle cx="11" cy="11" r="11" fill="#0d121c"/><path d="M6.5 11.2l3 3 6-6.4" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>':'<svg width="22" height="22" viewBox="0 0 22 22"><circle cx="11" cy="11" r="10.2" fill="#fff" stroke="#d1d6db" stroke-width="1.6"/></svg>';
+  const CH='<svg width="8" height="14" viewBox="0 0 8 14" style="flex:none"><path d="M1.5 1.5L6.5 7l-5 5.5" fill="none" stroke="#b0b8c1" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const L='font-size:17px;font-weight:500;color:#191f28;letter-spacing:-.3px;white-space:nowrap',V='font-size:16px;color:#4e5968;letter-spacing:-.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis';
+  const row=(l,right,h=52,extra='')=>`<div style="height:${h}px;display:flex;align-items:center;justify-content:space-between;gap:12px;${extra}"><span style="${L}">${l}</span><span style="display:flex;align-items:center;gap:10px;min-width:0">${right}</span></div>`;
+  const pill=t=>`<span style="display:inline-flex;align-items:center;height:32px;padding:0 13px;border-radius:16px;background:#eceef1;font-size:15px;color:#191f28;white-space:nowrap">${t}</span>`;
+  const cd=(inner,pad='0 14px')=>`<div style="background:#fff;border-radius:16px;padding:${pad}">${inner}</div>`;
+  const w=text(c.cnt,20,125,362,`<div style="display:flex;flex-direction:column;gap:17px">
+   ${cd(row(E(r.m),''),'0 14px')}
+   ${cd(row('공장제 식품',CHK(fac))+row(fac?'제조사':'매장명',`<span style="${V}">${E(store||'-')}</span>${CH}`,52,'border-top:1px solid #eceef1')+row('시간',pill(dt)+(r.time?pill(E(r.time)):''),52,'border-top:1px solid #eceef1'))}
+   <div data-sw style="background:#fff;border-radius:16px;padding:14px 14px 15px;cursor:pointer"><div style="display:flex;align-items:center;justify-content:space-between"><span style="${L}">첨가된 감미료</span>${CH}</div><div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:10px">${(r.sw||[]).map(n=>sprT(n,true)||n).join('')||'<span style="font-size:14px;color:#8b95a1">기록한 감미료가 없어요</span>'}</div></div>
+   ${cd(row('신체 반응',`<span style="${V}">${E((r.b||[]).join(', ')||'괜찮았어요')}</span>${CH}`))}
+   ${cd(`<div style="padding:14px 0 15px"><div style="${L}">메모</div><div style="font-size:14px;color:#4e5968;margin-top:4px;line-height:20px">${E(r.memo||'메모가 없어요')}</div></div>`)}
+   ${cd(row('사진 추가',CH))}
+   ${cd(row('리뷰에 추가',CHK(false)))}</div>`);w.style.zIndex=6;
+  const sw=w.querySelector('[data-sw]');if(sw&&r.sw&&r.sw.length)sw.addEventListener('click',e=>{e.stopPropagation();openDict(r.sw[0]);});}},
 record_new:{h:874,name:'기록하기 (새로 만든 화면)',init(c){recordNew(c);}},
 my_edit:{img:'s36',bg:'#f8fafc',name:'내 정보 수정',hs:[[12,66,40,40,'back','','뒤로'],[158,125,86,86,'toast:프로필 사진은 데모에서 바꿀 수 없어요']],
  init(c){const bgc=cover(c.cnt,0,232,402,708,'#f8fafc',5);
@@ -791,7 +809,7 @@ const MENU_DB={'제로베이커리 연남점':{'저당 바닐라 라떼':['스�
  '메가MGC 홍대점':{'저당 바닐라 라떼':['알룰로스','에리스리톨'],'제로 아이스티':['수크랄로스','아세설팜칼륨']},
  '제로카페 연남점':{'제로 바닐라 라떼':['알룰로스'],'스테비아 아메리카노':['스테비아']}};
 const FACTORY={'B사 제로 사이다':['스테비아','에리스리톨'],'C사 제로 콜라':['아스파탐','아세설팜칼륨'],'제로 초코바':['말티톨']};
-const REC_BASE=[{d:'2026.12.09 (화)',m:'저당 바닐라 라떼',st:'메가MGC 홍대점',b:['더부룩함'],sw:['알룰로스','에리스리톨']},{d:'2026.12.09 (화)',m:'B사 제로 사이다',st:'롯데칠성음료',b:['더부룩함','두통','설사'],sw:['스테비아','에리스리톨']},{d:'2026.12.09 (화)',m:'제로 불고기 덮밥',st:'제로로',b:['더부룩함'],sw:['말티톨']}];
+const REC_BASE=[{d:'2026.12.09 (화)',m:'저당 바닐라 라떼',st:'메가MGC 홍대점',b:['더부룩함'],sw:['알룰로스','에리스리톨']},{d:'2026.12.09 (화)',m:'B사 제로 사이다',st:'롯데칠성음료',fac:true,b:['더부룩함','두통','설사'],sw:['스테비아','에리스리톨'],time:'오후 3:00',memo:'한 캔을 다 마셨더니 배가 아프고 머리도 지끈거렸어요'},{d:'2026.12.09 (화)',m:'제로 불고기 덮밥',st:'제로로',b:['더부룩함'],sw:['말티톨'],time:'오후 12:30',memo:'맛있었는데 먹고 나서 조금 더부룩했어요'}];
 function recordNew(c){c.cnt.style.background='#f8fafc';const R={st:(()=>{const v=S._recStore||'';S._recStore=null;return v;})(),m:'',fac:'',sw:new Set(),body:new Set(),time:'',auto:false};
   const top=el('div','ov',Object.assign(box(0,0,402,104),{background:'#f8fafc',zIndex:9}),'<img src="assets/s26t.webp" style="width:402px;display:block;filter:brightness(.985)"><div style="position:absolute;left:0;right:0;top:66px;text-align:center;font-size:17px;font-weight:700">기록하기</div>');c.s.appendChild(top);
   hsEl(c.s,8,58,40,40,'back','뒤로');const ch=el('div','ov',Object.assign(box(14,68,22,22),{zIndex:10,pointerEvents:'none'}),'<svg width="22" height="22" viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8" fill="none" stroke="#0d121c" stroke-width="2.4" stroke-linecap="round"/></svg>');c.s.appendChild(ch);
@@ -829,7 +847,7 @@ function recordList(c){c.cnt.querySelectorAll('.rcl').forEach(e=>e.remove());con
   const cv=cover(c.cnt,0,628,402,40+list.length*80+200,'#fff',7);cv.classList.add('rcl');
   const L=el('div','ov rcl',Object.assign(box(20,642,362,0),{zIndex:8,height:'auto'}));
   L.innerHTML=list.length?list.map((r,i)=>`<div data-i="${i}" style="border-top:1px solid #eef0f3;padding:12px 0 12px;cursor:pointer;position:relative;min-height:56px"><div style="font-size:13px;color:#8b95a1">${r.d}${r.time?' · '+r.time:''}</div><div style="font-size:17px;font-weight:700;margin-top:3px;max-width:190px">${r.m}</div><div style="font-size:13px;color:#4e5968;margin-top:2px;max-width:190px;line-height:1.4">${r.st}${r.b.length?' | '+r.b.join(', '):''}</div><div style="position:absolute;right:0;top:34px;display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end;max-width:165px">${r.sw.map(recTag).join('')}</div></div>`).join(''):'<div style="border-top:1px solid #eef0f3;padding:28px 0;text-align:center;color:#8b95a1;font-size:15px">이 날은 기록이 없어요</div>';
-  L.querySelectorAll('[data-i]').forEach(d=>d.addEventListener('click',e=>{e.stopPropagation();const r=list[+d.dataset.i];log('tap','기록 '+r.m);if(REC_BASE.includes(r)&&r===REC_BASE[0])go('record_view');else{S.recOpen=r;sheet('rec_sheet');}}));
+  L.querySelectorAll('[data-i]').forEach(d=>d.addEventListener('click',e=>{e.stopPropagation();const r=list[+d.dataset.i];log('tap','기록 '+r.m);if(r===REC_BASE[0])go('record_view');else{S.recOpen=r;go('record_view2');}}));
   c.cnt.appendChild(L);c.cnt.style.height=Math.max(900,642+list.length*84+190)+'px';
   // calendar: selectable days with records
   const days={9:[106,395],15:[58,455]};Object.entries(days).forEach(([d,[x,y]])=>{if(d==='15'&&!(S.records||[]).length)return;
