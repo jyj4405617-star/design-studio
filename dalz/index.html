@@ -5,7 +5,16 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Dal:Z 웹 프로토타입</title>
 <meta name="claude:search" content="Dal:Z 대체감미료 지도 앱의 클릭 가능한 웹 프로토타입. 온보딩부터 지도, 제보, 커뮤니티 퀴즈, 감미료 사전, 기록까지 실제 앱처럼 눌러 보며 이동한다. PC에서는 가운데 휴대폰 화면, 모바일에서는 전체 화면으로 보이며 사용성 테스트용 탭 기록 패널이 있다.">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<link rel="preload" href="fonts/Pretendard-Regular.subset.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/Pretendard-Medium.subset.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/Pretendard-SemiBold.subset.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/Pretendard-Bold.subset.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'Pretendard';font-weight:400;font-display:swap;src:local('Pretendard Regular'),url(fonts/Pretendard-Regular.subset.woff2) format('woff2')}
+@font-face{font-family:'Pretendard';font-weight:500;font-display:swap;src:local('Pretendard Medium'),url(fonts/Pretendard-Medium.subset.woff2) format('woff2')}
+@font-face{font-family:'Pretendard';font-weight:600;font-display:swap;src:local('Pretendard SemiBold'),url(fonts/Pretendard-SemiBold.subset.woff2) format('woff2')}
+@font-face{font-family:'Pretendard';font-weight:700;font-display:swap;src:local('Pretendard Bold'),url(fonts/Pretendard-Bold.subset.woff2) format('woff2')}
+@font-face{font-family:'Pretendard';font-weight:800;font-display:swap;src:local('Pretendard ExtraBold'),url(fonts/Pretendard-ExtraBold.subset.woff2) format('woff2')}
+input,textarea,select,button{font-family:inherit}
+html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+</style>
 <style>
 /* VOICE: 앱 그 자체 — 장식 없이 휴대폰 화면이 주인공
    IDEA: 피그마 프로토타입 뷰어 (가운데 기기, 옆에 테스트 패널)
@@ -152,7 +161,7 @@ body.mobile #phone .sc,body.mobile #phone .sheet{overscroll-behavior:contain}
 <script src="tabicons.js"></script>
 <script src="engine.js?v=1217r"></script>
 <script src="track.js?v=4"></script>
-<script src="screens.js?v=1217w"></script>
+<script src="screens.js?v=1217z"></script>
 <script src="stats.js?v=4"></script>
 <script src="townpal.js?v=2"></script>
 </body>
