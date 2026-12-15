@@ -21,6 +21,16 @@ function fit(){
     if(Math.abs(got-want)>0.5){const cur=parseFloat(phone.style.top)||0;phone.style.top=(got?cur*want/got:want)+'px';}});
 }
 addEventListener('resize',fit);fit();
+/* 폰: 내용이 화면보다 길지 않은 곳에서는 위아래로 끌리지(고무줄 바운스) 않게.
+   손가락 아래에 실제로 스크롤할 내용이 있는 요소가 있을 때만 기본 스크롤을 허용 */
+(()=>{let sy=0,sx=0;
+  const scrollable=(t,dx,dy)=>{for(let n=t;n&&n!==document.body;n=n.parentElement){if(n.nodeType!==1)continue;const cs=getComputedStyle(n);
+      if(Math.abs(dy)>=Math.abs(dx)){if(/(auto|scroll)/.test(cs.overflowY)&&n.scrollHeight>n.clientHeight+1){if(dy>0&&n.scrollTop<=0)continue;if(dy<0&&n.scrollTop+n.clientHeight>=n.scrollHeight-1)continue;return true;}}
+      else if(/(auto|scroll)/.test(cs.overflowX)&&n.scrollWidth>n.clientWidth+1)return true;}
+    return false;};
+  document.addEventListener('touchstart',e=>{const t=e.touches[0];sx=t.clientX;sy=t.clientY;},{passive:true});
+  document.addEventListener('touchmove',e=>{if(!document.body.classList.contains('mobile')||e.touches.length>1)return;const t=e.touches[0],dx=t.clientX-sx,dy=t.clientY-sy;
+    if(!scrollable(e.target,dx,dy)&&e.cancelable)e.preventDefault();},{passive:false});})();
 
 /* ---------- state ---------- */
 const S={nick:'',gender:'',year:'',purpose:new Set(),concern:new Set(),disease:new Set(),special:new Set(),drugs:[],avoid:new Set(),prefer:new Set(),

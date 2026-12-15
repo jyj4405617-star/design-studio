@@ -131,6 +131,8 @@ body.mobile.admin #device{display:none}body.mobile.admin #stage{align-items:stre
 @keyframes vIn{0%{opacity:0;transform:translateY(6px) scale(.85)}100%{opacity:1;transform:none}}
 @keyframes hintSwipe{0%,100%{transform:translateX(0)}50%{transform:translateX(5px)}}
 body.mobile #phone img[src*="statusbar"]{display:none!important}
+body.mobile,html:has(body.mobile){overscroll-behavior:none;overflow:hidden;height:100%}
+body.mobile #phone .sc,body.mobile #phone .sheet{overscroll-behavior:contain}
 </style>
 </head>
 <body>
@@ -148,7 +150,7 @@ body.mobile #phone img[src*="statusbar"]{display:none!important}
 </aside></div>
 <script src="config.js?v=2"></script>
 <script src="tabicons.js"></script>
-<script src="engine.js?v=1217k"></script>
+<script src="engine.js?v=1217r"></script>
 <script src="track.js?v=4"></script>
 <script src="screens.js?v=1217q"></script>
 <script src="stats.js?v=4"></script>
