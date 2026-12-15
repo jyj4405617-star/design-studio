@@ -13,6 +13,7 @@ function checkDot(host,cx,cy,on,r=11){const d=el('div','ov',Object.assign(box(cx
 /* ---------- 1215: 앱 사용 가이드 (스토리텔링) ---------- */
 const IY=y=>y<370?y:y<384?370:y<572?y-14:y<585?558:y-27;
 const IHS=a=>a.map(h=>{const n=h.slice();const y0=IY(n[1]),y1=IY(n[1]+n[3]);n[1]=y0;n[3]=Math.max(10,y1-y0);return n;});
+const GSW={stevia:'스테비아',allulose:'알룰로스',erythritol:'에리스리톨',aspartame:'아스파탐'};
 const GUIDE=[
  {all:true,col:'#0d121c',aura:'#21ccd1',title:'대체 감미료들의 마을<br>Dal: Z에 오신 걸 환영해요!',body:'저희는 제로·저당 식품 속에 숨어 있어요.<br>하나씩 알아 가면 나에게 맞는 단맛을 찾을 수 있어요.'},
  {k:'stevia',cat:'천연 감미료',col:'#00C2B5',aura:'#21ccd1',title:'저희는 식물에서 온<br>천연 감미료예요',body:'스테비아·감초추출물처럼 식물에서 얻은 단맛이에요.<br>설탕보다 수백 배 달고 열량은 거의 없어요.'},
@@ -31,7 +32,7 @@ function guidePages(c){let i=0;const host=c.cnt;
   const draw=(dir)=>{const g=GUIDE[i];
     const pg=el('div','gpage',{position:'absolute',left:0,top:0,width:'402px',height:'560px',animation:dir?`gIn${dir>0?'R':'L'} .42s cubic-bezier(.2,.8,.2,1) both`:'none'});
     const ALL=[['allulose',40,250,120,0],['aspartame',250,240,118,.6],['stevia',112,300,178,.3],['erythritol',262,380,96,.9]];
-    pg.innerHTML=(g.all?`<div style="height:41px"></div>`:`<div style="display:flex;justify-content:center;margin-top:12px"><span style="display:inline-block;padding:5px 12px;border-radius:20px;border:1.2px solid ${g.col};color:${g.col};font-size:13px;font-weight:600;letter-spacing:-.2px">${g.cat}</span></div>`)+`
+    const sw=g.k?SW[GSW[g.k]]:null;pg.innerHTML=(g.all?`<div style="height:41px"></div>`:`<div style="height:41px;box-sizing:border-box;padding-top:12px;display:flex;justify-content:center;align-items:flex-start"><span style="display:inline-flex;align-items:center;gap:5px;height:28px;box-sizing:border-box;padding:0 12px 0 10px;border-radius:14px;border:1.4px solid ${sw[0]};background:#fff;color:${sw[0]};font-size:13.5px;font-weight:600;letter-spacing:-.2px;white-space:nowrap"><svg width="12" height="12" viewBox="0 0 24 24" style="flex:none"><path d="${SHP[sw[1]]}" fill="${sw[0]}"/></svg>${g.cat}</span></div>`)+`
      <div style="text-align:center;font-size:24px;font-weight:700;color:#0d121c;letter-spacing:-.6px;margin-top:14px;line-height:33px">${g.title}</div>
      <div style="text-align:center;font-size:15px;font-weight:500;color:#6b7684;letter-spacing:-.3px;line-height:23px;margin-top:10px">${g.body}</div>
      <div style="position:absolute;left:66px;top:205px;width:269px;height:269px;border-radius:50%;background:radial-gradient(circle,${g.aura}80 0%,${g.aura}33 45%,${g.aura}00 70%);filter:blur(16px);animation:gAura 2.4s ease-in-out infinite"></div>
