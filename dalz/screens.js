@@ -24,7 +24,7 @@ const GUIDE=[
 function guidePages(c){let i=0;const host=c.cnt;
   const sb=el('img','',{position:'absolute',left:0,top:0,width:'402px',zIndex:5,pointerEvents:'none'});sb.src='assets/statusbar.webp';host.appendChild(sb);
   const skip=text(host,300,62,82,'<div style="text-align:right;font-size:14px;font-weight:500;color:#8b95a1;padding:6px 0">건너뛰기</div>');skip.style.zIndex=6;
-  hsEl(host,290,56,104,40,()=>{log('tap','앱 소개 건너뛰기 '+(i+1)+'/'+GUIDE.length);go('ob1');},'앱 소개 건너뛰기');
+  hsEl(host,290,56,104,40,()=>{log('tap','앱 소개 건너뛰기 '+(i+1)+'/'+GUIDE.length);go('ob1');},'앱 소개 건너뛰기');const skipHs=host.querySelector('.hs[data-l="앱 소개 건너뛰기"]');host.style.userSelect='none';host.style.webkitUserSelect='none';
   const stage=el('div','ov',Object.assign(box(0,96,402,560),{overflow:'hidden'}));host.appendChild(stage);
   const dots=el('div','ov',Object.assign(box(0,688,402,10),{display:'flex',justifyContent:'center',gap:'6px'}));host.appendChild(dots);
   const btn=btnLabel(host,20,785,362,56,'다음',true,()=>next(1));
@@ -41,7 +41,7 @@ function guidePages(c){let i=0;const host=c.cnt;
     stage.querySelectorAll('.gpage').forEach(o=>{o.style.animation=`gOut${dir>0?'L':'R'} .3s ease both`;setTimeout(()=>o.remove(),300);});
     stage.appendChild(pg);
     dots.innerHTML=GUIDE.map((_,j)=>`<span style="height:6px;width:${j===i?18:6}px;border-radius:3px;background:${j===i?'#0d121c':'#d1d6db'};transition:width .25s"></span>`).join('');
-    btn.textContent=i===GUIDE.length-1?'내 기준 만들러 가기':'다음';hint.style.opacity=i===0?1:0;log('intro',(i+1)+'/'+GUIDE.length+' '+(g.k||'all'));};
+    btn.textContent=i===GUIDE.length-1?'내 기준 만들러 가기':'다음';{const last=i===GUIDE.length-1;skip.style.visibility=last?'hidden':'';if(skipHs)skipHs.style.display=last?'none':'';}hint.style.opacity=i===0?1:0;log('intro',(i+1)+'/'+GUIDE.length+' '+(g.k||'all'));};
   const next=d=>{const n=i+d;if(n<0)return;if(n>=GUIDE.length){go('ob1');return;}i=n;draw(d);};
   // 화면 어디서든 좌우로 넘기기 (손가락을 따라 카드가 움직임)
   host.style.touchAction='pan-y';const sc=host.closest('.sc');if(sc)sc.style.touchAction='pan-y';
