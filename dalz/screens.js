@@ -631,7 +631,7 @@ rp_done:{img:'s19n',name:'제보 완료 · 보상',dur:2.4,hs:[[14,58,36,36,()=>
 
 /* community */
 comm:{img:'s59',h:1660,bg:'#f4f6f9',name:'커뮤니티 홈',top:['s59t',108],bot:['s59m',169],tabs:['b',TB_STD,795,54],
- hs:[[290,124,90,36,()=>{S._vOwner=null;go('village');},'','구경하기'],[16,175,370,145,()=>{S._vOwner=null;go('village');},'','나의 마을'],[30,340,58,82,'go:dict','','사전'],[125,340,58,82,'go:badges','','뱃지'],[219,340,58,82,'go:mission','','미션'],[313,340,58,82,'go:points','','포인트'],[16,450,370,138,'go:mission','','공동 미션'],
+ hs:[[290,124,90,36,()=>{S._vOwner=null;go('village');},'','구경하기'],[16,175,370,145,()=>{S._vOwner=null;go('village');},'','나의 마을'],[30,340,58,82,'go:dict','','사전'],[125,340,58,82,'go:badges','','뱃지'],[219,340,58,82,'go:mission','','미션'],[313,340,58,82,'go:points','','포인트'],
   [32,845,40,40,'sheet:prof1','','달지 주민 프로필'],[16,880,370,363,'go:post','','게시글 1'],[32,1283,40,40,'sheet:prof2','','제로러버 프로필'],[16,1320,370,150,'go:post','','게시글 2'],
   [350,60,40,40,'toast:새 알림이 없어요','t','알림'],[322,705,62,62,'go:write','b','글쓰기']],
  init(c){hsEl(c.ft,346,62,40,40,'toast:새 알림이 없어요','알림');commTabs(c);}},
@@ -1212,3 +1212,15 @@ const STDHEAD={mission:['미션','#fff','ft'],badges:['내 뱃지','#fff'],point
  rp_a:['제로베이커리 연남점','#f8fafc','s'],rp_b:['제로베이커리 연남점','#f8fafc','s'],rp_confirm:['제로베이커리 연남점','#f8fafc','s'],
  ing_edit:['','#fff','s'],prod_x:['','#fff'],q1:['오늘의 퀴즈','#fff'],q2:['오늘의 퀴즈','#fff'],q3:['오늘의 퀴즈','#fff'],q1ok:['오늘의 퀴즈','#fff'],q1no:['오늘의 퀴즈','#fff'],q2ok:['오늘의 퀴즈','#fff'],q2no:['오늘의 퀴즈','#fff'],q3ok:['오늘의 퀴즈','#fff'],q3no:['오늘의 퀴즈','#fff']};
 Object.entries(STDHEAD).forEach(([id,[t,bg,ly]])=>{const D=SCREENS[id];if(!D)return;const o=D.init;D.init=function(c){if(o)o.call(this,c);stdHead(c,t,bg,ly);};});
+
+
+/* 우리 동네 공동 미션: 커뮤니티 홈 → 미션 화면으로 이동 */
+function shiftBelow(host,y0,dy){const sh=e=>{if(e.nodeType!==1||e.dataset.sh||e.classList.contains('base'))return;e.dataset.sh=1;const t=parseFloat(e.style.top);if(!isNaN(t)&&t>=y0)e.style.top=(t+dy)+'px';};
+ [...host.children].forEach(sh);new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(sh))).observe(host,{childList:true});}
+{const C=SCREENS.comm,o=C.init;C.init=function(c){const H=c.cnt,D=155;const bg=el('div','',Object.assign(box(0,434,402,1660-589),{position:'absolute',zIndex:1,pointerEvents:'none',background:'#fff url(assets/s59.webp) 0 -589px/402px auto no-repeat'}));bg.dataset.sh=1;H.appendChild(bg);H.style.height=(1660-D)+'px';shiftBelow(H,590,-D);if(o)o.call(this,c);};}
+{const M=SCREENS.mission,o=M.init;M.init=function(c){const H=c.cnt,I=187;shiftBelow(H,347,I);
+ const bg=el('div','',Object.assign(box(0,347,402,942-347+I),{position:'absolute',zIndex:1,pointerEvents:'none',background:'#fff'}));bg.dataset.sh=1;H.appendChild(bg);
+ const card=el('div','',Object.assign(box(16,367,370,139),{position:'absolute',zIndex:2,pointerEvents:'none',background:'url(assets/s59.webp) -16px -449.7px/402px auto no-repeat'}));card.dataset.sh=1;H.appendChild(card);
+ const band=el('div','',Object.assign(box(0,526,402,8),{position:'absolute',zIndex:2,background:'#f2f4f6'}));band.dataset.sh=1;H.appendChild(band);
+ const rest=el('div','',Object.assign(box(0,534,402,942-347),{position:'absolute',zIndex:2,pointerEvents:'none',background:'url(assets/s39.webp) 0 -347px/402px auto no-repeat'}));rest.dataset.sh=1;H.appendChild(rest);
+ H.style.height=(942+I)+'px';if(o)o.call(this,c);};}
