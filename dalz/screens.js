@@ -20,7 +20,7 @@ const GUIDE=[
  {k:'allulose',cat:'희소당',col:'#F5A800',aura:'#ff991f',title:'저희는 자연이 아껴 둔<br>단맛, 희소당이에요',body:'알룰로스·D-리보오스처럼 자연에 드문 당이에요.<br>설탕과 맛이 비슷하지만 혈당을 거의 올리지 않아요.'},
  {k:'erythritol',cat:'당알코올',col:'#FF427B',aura:'#ff4d80',title:'저희는 제로 간식의 단골,<br>당알코올이에요',body:'에리스리톨·자일리톨처럼 설탕보다 열량이 낮은 당이에요.<br>한 번에 많이 먹으면 배가 더부룩할 수 있어요.'},
  {k:'aspartame',cat:'합성 감미료',col:'#AF52DE',aura:'#8c6bf2',title:'저희는 조금만 넣어도<br>아주 단 합성 감미료예요',body:'아스파탐·수크랄로스처럼 화학적으로 만든 단맛이에요.<br>설탕보다 수백 배 달아 아주 조금만 넣어요.'},
- {all:true,end:true,col:'#0d121c',aura:'#ff4d80',title:'정답은 없어요,<br>나에게 맞는 단맛이 있을 뿐',body:'어떤 감미료가 잘 맞는지는 사람마다 달라요.<br>내 몸에 맞는 기준부터 함께 정해 볼까요?'}];
+ {all:true,end:true,col:'#0d121c',aura:'#21ccd1',title:'정답은 없어요,<br>나에게 맞는 단맛이 있을 뿐',body:'어떤 감미료가 잘 맞는지는 사람마다 달라요.<br>내 몸에 맞는 기준부터 함께 정해 볼까요?'}];
 function guidePages(c){let i=0;const host=c.cnt;
   const sb=el('img','',{position:'absolute',left:0,top:0,width:'402px',zIndex:5,pointerEvents:'none'});sb.src='assets/statusbar.webp';host.appendChild(sb);
   const skip=text(host,300,62,82,'<div style="text-align:right;font-size:14px;font-weight:500;color:#8b95a1;padding:6px 0">건너뛰기</div>');skip.style.zIndex=6;
@@ -28,11 +28,11 @@ function guidePages(c){let i=0;const host=c.cnt;
   const stage=el('div','ov',Object.assign(box(0,96,402,560),{overflow:'hidden'}));host.appendChild(stage);
   const dots=el('div','ov',Object.assign(box(0,688,402,10),{display:'flex',justifyContent:'center',gap:'6px'}));host.appendChild(dots);
   const btn=btnLabel(host,20,785,362,56,'다음',true,()=>next(1));
-  const hint=el('div','ov',Object.assign(box(0,712,402,24),{display:'flex',justifyContent:'center',alignItems:'center',gap:'6px',fontSize:'15px',fontWeight:500,color:'#8b95a1',letterSpacing:'-.3px',transition:'opacity .3s',pointerEvents:'none'}),'옆으로 넘겨 감미료 친구들을 만나 보세요<span style="display:inline-block;animation:hintSwipe 1.4s ease-in-out infinite">›</span>');host.appendChild(hint);
+  const hint=el('div','ov',Object.assign(box(0,712,402,24),{display:'flex',justifyContent:'center',alignItems:'center',gap:'6px',fontSize:'15px',fontWeight:500,color:'#8b95a1',letterSpacing:'-.3px',transition:'opacity .3s',pointerEvents:'none'}),'옆으로 넘기기<span style="display:inline-block;animation:hintSwipe 1.4s ease-in-out infinite">›</span>');host.appendChild(hint);
   const draw=(dir)=>{const g=GUIDE[i];
     const pg=el('div','gpage',{position:'absolute',left:0,top:0,width:'402px',height:'560px',animation:dir?`gIn${dir>0?'R':'L'} .42s cubic-bezier(.2,.8,.2,1) both`:'none'});
     const ALL=[['allulose',40,250,120,0],['aspartame',250,240,118,.6],['stevia',112,300,178,.3],['erythritol',262,380,96,.9]];
-    const sw=g.k?SW[GSW[g.k]]:null;pg.innerHTML=(g.all?`<div style="height:41px"></div>`:`<div style="height:41px;box-sizing:border-box;padding-top:12px;display:flex;justify-content:center;align-items:flex-start"><span style="display:inline-flex;align-items:center;gap:5px;height:28px;box-sizing:border-box;padding:0 12px 0 10px;border-radius:14px;border:1.4px solid ${sw[0]};background:#fff;color:${sw[0]};font-size:13.5px;font-weight:600;letter-spacing:-.2px;white-space:nowrap"><svg width="12" height="12" viewBox="0 0 24 24" style="flex:none"><path d="${SHP[sw[1]]}" fill="${sw[0]}"/></svg>${g.cat}</span></div>`)+`
+    pg.innerHTML=(g.all?`<div style="height:41px"></div>`:`<div style="height:41px;box-sizing:border-box;padding-top:14px;display:flex;justify-content:center;align-items:flex-start">${sprT(GSW[g.k])}</div>`)+`
      <div style="text-align:center;font-size:24px;font-weight:700;color:#0d121c;letter-spacing:-.6px;margin-top:14px;line-height:33px">${g.title}</div>
      <div style="text-align:center;font-size:15px;font-weight:500;color:#6b7684;letter-spacing:-.3px;line-height:23px;margin-top:10px">${g.body}</div>
      <div style="position:absolute;left:66px;top:205px;width:269px;height:269px;border-radius:50%;background:radial-gradient(circle,${g.aura}80 0%,${g.aura}33 45%,${g.aura}00 70%);filter:blur(16px);animation:gAura 2.4s ease-in-out infinite"></div>
