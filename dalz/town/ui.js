@@ -1,13 +1,13 @@
-import {SWEETENERS,businessKnowledge,zeroSpecialtyVerified} from '../domain/knowledge.js';
-import {SWEETENER_TYPES as CATALOG_TYPES,shapeSVG} from '../domain/sweeteners.js';
-import {loadProfile} from './profile.js';
+import {SWEETENERS,businessKnowledge,zeroSpecialtyVerified} from '../domain/knowledge.js?v=2';
+import {SWEETENER_TYPES as CATALOG_TYPES,shapeSVG} from '../domain/sweeteners.js?v=2';
+import {loadProfile} from './profile.js?v=2';
 // Mobile UI for the town map — ported from the Figma prototype (dal-z-prototype › 지도):
 //   지도 홈화면 1:2120 · 2D 1:2266 · building pressed (half sheet) 1:2477 · 정보 홈/메뉴/리뷰/사진/정보 1:2533/2641/2734/2815/2907.
 // Layout numbers below are the design's (402×874 frame). Only real data (+ the labelled sweetener demo overlay)
 // is shown: the design's sample photos, menus, reviews, distances and phone numbers are NOT copied into stores.
 // Previous UI: town/_backup-before-redesign/ui.before-figma.js
 
-const CATEGORY={cafe:'카페',restaurant:'식당',bakery:'베이커리',convenience:'편의점',mart:'마트'};
+const CATEGORY={cafe:'카페',restaurant:'식당',bakery:'베이커리',convenience:'편의점',mart:'마트',bar:'주점'};
 // chips row of the design: 내 기준 · 카페 · 식당 · 제로매장 · 편의점 · 베이커리 · 마트 (tap again = 전체)
 const CHIPS=[['cafe','카페'],['restaurant','식당'],['zero','제로매장'],['convenience','편의점'],['bakery','베이커리'],['mart','마트']];
 // 대체당 dropdown: the four sweetener types of the catalogue (domain/sweeteners.js). Ids that exist in SWEETENERS have (demo) store data.
@@ -76,6 +76,9 @@ export function createUI(root,{town3d,data,matches,state,colorFor,byId}){
  }
  function toggleSwMenu(open=swMenu.hidden){swMenu.hidden=!open;swBtn.setAttribute('aria-expanded',String(open));results.hidden=true;}
  document.addEventListener('pointerdown',e=>{if(!swMenu.hidden&&!swMenu.contains(e.target)&&!swBtn.contains(e.target))toggleSwMenu(false);});
+ // 검색 결과: 검색창·결과 바깥을 누르면 닫힘 (다시 검색창을 누르면 같은 검색어로 다시 열림)
+ document.addEventListener('pointerdown',e=>{if(!results.hidden&&!results.contains(e.target)&&!search.contains(e.target)){results.hidden=true;input.blur();}},true);
+ input.addEventListener('focus',()=>{if(input.value.trim()&&results.hidden)input.dispatchEvent(new Event('input'));});
 
  // ── 2D button (1:6498): 41 px circle, pink while the top-down view is on
  const viewBtn=h('button',{class:'view-btn',type:'button','aria-label':'2D 보기','aria-pressed':'false',onclick:()=>{
@@ -83,7 +86,7 @@ export function createUI(root,{town3d,data,matches,state,colorFor,byId}){
 
  const locBtn=h('button',{class:'loc-btn',type:'button','aria-label':'내 위치',onclick:()=>{closeSheet();town3d.focusMe?.();}},h('span',{html:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="2.6" fill="currentColor" stroke="none"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3"/></svg>'}));
  const top=h('div',{class:'top'},search,results);
- const chipRow=h('div',{class:'chip-row'},swBtn,chips);
+ chips.prepend(mineBtn);const chipRow=h('div',{class:'chip-row'},swBtn,chips);
  const filters=h('div',{class:'filters'},chipRow,swMenu,viewBtn,locBtn);
 
  // ── store sheet ("새로운 기록"): half (top 491) ↔ full (top 113, under the search bar)

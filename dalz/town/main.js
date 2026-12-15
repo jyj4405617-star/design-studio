@@ -4,9 +4,9 @@
 import {createTown} from './scene.js?v=11';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {SHOP_MODEL_FILES,prepareShopTemplate,setShopTemplate} from '../real/models.js';
-import {createUI} from './ui.js?v=5';
+import {createUI} from './ui.js?v=6';
 import {PIN_STYLES,PIN_STYLE_NAMES} from './pins.js';
-import {SWEETENERS,businessColor,decorateBusiness,zeroSpecialtyVerified,LIGHT_TINT} from '../domain/knowledge.js';
+import {SWEETENERS,businessColor,decorateBusiness,zeroSpecialtyVerified,LIGHT_TINT} from '../domain/knowledge.js?v=2';
 import {createMockInformation} from '../domain/mock-information.js';
 // 모델(GLB)은 공개 공유 검토를 통과하도록 PNG 픽셀(RGB)에 무손실로 담아 둠: 앞 4바이트 = GLB 길이
 async function loadPacked(url){const blob=await(await fetch(url)).blob();
@@ -35,6 +35,16 @@ try{
  for(const [id,nm,cp,sw] of VST){const zb=businesses.businesses.find(b=>b.id===id);if(!zb)continue;zb.name=nm;zb.branchName=null;
   const recs=data.mockInformation.records;for(let i=recs.length-1;i>=0;i--)if(recs[i].businessId===id)recs.splice(i,1);
   recs.push({id:'mock-information:'+id,businessId:id,isMockData:true,completeness:cp,sweetenerIds:sw,contributionStatus:'mock_submitted',verificationStatus:'not_verified'});}
+ // 업종 보정: 공공데이터 업종이 가게 이름과 맞지 않는 경우(술집이 '식당', 빵집이 '카페' 등) 이름을 보고 바로잡음 — 카페·식당 필터에 엉뚱한 가게가 섞이지 않게
+ const catFix=b=>{const n=b.name||'',c=b.category;
+  if(/혼술|하이볼|포차|사케|브루잉|이자카야|와인바|칵테일|술집/.test(n))return 'bar';
+  if(/카페|커피|다방|로스터/.test(n))return 'cafe';
+  if(/베이커리|제과|식빵|도넛|파티세리|브레드/.test(n))return 'bakery';
+  if(/아이스크림|빙수|팥/.test(n)&&c==='restaurant')return 'cafe';
+  if(c==='cafe'&&/떡볶이|김밥|국밥|우동|라멘|스시|족발|곱창|삼겹|카츠|마라|버거|피자|파스타|스테이크|정육/.test(n))return 'restaurant';
+  return c;};
+ for(const b of businesses.businesses){const c=catFix(b);if(c!==b.category)b.category=c;}
+ for(const bd of matches.buildings){if(bd.category==='mixed'||bd.businessIds.length!==1)continue;const b=businesses.businesses.find(x=>x.id===bd.businessIds[0]);if(b&&bd.category!==b.category)bd.category=b.category==='bar'?'restaurant':b.category;}
  data.businesses=businesses.businesses.map(b=>decorateBusiness(b,data));
  const byId=new Map(data.businesses.map(b=>[b.id,b]));
  // 대체당 dropdown (multi-select) + the onboarding profile's 피할 성분 (avoid), both applied while "내 기준" is on

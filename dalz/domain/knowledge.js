@@ -1,7 +1,7 @@
 import {mockInformationFor} from './mock-information.js';
 // Sweetener colours come from the catalogue (domain/sweeteners.js): one colour per type —
 // 당알코올 pink · 희소당 yellow · 천연 감미료 mint · 합성 감미료 purple. A store is coloured by the type of its sweetener.
-import {CATALOG,TYPE_COLORS} from './sweeteners.js';
+import {CATALOG,TYPE_COLORS} from './sweeteners.js?v=2';
 export const SWEETENER_GROUP_COLORS=TYPE_COLORS;
 // Sweeteners that have (demo) store data on the map — a subset of the catalogue covering all four types.
 const MAP_SWEETENERS=['erythritol','maltitol','xylitol','allulose','d_ribose','d_xylose','stevia','licorice','sucralose','aspartame','acesulfame_potassium'];

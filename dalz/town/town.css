@@ -94,7 +94,7 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
 .round-btn.close .ico{width:11px;height:11px}
 .round-btn.star .ico{width:17.4px;height:16.7px;color:#DEE0E2}.round-btn.star.on .ico{color:var(--pink)}
 .s-tags{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:7px 20px 0}
-.sw-tag{display:inline-flex;align-items:center;gap:4px;padding:5px 8px;border:.8px solid var(--c);border-radius:101px;color:var(--c);font-size:12px;font-weight:600;letter-spacing:-.24px;line-height:normal;white-space:nowrap;background:#fff}
+.sw-tag{display:inline-flex;align-items:center;gap:4px;padding:5px 8px;border:.8px solid var(--c);border-radius:101px;color:var(--c);font-size:12px;font-weight:600;letter-spacing:-.18px;line-height:normal;white-space:nowrap;background:#fff}
 .sw-tag .tag-ico{width:10px;height:10px;display:grid;place-items:center}.sw-tag .tag-ico svg{width:100%;height:100%}
 .sw-tag.none{--c:#9AA4B2;font-weight:500}
 .demo-tag{font-size:10.5px;font-weight:600;color:#9A6A1E;background:#FFF4DE;padding:3px 7px;border-radius:8px}

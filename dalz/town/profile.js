@@ -3,7 +3,7 @@
 
 // Sweetener badges (onboarding, 제품, 도감, 커뮤니티) — names, type colours and shapes come from the catalogue
 // (domain/sweeteners.js): 당알코올 pink · 희소당 yellow · 천연 감미료 mint · 합성 감미료 purple; every sweetener has its own shape.
-import {SWEETENER_TYPES as CATALOG_TYPES,shapeSVG} from '../domain/sweeteners.js';
+import {SWEETENER_TYPES as CATALOG_TYPES,shapeSVG} from '../domain/sweeteners.js?v=2';
 export {shapeSVG};
 export const SWEETENER_TYPES=CATALOG_TYPES.map(t=>({id:t.id,name:t.name,color:t.color,items:t.items.map(([id,name])=>[id,name,t.color])}));
 export const SWEETENER_INFO=Object.fromEntries(SWEETENER_TYPES.flatMap(t=>t.items.map(([id,name,color])=>[id,{id,name,color,type:t.id}])));
