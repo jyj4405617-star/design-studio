@@ -14,7 +14,7 @@ function checkDot(host,cx,cy,on,r=11){const d=el('div','ov',Object.assign(box(cx
 const IY=y=>y<370?y:y<384?370:y<572?y-14:y<585?558:y-27;
 const IHS=a=>a.map(h=>{const n=h.slice();const y0=IY(n[1]),y1=IY(n[1]+n[3]);n[1]=y0;n[3]=Math.max(10,y1-y0);return n;});
 const GUIDE=[
- {all:true,col:'#0d121c',aura:'#21ccd1',title:'반가워요!<br>달지 마을의 감미료 친구들이에요',body:'제로·저당 식품 속에 숨어 있는 대체감미료,<br>바로 저희예요. 저희를 알아 갈수록<br>맞는 단맛을 찾고 마을도 함께 자라요.'},
+ {all:true,col:'#0d121c',aura:'#21ccd1',title:'반가워요!<br>여기는 감미료들이 사는 달지 마을이에요',body:'제로·저당 식품 속에 숨어 있는 대체감미료,<br>바로 저희예요. 저희를 알아 갈수록<br>맞는 단맛을 찾고 마을도 함께 자라요.'},
  {k:'stevia',cat:'천연 감미료',col:'#00C2B5',aura:'#21ccd1',title:'저는 식물에서 온<br>스테비아예요',body:'스테비아 잎에서 얻은 천연 감미료예요.<br>설탕보다 200~300배 달아서<br>조금만 넣어도 되고 열량도 거의 없어요.'},
  {k:'allulose',cat:'희소당',col:'#F5A800',aura:'#ff991f',title:'저는 자연에 아주<br>조금 있는 알룰로스예요',body:'무화과·건포도에 아주 적게 들어 있는<br>희소당이에요. 설탕과 맛이 비슷하지만<br>열량이 거의 없고 혈당을 잘 올리지 않아요.'},
  {k:'erythritol',cat:'당알코올',col:'#FF427B',aura:'#ff4d80',title:'저는 제로 음료의 단골,<br>에리스리톨이에요',body:'과일과 발효 식품에도 들어 있는<br>당알코올이에요. 열량은 거의 없지만<br>한 번에 많이 먹으면 배가 더부룩할 수 있어요.'},
