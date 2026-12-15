@@ -25,7 +25,7 @@ addEventListener('resize',fit);fit();
    손가락 아래에 실제로 스크롤할 내용이 있는 요소가 있을 때만 기본 스크롤을 허용 */
 (()=>{let sy=0,sx=0;
   const scrollable=(t,dx,dy)=>{for(let n=t;n&&n!==document.body;n=n.parentElement){if(n.nodeType!==1)continue;const cs=getComputedStyle(n);
-      if(Math.abs(dy)>=Math.abs(dx)){if(/(auto|scroll)/.test(cs.overflowY)&&n.scrollHeight>n.clientHeight+1){if(dy>0&&n.scrollTop<=0)continue;if(dy<0&&n.scrollTop+n.clientHeight>=n.scrollHeight-1)continue;return true;}}
+      if(Math.abs(dy)>=Math.abs(dx)){if(/(auto|scroll)/.test(cs.overflowY)&&n.scrollHeight>n.clientHeight+1)return true;}
       else if(/(auto|scroll)/.test(cs.overflowX)&&n.scrollWidth>n.clientWidth+1)return true;}
     return false;};
   document.addEventListener('touchstart',e=>{const t=e.touches[0];sx=t.clientX;sy=t.clientY;},{passive:true});
