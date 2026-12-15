@@ -63,8 +63,8 @@ const CATINFO={polyol:['당알코올이란?','설탕보다 열량이 낮은 당�
  synthetic:['합성 감미료란?','화학적으로 만든 감미료예요. 설탕보다 수백 배 달아서 아주 적은 양만 넣어요.','수크랄로스 · 아스파탐 등']};
 function catInfo(c,list){let tip=null,curK='';
   const close=()=>{if(tip){tip.remove();tip=null;curK='';}};
-  const ICS='<svg width="15" height="15" viewBox="0 0 16 16" style="display:block"><circle cx="8" cy="8" r="7.1" fill="none" stroke="#8b95a1" stroke-width="1.35"/><rect x="7.33" y="6.9" width="1.34" height="4.7" rx=".67" fill="#8b95a1"/><circle cx="8" cy="4.75" r=".88" fill="#8b95a1"/></svg>';
-  for(const [x,y] of list){cover(c.cnt,x-1,y-1.5,19,19,'#fff',3);const ic=el('div','ov',Object.assign(box(x+0.5,y-0.3,15,15),{zIndex:4,pointerEvents:'none'}),ICS);c.cnt.appendChild(ic);}
+  const ICS='<svg width="16" height="16" viewBox="0 0 16 16" style="display:block"><circle cx="8" cy="8" r="7.1" fill="none" stroke="#8b95a1" stroke-width="1.35"/><rect x="7.33" y="6.9" width="1.34" height="4.7" rx=".67" fill="#8b95a1"/><circle cx="8" cy="4.75" r=".88" fill="#8b95a1"/></svg>';
+  for(const [x,y] of list){cover(c.cnt,x-1,y-1.5,19,19,'#fff',3);const ic=el('div','ov',Object.assign(box(x,y,16,16),{zIndex:4,pointerEvents:'none'}),ICS);c.cnt.appendChild(ic);}
   for(const [x,y,k] of list){hsEl(c.cnt,x-10,y-10,36,36,()=>{if(curK===k){close();return;}close();curK=k;const [t,d,ex]=CATINFO[k];
     tip=el('div','ov',Object.assign(box(20,y+30,320,10),{height:'auto',zIndex:40,background:'#191f28',borderRadius:'14px',padding:'12px 16px 13px',boxShadow:'0 6px 18px rgba(0,0,0,.16)',animation:'tipIn .18s ease both'}),
      `<div style="position:absolute;left:${x-20+1}px;top:-7px;width:0;height:0;border-left:7px solid transparent;border-right:7px solid transparent;border-bottom:8px solid #191f28"></div><div style="font-size:14px;font-weight:700;color:#fff;letter-spacing:-.2px">${t}</div><div style="font-size:13px;font-weight:500;color:#d1d6db;line-height:19px;margin-top:4px;letter-spacing:-.2px">${d}</div>`);
