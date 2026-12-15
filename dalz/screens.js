@@ -230,11 +230,11 @@ function myHeader(c,active){const ft=c.ft;if(!ft)return;ft.querySelectorAll('.mh
  lab.addEventListener('click',e=>{const t=e.target.closest('[data-t]');if(!t)return;e.stopPropagation();if(t.dataset.t!==active){log('tap','탭 '+t.textContent);go(t.dataset.t==='rec'?'my_record':'my_report','fade',true);}});
  ft.appendChild(Object.assign(el('div','ov mh',Object.assign(box(0,193,402,1),{background:'#eef0f3',zIndex:8}))));
  ft.appendChild(el('div','ov mh',Object.assign(box(active==='rec'?36:237,189,130,3),{background:'#0d121c',borderRadius:'2px',zIndex:9})));}
-SCREENS.avatar_pick={h:420,name:'프로필 캐릭터 고르기',init(c){const draw=()=>{c.cnt.innerHTML='';const cur=myChar();const w=el('div','',{padding:'12px 20px 0'});
+SCREENS.avatar_pick={h:338,name:'프로필 캐릭터 고르기',init(c){const draw=()=>{c.cnt.innerHTML='';const cur=myChar();const w=el('div','',{padding:'12px 20px 0'});
  w.innerHTML='<div style="width:40px;height:5px;border-radius:3px;background:#d1d6db;margin:0 auto 20px"></div><div style="font-size:22px;font-weight:700;color:#0d121c">프로필 캐릭터</div><div style="font-size:14px;color:#6b7684;margin:6px 0 20px">고른 캐릭터가 커뮤니티 프로필과 지도 속 내 위치에 나와요</div><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px">'+
   [['natural','스테비아'],['rare','알룰로스'],['polyol','에리스리톨'],['synthetic','아스파탐']].map(([k,n])=>`<div data-k="${k}" style="display:flex;flex-direction:column;align-items:center;gap:8px;cursor:pointer"><div style="width:72px;height:72px;border-radius:50%;background:${CHAR_BG[k]};display:flex;align-items:center;justify-content:center;box-shadow:${k===cur?'0 0 0 2.5px #0d121c':'none'}"><img src="assets/ch_${CHAR_IMG[k]}.webp" style="width:58px;height:58px;object-fit:contain;margin-top:6px"></div><span style="font-size:13px;font-weight:${k===cur?700:500};color:${k===cur?'#0d121c':'#6b7684'}">${n}</span></div>`).join('')+'</div>';
  c.cnt.appendChild(w);w.addEventListener('click',e=>{const t=e.target.closest('[data-k]');if(!t)return;e.stopPropagation();S.avatar=t.dataset.k;log('select','프로필 캐릭터 '+t.dataset.k);draw();});
- const b=btnLabel(c.cnt,20,300,362,56,'저장하기',true,()=>{toast('프로필 캐릭터를 바꿨어요');closeOverlay();});};draw();}};
+ const b=btnLabel(c.cnt,20,238,362,56,'저장하기',true,()=>{toast('프로필 캐릭터를 바꿨어요');closeOverlay();});};draw();}};
 
 /* 리포트: 월 이동(10~12월), 월별 수치, 카드 화살표·인사이트 문구 정리 */
 const REP_M={12:[10,4],11:[8,2],10:[5,1]};
@@ -845,8 +845,8 @@ SCREENS.rec_sheet={h:470,name:'기록 상세 (시트)',init(c){const r=S.recOpen
 SCREENS.ing_sheet={h:800,name:'내 성분 정보 (시트)',init(c){c.mode=c.mode||'view';c.which=c.which||'prefer';
  const chip=(n,on)=>sprB(n,on)?`<span data-n="${n}" style="display:inline-flex;cursor:pointer">${sprB(n,on)}</span>`:`<span data-n="${n}" style="display:inline-flex;align-items:center;height:34px;padding:0 13px;border-radius:17px;border:1px solid ${on?'#0d121c':'#d5dbe3'};font-size:14px;color:${on?'#0d121c':'#8b95a1'};cursor:pointer">${n}</span>`;
  const draw=()=>{c.cnt.innerHTML='';const w=el('div','',{padding:'12px 20px 0'});const ed=c.mode==='edit';
-  const sec=(t,sub,body)=>`<div style="padding:18px 0;border-top:1px solid #f2f4f6"><div style="display:flex;align-items:baseline;gap:6px"><span style="font-size:16px;font-weight:700;color:#191f28">${t}</span><span style="font-size:13px;color:#8b95a1">${sub}</span></div><div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px">${body}</div></div>`;
-  const empty=t=>`<span style="font-size:14px;color:#b0b8c1">${t}</span>`;
+  const sec=(t,sub,body)=>`<div style="padding:18px 0;border-top:1px solid #f2f4f6"><div style="display:flex;align-items:baseline;gap:6px"><span style="font-size:16px;font-weight:700;color:#191f28">${t}</span></div><div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px">${body}</div></div>`;
+  const empty=t=>`<span style="font-size:15px;color:#4e5968;line-height:1.6">${t}</span>`;
   let html=`<div style="width:40px;height:5px;border-radius:3px;background:#d1d6db;margin:0 auto 20px"></div><div style="font-size:22px;font-weight:700;color:#0d121c;letter-spacing:-.4px">${ed?'성분 정보 수정':'내 성분 정보'}</div><div style="font-size:14px;color:#6b7684;margin:6px 0 18px">${ed?'감미료를 눌러 선택하거나 해제해요':'지도와 제품 추천은 이 기준으로 보여 드려요'}</div>`;
   if(!ed){html+=sec('관심 성분','선호',[...S.prefer].map(n=>chip(n,true)).join('')||empty('아직 고른 관심 성분이 없어요'))+sec('회피 성분','비선호',[...S.avoid].map(n=>chip(n,true)).join('')||empty('피하는 성분이 없어요'))+
    `<div style="padding:18px 0;border-top:1px solid #f2f4f6"><div style="font-size:16px;font-weight:700;color:#191f28">건강 정보</div><div style="font-size:15px;color:#4e5968;line-height:1.6;margin-top:10px">${[...S.disease,...(S.dx||[]),...S.concern].filter(x=>x!=='해당 없음').join(', ')||'입력한 건강 정보가 없어요'}</div></div>`;}
