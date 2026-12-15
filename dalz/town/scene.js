@@ -380,13 +380,13 @@ export function createTown(container,{town,matches,trees=[],colorFor,pinColorFor
  // ── 내 위치: 프로필 감미료 캐릭터가 둥둥 떠 있음 (3D 지도 = 3D 모델 렌더, 2D 지도 = 2D 캐릭터)
  const ME_POS=(()=>{const sh=shops.get('686520677');if(!sh)return local([126.92388,37.56255]);const a=sh.root.rotation.y,d=(sh.building.fit.depth||10)/2+3.2;
    return sh.root.position.clone().add(new THREE.Vector3(Math.sin(a)*d,0,Math.cos(a)*d)).add(new THREE.Vector3(Math.cos(a),0,-Math.sin(a)).multiplyScalar((sh.building.fit.width||10)*.12));})();let me=null,meRing=null,meTex={},meTick=0;
- function ringTexture(){const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d');
-  const gr=g.createRadialGradient(128,128,20,128,128,128);gr.addColorStop(0,'rgba(255,66,123,.55)');gr.addColorStop(.55,'rgba(255,66,123,.22)');gr.addColorStop(1,'rgba(255,66,123,0)');g.fillStyle=gr;g.fillRect(0,0,256,256);
-  g.beginPath();g.arc(128,128,46,0,Math.PI*2);g.lineWidth=10;g.strokeStyle='rgba(255,255,255,.95)';g.stroke();g.beginPath();g.arc(128,128,38,0,Math.PI*2);g.fillStyle='rgba(255,66,123,.95)';g.fill();
+ function ringTexture(hex='#ff427b'){const c=document.createElement('canvas');const n=parseInt(hex.slice(1),16),R=n>>16&255,G=n>>8&255,B=n&255,rgba=a=>`rgba(${R},${G},${B},${a})`;c.width=c.height=256;const g=c.getContext('2d');
+  const gr=g.createRadialGradient(128,128,20,128,128,128);gr.addColorStop(0,rgba(.55));gr.addColorStop(.55,rgba(.22));gr.addColorStop(1,rgba(0));g.fillStyle=gr;g.fillRect(0,0,256,256);
+  g.beginPath();g.arc(128,128,46,0,Math.PI*2);g.lineWidth=10;g.strokeStyle='rgba(255,255,255,.95)';g.stroke();g.beginPath();g.arc(128,128,38,0,Math.PI*2);g.fillStyle=rgba(.95);g.fill();
   const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t;}
- function setMe({img3d,img2d}){const L=new THREE.TextureLoader();let n=0;const done=()=>{if(++n<2)return;
+ function setMe({img3d,img2d,color}){const L=new THREE.TextureLoader();let n=0;const done=()=>{if(++n<2)return;
    if(!me){me=new THREE.Sprite(new THREE.SpriteMaterial({map:meTex['3d'],transparent:true,toneMapped:false,depthWrite:false}));me.center.set(.5,0);me.renderOrder=40;overlay.add(me);
-    meRing=new THREE.Mesh(new THREE.CircleGeometry(1,48),new THREE.MeshBasicMaterial({map:ringTexture(),transparent:true,depthWrite:false,toneMapped:false}));meRing.rotation.x=-Math.PI/2;meRing.position.copy(ME_POS).setY(.12);meRing.renderOrder=39;scene.add(meRing);}
+    meRing=new THREE.Mesh(new THREE.CircleGeometry(1,48),new THREE.MeshBasicMaterial({map:ringTexture(color),transparent:true,depthWrite:false,toneMapped:false}));meRing.rotation.x=-Math.PI/2;meRing.position.copy(ME_POS).setY(.12);meRing.renderOrder=39;scene.add(meRing);}
    syncMe();dirty=6;};
   for(const [k,u] of [['3d',img3d],['2d',img2d]])L.load(u,t=>{t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=renderer.capabilities.getMaxAnisotropy();t.generateMipmaps=true;meTex[k]=t;done();},undefined,()=>done());}
  function syncMe(){if(!me)return;const t=is2D?meTex['2d']||meTex['3d']:meTex['3d'];if(me.material.map!==t){me.material.map=t;me.material.needsUpdate=true;}}
@@ -395,7 +395,11 @@ export function createTown(container,{town,matches,trees=[],colorFor,pinColorFor
   me.scale.set(4.6*k,4.6*k*ar,1);me.material.rotation=Math.sin(t*1.6)*.06;
   me.position.copy(ME_POS).setY((is2D?1.2:1.7)*k+Math.sin(t*2.2)*.45*k);meRing.scale.setScalar(2.9*k*(1+.08*Math.sin(t*2.2)));
   if(now-meTick>45){meTick=now;dirty=Math.max(dirty,1);}}
+ function rectOf(id){const sh=shops.get(id);if(!sh)return null;const b=new THREE.Box3().setFromObject(sh.root),r=renderer.domElement.getBoundingClientRect();let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
+  for(const x of [b.min.x,b.max.x])for(const y of [b.min.y,b.max.y])for(const z of [b.min.z,b.max.z]){const v=new THREE.Vector3(x,y,z).project(camera);const px=(v.x+1)/2*r.width,py=(1-v.y)/2*r.height;x0=Math.min(x0,px);x1=Math.max(x1,px);y0=Math.min(y0,py);y1=Math.max(y1,py);}
+  return {x:x0,y:y0,w:x1-x0,h:y1-y0};}
  const api={
+  rectOf,whiteNear(id,box={x:30,y:180,w:340,h:520}){const c=shops.get(id);if(!c)return null;let best=null,bd=1e9;for(const [k,sh] of shops){if(k===id||!sh.white||!sh.root.visible)continue;const r=rectOf(k);if(!r)continue;const cx=r.x+r.w/2,cy=r.y+r.h/2;if(cx<box.x||cx>box.x+box.w||cy<box.y||cy>box.y+box.h)continue;const d=sh.root.position.distanceTo(c.root.position);if(d<bd){bd=d;best=k;}}return best;},
   renderer,scene,camera,controls,shops,LOOK,
   onPick:null,
   recolor(id,color){const s=shops.get(id);if(!s)return;const white=color.toUpperCase()==='#FFFFFF';if(s.white!==white){s.white=white;fogDirty=true;s.syGoal=s.sy0*(white?s.hk.plain:s.hk.info);}const e=color.toUpperCase()==='#FFFFFF'?0:emphasisFor(s.building);const c=vivid(color,e);recolorBuilding(s.model,c);glossy(s.model);applyGlow(s.model,e);setPin(id,c);setStar(id,e>=.999&&!s.pin?.userData.filtered);dirty=4;},

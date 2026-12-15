@@ -1,7 +1,7 @@
 // ZERO MAP · town prototype entry.
 // Real locations (SEMAS stores, real footprints/roads); sweetener info is the
 // existing seeded demo overlay and is always labelled as 데모 데이터.
-import {createTown} from './scene.js?v=6';
+import {createTown} from './scene.js?v=7';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {SHOP_MODEL_FILES,prepareShopTemplate,setShopTemplate} from '../real/models.js';
 import {createUI} from './ui.js?v=5';
@@ -96,7 +96,8 @@ try{
   const C3={polyol:'flower',rare:'sun',natural:'star',synthetic:'hexagon'},C2={polyol:'erythritol',rare:'allulose',natural:'stevia',synthetic:'aspartame'};
   let cat=prof&&prof.char;if(!C3[cat]){const first=(prof&&prof.interest||[]).map(id=>SWEETENERS[id]).find(Boolean);cat=first?first.group:null;}
   if(!C3[cat]){const keys=Object.keys(C3);const seed=[...String((prof&&prof.nickname)||'zero')].reduce((a,c)=>a+c.charCodeAt(0),0);cat=keys[seed%keys.length];}
-  town3d.setMe({img3d:`../assets/c3_${C3[cat]}.webp`,img2d:`../assets/ch_${C2[cat]}.webp`});}
+  const COL={polyol:'#ff427b',rare:'#ff9a1f',natural:'#14c3b8',synthetic:'#8c6bf2'};
+  town3d.setMe({img3d:`../assets/ch_${C2[cat]}.webp`,img2d:`../assets/ch_${C2[cat]}.webp`,color:COL[cat]});}
  window.zeroTown={town3d,ui,data,matches,state}; // for debugging in the browser console
  // ← / → : switch between the app UI and a full-screen, map-only page.
  const hint=document.createElement('div');hint.className='mode-hint';document.querySelector('#phone').append(hint);

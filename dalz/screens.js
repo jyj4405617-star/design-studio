@@ -12,11 +12,11 @@ function checkDot(host,cx,cy,on,r=11){const d=el('div','ov',Object.assign(box(cx
 
 /* ---------- 1215: 앱 사용 가이드 (스토리텔링) ---------- */
 const GUIDE=[
- {all:true,col:'#0d121c',aura:'#21ccd1',title:'반가워요!<br>저희는 감미료 친구들이에요',body:'Dal:Z는 제로·저당 식품 속 대체감미료를<br>쉽게 알아보고, 나에게 맞는 단맛을<br>찾아가는 앱이에요. 함께 둘러볼까요?'},
- {k:'stevia',cat:'지도',col:'#00C2B5',aura:'#21ccd1',title:'내 기준에 맞는 매장을<br>지도에서 찾아요',body:'선호·비선호 감미료에 맞는 매장이<br>지도 위에 색으로 표시돼요.<br>건물을 누르면 어떤 감미료가 들었는지 볼 수 있어요.'},
- {k:'allulose',cat:'제품',col:'#F5A800',aura:'#ff991f',title:'제품 속 감미료를<br>한눈에 확인해요',body:'제품을 검색하면 들어 있는 감미료를<br>태그로 보여 드려요.<br>피하는 성분이 든 제품은 미리 알려 드려요.'},
- {k:'erythritol',cat:'커뮤니티',col:'#FF427B',aura:'#ff4d80',title:'주민들과 정보를 나누고<br>나의 마을을 키워요',body:'감미료 정보를 나누고 궁금한 건 물어볼 수 있어요.<br>제보할수록 나의 마을에<br>매장과 친구들이 늘어나요.'},
- {k:'aspartame',cat:'기록',col:'#AF52DE',aura:'#8c6bf2',title:'먹은 것과 몸의 반응을<br>기록해요',body:'먹은 메뉴와 감미료, 몸의 반응을 남기면<br>나에게 맞는 단맛을 리포트로 알려 드려요.'}];
+ {all:true,col:'#0d121c',aura:'#21ccd1',title:'반가워요!<br>달지 마을의 감미료 친구들이에요',body:'제로·저당 식품 속에는 저희 같은<br>대체감미료가 숨어 있어요. 저희를 하나씩 알아 갈수록<br>나에게 맞는 단맛을 찾고, 나만의 마을도 함께 자라요.'},
+ {k:'stevia',cat:'천연 감미료',col:'#00C2B5',aura:'#21ccd1',title:'저는 식물에서 온<br>스테비아예요',body:'스테비아 잎에서 얻은 천연 감미료예요.<br>설탕보다 200~300배 달아서 아주 조금만 넣어도 되고,<br>열량이 거의 없어요.'},
+ {k:'allulose',cat:'희소당',col:'#F5A800',aura:'#ff991f',title:'저는 자연에 아주 조금 있는<br>알룰로스예요',body:'무화과·건포도에 아주 적게 들어 있는 희소당이에요.<br>설탕과 맛이 비슷하지만 열량이 거의 없고,<br>혈당을 잘 올리지 않아요.'},
+ {k:'erythritol',cat:'당알코올',col:'#FF427B',aura:'#ff4d80',title:'저는 제로 음료의 단골,<br>에리스리톨이에요',body:'과일과 발효 식품에도 들어 있는 당알코올이에요.<br>열량이 거의 없지만, 한 번에 많이 먹으면<br>배가 더부룩할 수 있어요.'},
+ {k:'aspartame',cat:'합성 감미료',col:'#AF52DE',aura:'#8c6bf2',title:'저는 조금만 넣어도 아주 단<br>아스파탐이에요',body:'설탕보다 약 200배 단 합성 감미료로,<br>제로 탄산음료에 많이 쓰여요.<br>페닐케톤뇨증이 있다면 피해야 해요.'}];
 function guidePages(c){let i=0;const host=c.cnt;
   const sb=el('img','',{position:'absolute',left:0,top:0,width:'402px',zIndex:5,pointerEvents:'none'});sb.src='assets/statusbar.webp';host.appendChild(sb);
   const skip=text(host,300,62,82,'<div style="text-align:right;font-size:14px;font-weight:500;color:#8b95a1;padding:6px 0">건너뛰기</div>');skip.style.zIndex=6;
@@ -100,13 +100,16 @@ function postRev(c){cover(c.ft,130,60,142,32,'#f4f6f9',7);text(c.ft,0,66,402,'<d
 
 /* 페이지 첫 방문 가이드 (코치마크) — 피그마 '가이드 · 지도/제품/커뮤니티/기록 (수정본)' */
 const GUIDES={
- map3d:{wait:1400,steps:[[12,58,378,52,'매장·메뉴를 검색해요','검색하면 매장 위치가 먼저, 제품은 아래에 보여요'],[10,118,94,40,'대체당으로 골라보기','원하는 감미료를 고르면 그 감미료를 쓰는 매장만 보여요'],[null,330,0,0,'핀을 눌러 매장 보기','매장에 어떤 감미료가 들어가는지 바로 확인할 수 있어요']]},
+ map3d:{wait:1600,steps:[[12,58,378,52,'매장·메뉴를 검색해요','검색하면 매장 위치가 먼저, 제품은 아래에 보여요'],[10,118,94,40,'대체당으로 골라보기','원하는 감미료를 고르면 그 감미료를 쓰는 매장만 보여요'],[()=>townRect('686520677'),0,0,0,'색으로 감미료를 발견해요!','매장에서 가장 많이 사용되는 감미료의 색으로 건물이 표현돼요.'],[()=>townRect('white'),0,0,0,'하얀 건물에 색을 입혀요!','아직 감미료 정보가 없는 매장이에요. 여러분의 제보로 건물을 채워 보세요.']]},
  prod_home:{wait:500,steps:[[16,116,370,52,'제품을 검색해요','궁금한 제품에 어떤 감미료가 들었는지 찾아봐요'],[12,190,378,230,'내 기준에 맞는 제품','선호 감미료가 들어 있고 피하는 감미료는 없는 제품이에요']]},
  comm:{wait:500,steps:[[14,112,374,202,'나의 마을','제보하고 기록할수록 마을에 매장과 캐릭터가 늘어나요'],[14,330,374,98,'사전 · 뱃지 · 미션 · 포인트','감미료를 알아보고 미션을 하며 포인트를 모아요'],[14,600,374,62,'정보 공유 · 궁금해요','다른 주민이 올린 감미료 정보를 보고 궁금한 걸 물어봐요']]},
  my_record:{wait:500,steps:[[14,222,374,400,'날짜별 섭취 기록','먹은 음식과 감미료, 몸의 반응을 날짜별로 남겨요'],[328,-178,62,62,'+ 버튼으로 새 기록','매장명 → 메뉴 → 감미료 순서로 빠르게 기록해요'],[204,154,184,42,'리포트','어떤 감미료를 얼마나 먹었고 몸이 어땠는지 모아 보여줘요']]}};
 S._guided=S._guided||new Set();
+function townRect(id){try{const f=document.querySelector('#phone iframe');const t=f&&f.contentWindow.zeroTown&&f.contentWindow.zeroTown.town3d;if(!t||!t.rectOf)return null;
+  const bid=id==='white'?t.whiteNear('686520677'):id;if(!bid)return null;const r=t.rectOf(bid);if(!r||r.w<8)return null;const fr=f.getBoundingClientRect(),pr=phone.getBoundingClientRect(),z=pr.width/402||1;
+  const ox=(fr.left-pr.left)/z,oy=(fr.top-pr.top)/z,p=10;let x=Math.max(8,r.x+ox-p),y=Math.max(60,r.y+oy-p),w=Math.min(386-x,r.w+2*p),h=Math.min(PH-200-y,r.h+2*p);return w>20&&h>20?{x,y,w,h}:null;}catch(e){return null;}}
 function maybeGuide(id){const G=GUIDES[id];if(!G||S._guided.has(id)||S.noGuide)return;S._guided.add(id);setTimeout(()=>{if(cur()&&cur().id===id)coach(id,0);},G.wait);}
-function coach(id,k){document.querySelectorAll('.coach').forEach(e=>e.remove());const G=GUIDES[id],st=G.steps[k];if(!st)return;let [x,y,w,h,ti,bd]=st;if(y<0)y=PH+y;
+function coach(id,k){document.querySelectorAll('.coach').forEach(e=>e.remove());const G=GUIDES[id],st=G.steps[k];if(!st)return;let [x,y,w,h,ti,bd]=st;if(typeof x==='function'){const r=x();if(r){x=r.x;y=r.y;w=r.w;h=r.h;}else{x=null;y=330;}}if(y<0)y=PH+y;
   const wrap=el('div','coach',{position:'absolute',left:0,top:0,width:'402px',height:PH+'px',zIndex:120,animation:'tipIn .25s ease-out'});
   if(x!=null){wrap.appendChild(el('div','',Object.assign(box(x,y,w,h),{position:'absolute',borderRadius:'18px',boxShadow:'0 0 0 2000px rgba(13,18,28,.62)',outline:'2px dashed rgba(255,255,255,.95)',outlineOffset:'2px',transition:'all .3s'})));}
   else wrap.style.background='rgba(13,18,28,.62)';
