@@ -699,7 +699,8 @@ my_report:{img:'s33b',h:1308,name:'마이 · 리포트',top:['s34t',194],bot:['s
  hs:[[120,72,140,60,'go:my_edit','t','내 정보'],[17,960,363,40,()=>{S._vOwner=null;go('village');},'','MY MAP'],[17,1004,363,40,'toast:내가 쓴 리뷰를 모아 볼 수 있어요'],[17,1048,363,40,'toast:내 제보 내역을 볼 수 있어요'],[17,1092,363,40,'toast:방문한 매장 기록이에요'],[17,1136,363,40,'toast:사업자 모드는 별도 승인이 필요해요']],
  init(c){cover(c.cnt,0,1210,402,98);cover(c.fb,330,0,72,60).style.zIndex=9;
   myHeader(c,'rep');reportMonth(c);}},
-record_view:{img:'s35',bg:'#f8fafc',name:'기록 보기',hs:[[12,56,40,40,'back','','뒤로'],[20,350,362,70,'go:dict_ery','','첨가된 감미료']]},
+record_view:{img:'s35',bg:'#f8fafc',name:'기록 보기',hs:[[12,56,40,40,'back','','뒤로'],[20,350,362,90,'go:dict_ery','','첨가된 감미료']],
+ init(c){cover(c.cnt,28,403,300,34,'#fff',4);text(c.cnt,34,405,300,`<div style="display:flex;gap:6px">${['알룰로스','에리스리톨'].map(n=>`<span style="display:inline-flex;zoom:1.24">${sprT(n)}</span>`).join('')}</div>`);}},
 record_view2:{img:'s35',bg:'#f8fafc',name:'기록 보기 (다른 기록)',hs:[[12,56,40,40,'back','','뒤로']],
  init(c){const r=S.recOpen||REC_BASE[1];const E=t=>String(t||'').replace(/[<>&]/g,'');cover(c.cnt,0,112,402,700,'#f8fafc',5);
   const fac=!!r.fac||r.st==='공장제 식품';const store=r.st==='공장제 식품'?'':r.st;const dt=(r.d||'').slice(0,10).replace(/\./g,'. ');
@@ -712,7 +713,7 @@ record_view2:{img:'s35',bg:'#f8fafc',name:'기록 보기 (다른 기록)',hs:[[1
   const w=text(c.cnt,20,125,362,`<div style="display:flex;flex-direction:column;gap:17px">
    ${cd(row(E(r.m),''),'0 14px')}
    ${cd(row('공장제 식품',CHK(fac))+row(fac?'제조사':'매장명',`<span style="${V}">${E(store||'-')}</span>${CH}`,52,'border-top:1px solid #eceef1')+row('시간',pill(dt)+(r.time?pill(E(r.time)):''),52,'border-top:1px solid #eceef1'))}
-   <div data-sw style="background:#fff;border-radius:16px;padding:14px 14px 15px;cursor:pointer"><div style="display:flex;align-items:center;justify-content:space-between"><span style="${L}">첨가된 감미료</span>${CH}</div><div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:10px">${(r.sw||[]).map(n=>sprT(n,true)||n).join('')||'<span style="font-size:14px;color:#8b95a1">기록한 감미료가 없어요</span>'}</div></div>
+   <div data-sw style="background:#fff;border-radius:16px;padding:14px 14px 15px;cursor:pointer"><div style="display:flex;align-items:center;justify-content:space-between"><span style="${L}">첨가된 감미료</span>${CH}</div><div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:10px">${(r.sw||[]).map(n=>sprT(n)?`<span style="display:inline-flex;zoom:1.24">${sprT(n)}</span>`:n).join('')||'<span style="font-size:14px;color:#8b95a1">기록한 감미료가 없어요</span>'}</div></div>
    ${cd(row('신체 반응',`<span style="${V}">${E((r.b||[]).join(', ')||'괜찮았어요')}</span>${CH}`))}
    ${cd(`<div style="padding:14px 0 15px"><div style="${L}">메모</div><div style="font-size:14px;color:#4e5968;margin-top:4px;line-height:20px">${E(r.memo||'메모가 없어요')}</div></div>`)}
    ${cd(row('사진 추가',CH))}
