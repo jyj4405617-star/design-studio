@@ -14,7 +14,7 @@ function checkDot(host,cx,cy,on,r=11){const d=el('div','ov',Object.assign(box(cx
 const IY=y=>y<370?y:y<384?370:y<572?y-14:y<585?558:y-27;
 const IHS=a=>a.map(h=>{const n=h.slice();const y0=IY(n[1]),y1=IY(n[1]+n[3]);n[1]=y0;n[3]=Math.max(10,y1-y0);return n;});
 const GUIDE=[
- {all:true,col:'#0d121c',aura:'#21ccd1',title:'반가워요!<br>여기는 감미료들이 사는 달지 마을이에요',body:'제로·저당 식품 속에 숨어 있는 대체감미료,<br>바로 저희예요. 저희를 알아 갈수록<br>맞는 단맛을 찾고 마을도 함께 자라요.'},
+ {all:true,col:'#0d121c',aura:'#21ccd1',title:'대체 감미료들의 마을<br>Dal: Z에 오신 걸 환영해요!',body:'저희는 제로·저당 식품 속에 숨어 있어요.<br>하나씩 알아 가면 나에게 맞는 단맛을 찾을 수 있어요.'},
  {k:'stevia',cat:'천연 감미료',col:'#00C2B5',aura:'#21ccd1',title:'저희는 식물에서 온<br>천연 감미료예요',body:'스테비아·감초추출물처럼 식물에서 얻은 단맛이에요.<br>설탕보다 수백 배 달고 열량은 거의 없어요.'},
  {k:'allulose',cat:'희소당',col:'#F5A800',aura:'#ff991f',title:'저희는 자연이 아껴 둔<br>단맛, 희소당이에요',body:'알룰로스·D-리보오스처럼 자연에 드문 당이에요.<br>설탕과 맛이 비슷하지만 혈당을 거의 올리지 않아요.'},
  {k:'erythritol',cat:'당알코올',col:'#FF427B',aura:'#ff4d80',title:'저희는 제로 간식의 단골,<br>당알코올이에요',body:'에리스리톨·자일리톨처럼 설탕보다 열량이 낮은 당이에요.<br>한 번에 많이 먹으면 배가 더부룩할 수 있어요.'},
