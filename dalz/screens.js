@@ -399,7 +399,7 @@ const ADDTAG='<span class="tag" style="color:#b0b8c1;border:1px dashed #cfd6df;p
 Object.assign(SCREENS,{
 /* onboarding */
 splash:{img:'s20',name:'스플래시',noHome:true,enter(c){setTimeout(()=>{if(cur()&&cur().id==='splash')go('cover','fade',true);},1500);},hs:[[0,0,402,874,()=>go('cover','fade',true)]]},
-cover:{img:'s21',name:'시작 커버',dur:2.4,hs:[[0,0,402,874,()=>go('ob0','fade',true),'','다음']],
+cover:{img:'s21',name:'시작 커버',dur:2.4,hs:[[0,0,402,874,()=>go('ob0b','fade',true),'','다음']],
  anim:[{k:'ell',b:[110,625.8,190,28.5],c:'#99adcc33',bl:5,t:'O:0=1C,1.2=0.65,2.4=1 SX:0=1C,1.2=0.86,2.4=1'},
   {k:'aura',b:[90.3,340.9,281.7,281.7],c:['#21ccd1','80','33'],bl:16,op:.8,t:'O:0=0.65C,1.2=1,2.4=0.65 TY:0=4C,1.35=-10,2.4=4 S:0=1C,1.2=1.12,2.4=1'},
   {k:'img',src:'L_31306',b:[102,353.2,258.4,257],t:'TY:0=0C,1.2=-14,2.4=0 R:0=0C,1.2=-10,2.4=0'},
@@ -409,7 +409,7 @@ cover:{img:'s21',name:'시작 커버',dur:2.4,hs:[[0,0,402,874,()=>go('ob0','fad
   {k:'aura',b:[80.6,510.5,117.4,117.4],c:['#ff991f','80','33'],bl:16,op:.8,t:'TY:0=0C,0.08=0C,0.43=-20O,0.78=0I,1.2=0C,1.28=0C,1.63=-20O,1.98=0I,2.4=0C SY:0=1C,0.2=1.3O,0.35=1,0.55=1.25I,0.75=0.95O,1.2=1C,1.4=1.3O,1.55=1,1.75=1.25I,1.95=0.95O,2.4=1C'},
   {k:'img',src:'L_31392',b:[91.4,521.2,95.9,95.9],t:'TY:0=0C,0.35=-26O,0.7=0I,1.2=0C,1.55=-26O,1.9=0I,2.4=0C SX:0=1C,0.66=1C,0.76=1.12O,0.98=1C,1.86=1C,1.96=1.12O,2.18=1C SY:0=1C,0.66=1C,0.76=0.86O,0.98=1C,1.86=1C,1.96=0.86O,2.18=1C'},
   ...sparks([[71,345,14,[.25,1.45],1],[332,366,12,[.85,2.05],1],[344,552,16,[1.35],-1],[55,555,10,[.55,1.75],1],[295,165,10,[1.85],-1],[91.5,155.5,9,[1.15],1],[246,616,8,[],-1]],['#9b7bff','#2cd3d4','#ffb23e','#ff5c8d','#ff5c8d','#ffcf3e','#7fa9ff'])],
- enter(){setTimeout(()=>{if(cur()&&cur().id==='cover')go('ob0','fade',true);},3200);}},
+ enter(){setTimeout(()=>{if(cur()&&cur().id==='cover')go('ob0b','fade',true);},3200);}},
 ob0:{img:'s22',name:'OB0 시작',
  anim:[...sparks([[46,256,12,[.25,1.45],1],[343,263,14,[.85,2.05],1],[367,395,10,[1.35],-1],[155.5,465.5,9,[.55,1.75],1],[258,246,8,[1.85],-1],[25,425,10,[1.15],1]],['#ffb23e','#9b7bff','#2cd3d4','#ff5c8d','#ffcf3e','#7fa9ff']),
   {k:'aura',b:[59.4,249.8,269.5,269.5],c:['#21ccd1','80','33'],bl:16,op:.8,t:'O:0=0.65C,1.2=1,2.4=0.65 TY:0=4C,1.35=-10,2.4=4 S:0=1C,1.2=1.12,2.4=1'},
@@ -904,7 +904,7 @@ function badgeInfo(k,prog){S._badge=k;S._badgeProg=prog||'';log('tap','뱃지 �
 /* ---------- TA 패널: 화면 바로가기 (검토용) ---------- */
 function gShow(id){S._guided.add(id);tab(id);setTimeout(()=>{if(cur()&&cur().id===id)coach(id,0);},id==='map3d'?1600:450);}
 const REVIEW=[
- ['온보딩',[['ob0b','OB0-B 시작 (첫 화면)'],['guide','앱 소개 (캐릭터 스와이프)'],['ob0','OB0 시작 (이전 시안)'],['ob1'],['ob2'],['year','출생년도 시트',()=>{tab('ob2');setTimeout(()=>sheet('year'),380);}],['ob3'],['ob4'],['disease','기타 질환 검색'],['drug'],['ob5'],['ob6'],['ob7']]],
+ ['온보딩',[['ob0b','OB0-B 시작 (첫 화면)'],['guide','앱 소개 (캐릭터 스와이프)'],['ob1'],['ob2'],['year','출생년도 시트',()=>{tab('ob2');setTimeout(()=>sheet('year'),380);}],['ob3'],['ob4'],['disease','기타 질환 검색'],['drug'],['ob5'],['ob6'],['ob7']]],
  ['지도·매장',[['map3d'],['map2d'],['store'],['info_home'],['info_menu'],['info_review'],['info_photo'],['info_info']]],
  ['제보',[['rp_menu'],['rp_menu_mfg','메뉴 선택 · 매장 제조'],['rp_menu_pkg','메뉴 선택 · 완제품'],['rp_a'],['sw_a','감미료 선택 시트',()=>{tab('rp_a');setTimeout(()=>sheet('sw_a'),380);}],['rp_b'],['rp_confirm'],['rp_done']]],
  ['제품',[['prod_home'],['prod_typing'],['prod_search'],['prod_detail'],['prod_sheet']]],
