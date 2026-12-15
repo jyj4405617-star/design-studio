@@ -17,7 +17,7 @@ const GUIDE=[
  {k:'allulose',cat:'희소당',col:'#F5A800',aura:'#ff991f',title:'저는 자연에 아주 조금 있는<br>알룰로스예요',body:'무화과·건포도에 아주 적게 들어 있는 희소당이에요.<br>설탕과 맛이 비슷하지만 열량이 거의 없고,<br>혈당을 잘 올리지 않아요.'},
  {k:'erythritol',cat:'당알코올',col:'#FF427B',aura:'#ff4d80',title:'저는 제로 음료의 단골,<br>에리스리톨이에요',body:'과일과 발효 식품에도 들어 있는 당알코올이에요.<br>열량이 거의 없지만, 한 번에 많이 먹으면<br>배가 더부룩할 수 있어요.'},
  {k:'aspartame',cat:'합성 감미료',col:'#AF52DE',aura:'#8c6bf2',title:'저는 조금만 넣어도 아주 단<br>아스파탐이에요',body:'설탕보다 약 200배 단 합성 감미료로,<br>제로 탄산음료에 많이 쓰여요.<br>페닐케톤뇨증이 있다면 피해야 해요.'},
- {all:true,end:true,col:'#0d121c',aura:'#ff4d80',title:'사람마다 잘 맞는<br>감미료가 달라요',body:'같은 감미료도 누군가에겐 괜찮고,<br>누군가에겐 속이 불편할 수 있어요.<br>몇 가지만 알려 주시면<br>나에게 맞는 단맛을 함께 찾아 드릴게요.'}];
+ {all:true,end:true,col:'#0d121c',aura:'#ff4d80',title:'사람마다 잘 맞는<br>감미료가 달라요',body:'같은 감미료도 누군가에겐 괜찮고,<br>누군가에겐 속이 불편할 수 있어요.<br>몇 가지만 알려 주시고<br>나에게 맞는 단맛을 함께 찾아볼까요?'}];
 function guidePages(c){let i=0;const host=c.cnt;
   const sb=el('img','',{position:'absolute',left:0,top:0,width:'402px',zIndex:5,pointerEvents:'none'});sb.src='assets/statusbar.webp';host.appendChild(sb);
   const skip=text(host,300,62,82,'<div style="text-align:right;font-size:14px;font-weight:500;color:#8b95a1;padding:6px 0">건너뛰기</div>');skip.style.zIndex=6;
