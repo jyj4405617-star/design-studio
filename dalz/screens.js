@@ -761,7 +761,7 @@ prod_typing:{img:'s32',noHome:true,name:'제품 탐색 · 검색 입력',
   hsEl(H,286,68,34,34,()=>{i.value='';draw();i.focus();},'지우기');hsEl(H,312,753,87,42,()=>prodSearch(),'검색');draw();}},
 prod_search:{img:'s66',name:'검색 결과 · 아이스티',tabs:['c',[0,45,131,218],793,56],init(c){prodSearchList(c);},
  hs:[[12,78,36,36,'back','','뒤로']]},
-prod_detail:{img:'s64',name:'제품 상세',tabs:['c',[24,111,193,273],793,56],hs:[[14,64,40,40,'back','','뒤로'],[20,430,362,60,()=>go('prod_sheet','fade'),'','에리스리톨'],[20,498,362,60,()=>openDict('알룰로스'),'','알룰로스'],[290,572,92,54,()=>prodReport('bosung'),'','제보하기']],
+prod_detail:{img:'s64',h:950,name:'제품 상세',tabs:['c',[24,111,193,273],793,56],hs:[[14,64,40,40,'back','','뒤로'],[20,430,362,60,()=>go('prod_sheet','fade'),'','에리스리톨'],[20,498,362,60,()=>openDict('알룰로스'),'','알룰로스'],[290,572,92,54,()=>prodReport('bosung'),'','제보하기']],
  paint(c){c.cnt.querySelectorAll('.dyn').forEach(e=>e.remove());if(!S.avoid.has('에리스리톨'))cover(c.cnt,137,438,68,28).classList.add('dyn');pThumbs(c,308,316);},init(c){this.paint(c);prodDetailFix(c);}},
 prod_sheet:{img:'s65',name:'제품 상세 · 에리스리톨 시트',hs:[[0,0,402,420,'back','','닫기'],[20,785,177,56,'go:dict_ery','','도감에서 보기'],[205,785,177,56,'back','','확인']],
  init(c){prodSheetFix(c);}}
@@ -1099,7 +1099,7 @@ function prodSearchList(c){const H=c.cnt;const st=S.ps||(S.ps={tab:'all',mine:tr
   if(st.sort==='가나다순')R.sort((a,b)=>PRODS[a].n.localeCompare(PRODS[b].n,'ko'));else R.sort((a,b)=>(PRODS[b].d||'').localeCompare(PRODS[a].d||''));
   const tabs=[['all','전체'],['공장제','공장제'],['프랜차이즈','프랜차이즈 메뉴']];
   const chev='<svg width="12" height="12" viewBox="0 0 12 12"><path d="M2.5 4.5L6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-  const thumb=(k,big)=>`<div style="flex:none;width:76px;height:76px;border-radius:16px;background:#f6f7f9;display:flex;align-items:center;justify-content:center;overflow:hidden"><img src="assets/${PRODS[k].img}.webp" style="width:66px;height:66px;object-fit:contain"></div>`;
+  const thumb=(k,big)=>`<div style="flex:none;width:76px;height:76px;border-radius:16px;background:#fff;box-shadow:inset 0 0 0 1px #eef0f3;display:flex;align-items:center;justify-content:center;overflow:hidden"><img src="assets/${PRODS[k].img.replace('pd_','pdt_')}.webp" style="max-width:58px;max-height:60px;object-fit:contain;display:block"></div>`;
   wrap.innerHTML=`<div style="display:flex;gap:20px;padding:10px 20px 0;border-bottom:1px solid #e5e8eb">${tabs.map(([t,l])=>`<div data-tab="${t}" style="padding:0 0 11px;font-size:16px;font-weight:${st.tab===t?700:600};color:${st.tab===t?'#0d121c':'#8b95a1'};border-bottom:2.5px solid ${st.tab===t?'#0d121c':'transparent'};margin-bottom:-1px;cursor:pointer">${l} ${cnt(t)}</div>`).join('')}</div>
   <div style="display:flex;align-items:center;gap:8px;padding:16px 20px 6px;position:relative">
    <span data-f="mine" style="display:inline-flex;align-items:center;height:34px;padding:0 15px;border-radius:17px;font-size:14px;font-weight:600;cursor:pointer;${st.mine?'background:#1a1d24;color:#fff':'background:#fff;color:#4e5968;box-shadow:inset 0 0 0 1px #e5e8eb'}">내 기준</span>
@@ -1146,7 +1146,7 @@ function prodSheetFix(c){const H=c.cnt;cover(H,0,442,402,338,'#fff',4);const av=
 /* 제품 상세: 제보 안내 상자 글자 키우기 + 구분 띠 12px */
 function prodDetailFix(c){const H=c.cnt;cover(H,16,562,370,74,'#fff',4);
  const b=el('div','ov',Object.assign(box(20,566,362,66),{zIndex:5,background:'#f6f7f9',borderRadius:'16px',display:'flex',alignItems:'center',gap:'12px',padding:'0 14px 0 18px',boxSizing:'border-box'}),'<div style="flex:1"><div style="font-size:15px;font-weight:600;color:#333d4b">등록된 정보와 다른 점이 있나요?</div><div style="font-size:13px;color:#697586;margin-top:3px">새로운 감미료 정보를 알려주세요.</div></div><span style="flex:none;padding:9px 14px;border-radius:10px;background:#0d121c;color:#fff;font-size:14px;font-weight:700">제보하기</span>');H.appendChild(b);
- cover(H,0,643,402,12,PBAND,4);}
+ cover(H,0,643,402,12,PBAND,4);cover(H,0,823,402,127,'#fff',4);}
 
 /* 감미료 사전: 분류 탭을 누르면 그 분류만 모아서 보여 줌 */
 function dictTabs(c){const H=c.cnt,FOUND=['에리스리톨','알룰로스','스테비아','아스파탐'];const T=[['all','전체',46],['polyol','당알코올',104],['rare','단당류',170],['natural','천연 감미료',248],['synthetic','합성 감미료',335]];
