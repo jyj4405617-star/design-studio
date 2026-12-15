@@ -39,7 +39,7 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
 /* ── chips (top 119): 대체당 87×35 at left 12, then 내 기준 · categories from x 111, gap 6 */
 .filters{position:absolute;top:calc(var(--t) + 62px);left:0;right:0;z-index:6;height:35px;transition:opacity .2s}
 .chip-row{display:flex;gap:12px;align-items:center;padding-left:12px}
-.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0;padding-right:12px}.chips::-webkit-scrollbar{display:none}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0;padding-right:12px;touch-action:pan-x;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;cursor:grab;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}.chips::-webkit-scrollbar{display:none}
 .chip{flex:none;display:inline-flex;align-items:center;gap:10px;height:35px;padding:0 15px;border:0;border-radius:50px;background:rgba(255,255,255,.8);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font-size:14px;font-weight:400;line-height:1;color:var(--black);white-space:nowrap}
 .chip[aria-pressed=true]{background:rgba(13,18,28,.8);color:#fff}
 .chip.sw-btn{width:87px;justify-content:center}

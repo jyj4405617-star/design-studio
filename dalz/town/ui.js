@@ -87,6 +87,13 @@ export function createUI(root,{town3d,data,matches,state,colorFor,byId}){
  const locBtn=h('button',{class:'loc-btn',type:'button','aria-label':'내 위치',onclick:()=>{closeSheet();town3d.focusMe?.();}},h('span',{html:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="2.6" fill="currentColor" stroke="none"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3"/></svg>'}));
  const top=h('div',{class:'top'},search,results);
  const chipRow=h('div',{class:'chip-row'},swBtn,chips);
+ // 업종 칩: 손가락 스와이프(기본 스크롤) + 마우스로 끌기 · 휠로도 옆으로 넘김
+ {let sx=0,sl=0,drag=false,moved=false;
+  chips.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;drag=true;moved=false;sx=e.clientX;sl=chips.scrollLeft;});
+  addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-sx;if(Math.abs(dx)>4)moved=true;chips.scrollLeft=sl-dx;});
+  addEventListener('pointerup',()=>{drag=false;});
+  chips.addEventListener('click',e=>{if(moved){e.stopPropagation();e.preventDefault();moved=false;}},true);
+  chips.addEventListener('wheel',e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX)){chips.scrollLeft+=e.deltaY;e.preventDefault();}},{passive:false});}
  const filters=h('div',{class:'filters'},chipRow,swMenu,viewBtn,locBtn);
 
  // ── store sheet ("새로운 기록"): half (top 491) ↔ full (top 113, under the search bar)
