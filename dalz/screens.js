@@ -843,10 +843,14 @@ function dictPage(c){const n=S.dictName||'알룰로스',d=dictData(n);c.cnt.styl
    `<div style="font-size:30px;font-weight:800;letter-spacing:-.6px">${n}</div><div style="font-size:14px;color:#8b95a1;margin-top:6px">${d.en}</div>
    <p style="font-size:16px;line-height:1.65;color:#333d4b;margin:20px 0;word-break:normal">${d.d}</p>
    <div style="background:#f2f4f6;border-radius:16px;padding:16px"><div style="display:flex;align-items:center;gap:6px;font-weight:600;font-size:14px;line-height:18px;color:#0d121c">${ICON_REF} 주의</div><div style="font-size:13px;line-height:19.5px;color:#4e5968;margin-top:6px">${d.w}</div></div>
-   <div style="height:8px;background:#f2f4f6;margin:28px -24px"></div><div style="font-size:18px;font-weight:700;margin-bottom:14px">특징</div>
-   ${d.f.map(([a,b])=>`<div style="display:flex;font-size:16px;padding:8px 0"><div style="width:96px;color:${d.col};opacity:.75">${a}</div><div>${b}</div></div>`).join('')}
-   <div style="font-size:12px;color:#b0b8c1;margin-top:18px">일반적으로 알려진 정보를 쉽게 정리한 예시 문구예요.</div>`);
-  c.cnt.appendChild(card);c.D.paint(c);}
+   <div style="height:8px;background:#f2f4f6;margin:28px -24px 0"></div>
+   <div style="margin:0 -4px"><div style="font-size:16px;font-weight:700;color:#10141e;line-height:22px;padding-top:21px">특징</div>
+   <div style="margin-top:6px">${d.f.map(([a,b])=>`<div style="display:flex;align-items:center;height:33px;font-size:15px;line-height:21px"><div style="width:95px;flex:none;color:#687785">${a}</div><div style="color:#191f28">${b}</div></div>`).join('')}</div></div>
+   <div style="height:8px;background:#f2f4f6;margin:22px -24px 0"></div>
+   <div style="margin:0 -4px"><div style="font-size:16px;font-weight:700;color:#10141e;line-height:22px;padding-top:21px">공인 기관 평가 및 기준</div>
+   <div style="margin-top:6px">${['국내 사용 및 표시 기준','정보 출처 및 참고 문헌'].map((t,i)=>`<div data-ref="${i}" style="display:flex;align-items:center;justify-content:space-between;height:44px;padding:0 1px 0 3px;font-size:15px;color:#191f28;cursor:pointer;${i?'border-top:1px solid #e5e8eb':''}">${t}<svg width="8" height="14" viewBox="0 0 8 14" style="flex:none"><path d="M1.5 1.5L6.5 7l-5 5.5" fill="none" stroke="#8b95a1" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>`).join('')}</div></div>`);
+  card.style.height='auto';card.addEventListener('click',e=>{const r=e.target.closest('[data-ref]');if(!r)return;e.stopPropagation();toast(r.dataset.ref==='0'?'식약처 기준 문서로 연결돼요':'참고 문헌 목록으로 연결돼요');});
+  c.cnt.appendChild(card);c.D.paint(c);const fit=()=>{const h=card.offsetHeight;if(!h)return requestAnimationFrame(fit);const tot=Math.max(874,395+h+40);card.style.minHeight=(tot-395)+'px';c.cnt.style.height=tot+'px';};fit();}
 const MENU_DB={'제로베이커리 연남점':{'저당 바닐라 라떼':['스테비아'],'제로 소금빵':['알룰로스','에리스리톨'],'제로 초코 쿠키':['에리스리톨','말티톨']},
  '메가MGC 홍대점':{'저당 바닐라 라떼':['알룰로스','에리스리톨'],'제로 아이스티':['수크랄로스','아세설팜칼륨']},
  '제로카페 연남점':{'제로 바닐라 라떼':['알룰로스'],'스테비아 아메리카노':['스테비아']}};
