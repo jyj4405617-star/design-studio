@@ -12,12 +12,12 @@ function checkDot(host,cx,cy,on,r=11){const d=el('div','ov',Object.assign(box(cx
 
 /* ---------- 1215: 앱 사용 가이드 (스토리텔링) ---------- */
 const GUIDE=[
- {all:true,col:'#0d121c',aura:'#21ccd1',title:'반가워요!<br>달지 마을의 감미료 친구들이에요',body:'제로·저당 식품 속에는 저희 같은<br>대체감미료가 숨어 있어요. 저희를 하나씩 알아 갈수록<br>나에게 맞는 단맛을 찾고, 나만의 마을도 함께 자라요.'},
- {k:'stevia',cat:'천연 감미료',col:'#00C2B5',aura:'#21ccd1',title:'저는 식물에서 온<br>스테비아예요',body:'스테비아 잎에서 얻은 천연 감미료예요.<br>설탕보다 200~300배 달아서 아주 조금만 넣어도 되고,<br>열량이 거의 없어요.'},
- {k:'allulose',cat:'희소당',col:'#F5A800',aura:'#ff991f',title:'저는 자연에 아주 조금 있는<br>알룰로스예요',body:'무화과·건포도에 아주 적게 들어 있는 희소당이에요.<br>설탕과 맛이 비슷하지만 열량이 거의 없고,<br>혈당을 잘 올리지 않아요.'},
- {k:'erythritol',cat:'당알코올',col:'#FF427B',aura:'#ff4d80',title:'저는 제로 음료의 단골,<br>에리스리톨이에요',body:'과일과 발효 식품에도 들어 있는 당알코올이에요.<br>열량이 거의 없지만, 한 번에 많이 먹으면<br>배가 더부룩할 수 있어요.'},
- {k:'aspartame',cat:'합성 감미료',col:'#AF52DE',aura:'#8c6bf2',title:'저는 조금만 넣어도 아주 단<br>아스파탐이에요',body:'설탕보다 약 200배 단 합성 감미료로,<br>제로 탄산음료에 많이 쓰여요.<br>페닐케톤뇨증이 있다면 피해야 해요.'},
- {all:true,end:true,col:'#0d121c',aura:'#ff4d80',title:'정답은 없어요,<br>나에게 맞는 단맛이 있을 뿐',body:'어떤 감미료가 잘 맞는지는 사람마다 달라요.<br>내 몸에 맞는 기준부터<br>함께 정해 볼까요?'}];
+ {all:true,col:'#0d121c',aura:'#21ccd1',title:'반가워요!<br>달지 마을의 감미료 친구들이에요',body:'제로·저당 식품 속에 숨어 있는 대체감미료,<br>바로 저희예요. 저희를 알아 갈수록<br>맞는 단맛을 찾고 마을도 함께 자라요.'},
+ {k:'stevia',cat:'천연 감미료',col:'#00C2B5',aura:'#21ccd1',title:'저는 식물에서 온<br>스테비아예요',body:'스테비아 잎에서 얻은 천연 감미료예요.<br>설탕보다 200~300배 달아서<br>조금만 넣어도 되고 열량도 거의 없어요.'},
+ {k:'allulose',cat:'희소당',col:'#F5A800',aura:'#ff991f',title:'저는 자연에 아주<br>조금 있는 알룰로스예요',body:'무화과·건포도에 아주 적게 들어 있는<br>희소당이에요. 설탕과 맛이 비슷하지만<br>열량이 거의 없고 혈당을 잘 올리지 않아요.'},
+ {k:'erythritol',cat:'당알코올',col:'#FF427B',aura:'#ff4d80',title:'저는 제로 음료의 단골,<br>에리스리톨이에요',body:'과일과 발효 식품에도 들어 있는<br>당알코올이에요. 열량은 거의 없지만<br>한 번에 많이 먹으면 배가 더부룩할 수 있어요.'},
+ {k:'aspartame',cat:'합성 감미료',col:'#AF52DE',aura:'#8c6bf2',title:'저는 조금만 넣어도<br>아주 단 아스파탐이에요',body:'설탕보다 약 200배 단 합성 감미료로<br>제로 탄산음료에 많이 쓰여요.<br>페닐케톤뇨증이 있다면 피해야 해요.'},
+ {all:true,end:true,col:'#0d121c',aura:'#ff4d80',title:'정답은 없어요,<br>나에게 맞는 단맛이 있을 뿐',body:'어떤 감미료가 잘 맞는지는 사람마다 달라요.<br>내 몸에 맞는 기준부터 함께 정해 볼까요?'}];
 function guidePages(c){let i=0;const host=c.cnt;
   const sb=el('img','',{position:'absolute',left:0,top:0,width:'402px',zIndex:5,pointerEvents:'none'});sb.src='assets/statusbar.webp';host.appendChild(sb);
   const skip=text(host,300,62,82,'<div style="text-align:right;font-size:14px;font-weight:500;color:#8b95a1;padding:6px 0">건너뛰기</div>');skip.style.zIndex=6;
@@ -46,7 +46,7 @@ function guidePages(c){let i=0;const host=c.cnt;
   const start=(x,y)=>{sx=x;sy=y;dx=0;lock=0;const p=cur();if(p){p.style.animation='none';p.style.transition='none';}};
   const move=(x,y,ev)=>{if(sx==null)return;const ddx=(x-sx)/(SCALE||1),ddy=(y-sy)/(SCALE||1);if(!lock){if(Math.abs(ddx)>8&&Math.abs(ddx)>Math.abs(ddy))lock=1;else if(Math.abs(ddy)>10)lock=2;}
     if(lock===1){dx=ddx;const p=cur();if(p)p.style.transform=`translateX(${dx*(((i===0&&dx>0)||(i===GUIDE.length-1&&dx<0))?.25:.85)}px)`;if(ev&&ev.cancelable)ev.preventDefault();}};
-  const end=()=>{if(sx==null)return;sx=null;const p=cur();if(lock===1&&Math.abs(dx)>45&&!(i===0&&dx>0)){next(dx<0?1:-1);}else if(p){p.style.transition='transform .25s cubic-bezier(.2,.8,.2,1)';p.style.transform='';}};
+  const end=()=>{if(sx==null)return;sx=null;const p=cur();if(lock===1&&Math.abs(dx)>45&&!(i===0&&dx>0)&&!(i===GUIDE.length-1&&dx<0)){next(dx<0?1:-1);}else if(p){p.style.transition='transform .25s cubic-bezier(.2,.8,.2,1)';p.style.transform='';}};
   host.addEventListener('touchstart',e=>{const t=e.touches[0];start(t.clientX,t.clientY);},{passive:true});
   host.addEventListener('touchmove',e=>{const t=e.touches[0];move(t.clientX,t.clientY,e);},{passive:false});
   host.addEventListener('touchend',end);host.addEventListener('touchcancel',end);
@@ -514,7 +514,7 @@ ob7:{img:'s29',name:'OB7 설정 완료',dur:2.4,
   {k:'img',src:'L_32528',b:[206.8,280.8,126.3,126.3],t:'TX:0=0C,0.6=-8,1.2=0,1.8=8,2.4=0 TY:0=0C,0.3=-6O,0.6=0I,1.5=0C,1.8=-6O,2.1=0I R:0=0C,0.6=7,1.2=0,1.8=-7,2.4=0'},
   {k:'aura',b:[302,334,80,80],c:['#ff4d80','8c','38'],bl:14,op:.8,t:'O:0=0.5C,0.5=1O,1.1=0.5C,1.7=1O,2.3=0.5C TX:0=0C,0.15=0C,1.15=-20,1.35=-26C,2.35=0 SX:0=1C,0.5=1.45O,1=1I,1.7=1.45O,2.2=1I'},
   {k:'img',src:'L_32561',b:[291.1,323.1,101.8,101.8],t:'TX:0=0C,1=-26,1.2=-26C,2.2=0,2.4=0C R:0=0C,1=120,1.2=120C,2.2=0,2.4=0C'}],
- init(c){text(c.cnt,14,58,36,'<svg width="36" height="36" viewBox="0 0 36 36"><path d="M21 10l-8 8 8 8" fill="none" stroke="#0d121c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>');hsEl(c.cnt,10,54,44,44,'back','뒤로');c.cnt.querySelectorAll('.lay').forEach(l=>l.style.zIndex=9);cover(c.cnt,30,140,342,84);text(c.cnt,20,0,362,`<div style="height:84px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:24px;font-weight:700;line-height:1.4;letter-spacing:-.4px">${(S.nick||'김제로').replace(/[<>&]/g,'')}님의 기준이 설정됐어요!</div>`).style.top='140px';cover(c.cnt,30,224,342,28);text(c.cnt,0,204,402,'<div style="text-align:center;font-size:15px;font-weight:500;color:#6b7684;letter-spacing:-.3px">기준은 기록 탭에서 언제든 바꿀 수 있어요</div>').style.zIndex=8;
+ init(c){text(c.cnt,14,58,36,'<svg width="36" height="36" viewBox="0 0 36 36"><path d="M21 10l-8 8 8 8" fill="none" stroke="#0d121c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>');hsEl(c.cnt,10,54,44,44,'back','뒤로');c.cnt.querySelectorAll('.lay').forEach(l=>l.style.zIndex=9);cover(c.cnt,30,110,342,118);text(c.cnt,20,0,362,`<div style="height:84px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:24px;font-weight:700;line-height:1.4;letter-spacing:-.4px">${(S.nick||'김제로').replace(/[<>&]/g,'')}님의 기준이 설정됐어요!</div>`).style.top='116px';text(c.cnt,0,182,402,'<div style="text-align:center;font-size:15px;font-weight:500;color:#6b7684;letter-spacing:-.3px">이제 지도에서 나에게 맞는 매장을 찾아볼까요?</div>').style.zIndex=8;
   cover(c.cnt,0,428,402,306);
   const none='<span style="color:#b0b8c1;font-size:14px;line-height:25px">아직 고르지 않았어요</span>';
   const sec=(t,set)=>`<div style="padding:14px 0 17px;border-top:1px solid #eef1f5"><div style="font-size:15px;font-weight:500;color:#191f28;line-height:20px;margin-bottom:10px">${t}</div><div style="display:flex;gap:6px;flex-wrap:wrap">${set.size?[...set].map(swTag).join(''):none}</div></div>`;
