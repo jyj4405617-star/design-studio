@@ -11,6 +11,8 @@ const CHK='<svg viewBox="0 0 24 24" width="13" height="13"><path d="M5 12.5l4.2 
 function checkDot(host,cx,cy,on,r=11){const d=el('div','ov',Object.assign(box(cx-r-1,cy-r-1,2*r+2,2*r+2),{borderRadius:'50%',background:on?'#0d121c':'#fff',border:on?'none':'1.5px solid #cfd6df',display:'flex',alignItems:'center',justifyContent:'center'}),on?CHK:'');host.appendChild(d);return d;}
 
 /* ---------- 1215: 앱 사용 가이드 (스토리텔링) ---------- */
+const IY=y=>y<370?y:y<384?370:y<572?y-14:y<585?558:y-27;
+const IHS=a=>a.map(h=>{const n=h.slice();const y0=IY(n[1]),y1=IY(n[1]+n[3]);n[1]=y0;n[3]=Math.max(10,y1-y0);return n;});
 const GUIDE=[
  {all:true,col:'#0d121c',aura:'#21ccd1',title:'반가워요!<br>달지 마을의 감미료 친구들이에요',body:'제로·저당 식품 속에 숨어 있는 대체감미료,<br>바로 저희예요. 저희를 알아 갈수록<br>맞는 단맛을 찾고 마을도 함께 자라요.'},
  {k:'stevia',cat:'천연 감미료',col:'#00C2B5',aura:'#21ccd1',title:'저는 식물에서 온<br>스테비아예요',body:'스테비아 잎에서 얻은 천연 감미료예요.<br>설탕보다 200~300배 달아서<br>조금만 넣어도 되고 열량도 거의 없어요.'},
@@ -536,7 +538,7 @@ store:{name:'매장 반 시트 (실제 지도)',bg:'transparent',noHome:true,
   const sb=el('img','',{position:'absolute',left:0,top:0,width:'402px',pointerEvents:'none',zIndex:25});sb.src='assets/statusbar.webp';c.s.appendChild(sb);
   const T=490-(H-PH);const sh=el('div','',{position:'absolute',left:0,top:px(T),width:'402px',height:'384px',pointerEvents:'auto',zIndex:5,touchAction:'none',filter:'drop-shadow(0 -6px 18px rgba(13,18,28,.10))',transition:'transform .28s cubic-bezier(.2,.8,.2,1)'});
   const im=el('img','',{width:'402px',display:'block',pointerEvents:'none'});im.src='assets/s7sheet.webp';im.draggable=false;sh.appendChild(im);c.cnt.appendChild(sh);
-  [[340,15,44,44,()=>stack.length>1?back():tab('map3d'),'닫기'],[300,22,40,40,'toast:즐겨찾기에 담았어요','즐겨찾기'],[20,203,83,42,'toast:길찾기는 지도 앱으로 연결돼요','길찾기'],[111,203,99,42,'go:rp_menu','제보하기']].forEach(([x,y,w,h,a,l])=>hsEl(sh,x,y,w,h,a,l));
+  [[340,15,44,44,()=>stack.length>1?back():tab('map3d'),'닫기'],[20,203,83,42,'toast:길찾기는 지도 앱으로 연결돼요','길찾기'],[111,203,99,42,'go:rp_menu','제보하기']].forEach(([x,y,w,h,a,l])=>hsEl(sh,x,y,w,h,a,l));favBtn(sh,306,28);
   const hint=el('div','',{position:'absolute',left:0,top:'-34px',width:'402px',textAlign:'center',pointerEvents:'none'},'<span style="display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:16px;background:rgba(13,18,28,.72);color:#fff;font-size:12px;font-weight:600;letter-spacing:-.2px;animation:hintBob 1.6s ease-in-out infinite"><svg width="12" height="12" viewBox="0 0 24 24"><path d="M6 15l6-6 6 6" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>위로 올리면 매장 정보</span>');sh.appendChild(hint);setTimeout(()=>{hint.style.transition='opacity .4s';hint.style.opacity=0;},3800);
   let y0=null,dy=0,moved=false,t0=0;
   sh.addEventListener('pointerdown',e=>{if(e.target.closest('.hs'))return;y0=e.clientY;dy=0;moved=false;t0=performance.now();sh.style.transition='none';try{sh.setPointerCapture(e.pointerId);}catch(_){}});
@@ -549,10 +551,10 @@ store:{name:'매장 반 시트 (실제 지도)',bg:'transparent',noHome:true,
   sh.addEventListener('pointerup',end);sh.addEventListener('pointercancel',end);}},
 
 /* store info */
-...Object.fromEntries([['info_home','s2',1330,'홈'],['info_menu','s3',1545,'메뉴'],['info_review','s4',1023,'리뷰'],['info_photo','s5',969,'사진'],['info_info','s6',957,'정보']].map(([id,img,h,nm])=>[id,{img,h,name:'매장 정보 · '+nm,top:['s26t',62],topShow:'scroll',
- hs:[[12,57,378,50,'go:prod_search','','검색'],[340,130,48,48,()=>tab('map3d'),'','닫기'],[300,136,40,40,'toast:즐겨찾기에 담았어요'],[20,316,83,41,'toast:길찾기는 지도 앱으로 연결돼요','','길찾기'],[111,316,99,41,'go:rp_menu','','제보하기'],
+...Object.fromEntries([['info_home','s2g',1261,'홈'],['info_menu','s3g',1518,'메뉴'],['info_review','s4g',996,'리뷰'],['info_photo','s5g',942,'사진'],['info_info','s6g',930,'정보']].map(([id,img,h,nm])=>[id,{img,h,bg:'#fff',name:'매장 정보 · '+nm,top:['s26t',62],topShow:'scroll',
+ hs:IHS([[12,57,378,50,'go:prod_search','','검색'],[340,130,48,48,()=>tab('map3d'),'','닫기'],[20,316,83,41,'toast:길찾기는 지도 앱으로 연결돼요','','길찾기'],[111,316,99,41,'go:rp_menu','','제보하기'],
   [20,580,72,44,'replace:info_home','','탭 홈'],[95,580,75,44,'replace:info_menu','','탭 메뉴'],[172,580,75,44,'replace:info_review','','탭 리뷰'],[249,580,75,44,'replace:info_photo','','탭 사진'],[326,580,72,44,'replace:info_info','','탭 정보'],
-  ...(id==='info_home'?[[25,1196,353,48,'go:record_new','','오늘 먹은 메뉴 기록하기'],[20,700,362,90,'replace:info_menu'],[20,790,362,90,'replace:info_menu'],[20,950,362,60,'go:prod_detail','','칠성사이다 제로']]:[])],...(id==='info_photo'?{init:photoFilter}:{})}])),
+  ...(id==='info_home'?[[25,1196,353,48,()=>{S._recStore='제로베이커리 연남점';go('record_new');},'','오늘 먹은 메뉴 기록하기'],[20,700,362,90,'replace:info_menu'],[20,790,362,90,'replace:info_menu'],[20,950,362,60,'go:prod_detail','','칠성사이다 제로']]:[])]),init(c){favBtn(c.cnt,306,140);if(id==='info_home')myVisits(c);if(id==='info_photo')photoFilter(c);}}])),
 
 /* 제보 */
 ...Object.fromEntries([['rp_menu','s9',['소금빵','말차쿠키','초코단백질바','제로콜라']],['rp_menu_pkg','s11',['초코단백질바','제로콜라','제로아이스티']],['rp_menu_mfg','s12',['소금빵','말차쿠키']]].map(([id,img,items])=>[id,{img,name:'제보 · 메뉴 선택',
@@ -772,7 +774,7 @@ const MENU_DB={'제로베이커리 연남점':{'저당 바닐라 라떼':['스�
  '제로카페 연남점':{'제로 바닐라 라떼':['알룰로스'],'스테비아 아메리카노':['스테비아']}};
 const FACTORY={'B사 제로 사이다':['스테비아','에리스리톨'],'C사 제로 콜라':['아스파탐','아세설팜칼륨'],'제로 초코바':['말티톨']};
 const REC_BASE=[{d:'2026.12.09 (화)',m:'저당 바닐라 라떼',st:'메가MGC 홍대점',b:['더부룩함'],sw:['알룰로스','에리스리톨']},{d:'2026.12.09 (화)',m:'B사 제로 사이다',st:'롯데칠성음료',b:['더부룩함','두통','설사'],sw:['스테비아','에리스리톨']},{d:'2026.12.09 (화)',m:'제로 불고기 덮밥',st:'제로로',b:['더부룩함'],sw:['말티톨']}];
-function recordNew(c){c.cnt.style.background='#f8fafc';const R={st:'',m:'',fac:'',sw:new Set(),body:new Set(),time:'',auto:false};
+function recordNew(c){c.cnt.style.background='#f8fafc';const R={st:(()=>{const v=S._recStore||'';S._recStore=null;return v;})(),m:'',fac:'',sw:new Set(),body:new Set(),time:'',auto:false};
   const top=el('div','ov',Object.assign(box(0,0,402,104),{background:'#f8fafc',zIndex:9}),'<img src="assets/s26t.webp" style="width:402px;display:block;filter:brightness(.985)"><div style="position:absolute;left:0;right:0;top:66px;text-align:center;font-size:17px;font-weight:700">기록하기</div>');c.s.appendChild(top);
   hsEl(c.s,8,58,40,40,'back','뒤로');const ch=el('div','ov',Object.assign(box(14,68,22,22),{zIndex:10,pointerEvents:'none'}),'<svg width="22" height="22" viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8" fill="none" stroke="#0d121c" stroke-width="2.4" stroke-linecap="round"/></svg>');c.s.appendChild(ch);
   const f=el('div','ov',Object.assign(box(20,112,362,0),{display:'flex',flexDirection:'column',gap:'12px',height:'auto'}));c.cnt.appendChild(f);
@@ -921,16 +923,25 @@ go(START,'fade');
 setTimeout(()=>{const q=[...new Set(Object.values(SCREENS).flatMap(d=>[d.img,d.top&&d.top[0],d.bot&&d.bot[0]]).filter(Boolean))];let i=0;const nx=()=>{if(i>=q.length)return;const im=new Image();im.onload=im.onerror=()=>setTimeout(nx,60);im.src='assets/'+q[i++]+'.webp';};nx();nx();},2500);
 
 /* 매장 사진 탭 필터: 전체 4 / 매장 2 / 메뉴 2 (Figma 5552:31119 칩 스타일) */
+
+/* 매장 정보: 사진 줄 위아래 여백을 줄인 만큼 좌표 보정 (원본 기준 370~384, 572~585 행 삭제) */
+/* 즐겨찾기: 누르면 피그마처럼 분홍 별로 채워짐 */
+function favBtn(host,x,y,w=32){const on=el('img','',Object.assign(box(x,y,w,w),{position:'absolute',zIndex:7,pointerEvents:'none',opacity:S.fav?1:0,transform:S.fav?'scale(1)':'scale(.6)',transition:'opacity .18s,transform .28s cubic-bezier(.3,1.6,.5,1)'}));on.src='assets/fav_on.webp';host.appendChild(on);
+ const h=el('div','hs',box(x-6,y-6,w+12,w+12));h.style.zIndex=8;h.dataset.l='즐겨찾기';h.addEventListener('click',e=>{e.stopPropagation();S.fav=!S.fav;on.style.opacity=S.fav?1:0;on.style.transform=S.fav?'scale(1)':'scale(.6)';log('tap',S.fav?'즐겨찾기 추가':'즐겨찾기 해제');toast(S.fav?'즐겨찾기에 담았어요':'즐겨찾기에서 뺐어요');});host.appendChild(h);}
+/* 이 매장에서 나의 기록: 라벨 → 큰 숫자 → 보조 설명이 숫자 바로 옆에 붙도록 다시 그림 */
+function myVisits(c){const y=IY(1110);cover(c.cnt,20,y-2,362,76,'#fff',6);
+ const card=(x,lab,val,sub)=>{const d=el('div','ov',Object.assign(box(x,y,173,70),{background:'#f2f4f6',borderRadius:'14px',padding:'13px 16px 0',boxSizing:'border-box',zIndex:7}),`<div style="font-size:13px;color:#8b95a1;font-weight:500">${lab}</div><div style="display:flex;align-items:baseline;gap:6px;margin-top:4px"><span style="font-size:22px;font-weight:700;color:#191f28;letter-spacing:-.4px">${val}</span><span style="font-size:12.5px;color:#8b95a1;font-weight:500">${sub}</span></div>`);c.cnt.appendChild(d);};
+ card(25,'방문 횟수','4회','이번 달 2회');card(205,'마지막 방문','3일 전','12월 6일');}
 function photoFilter(c){
- const SRC=[[16,693,120],[141,693,120],[266,693,120],[16,818,120]],SLOT=[[16,693],[141,693],[266,693],[16,818]];
+ const SRC=[[16,666,120],[141,666,120],[266,666,120],[16,791,120]],SLOT=[[16,666],[141,666],[266,666],[16,791]];
  const G=[['전체 4',[0,1,2,3],69],['매장 2',[0,1],68],['메뉴 2',[2,3],68]];
- cover(c.cnt,0,636,402,312);
- const grid=el('div','ov',Object.assign(box(0,690,402,256),{zIndex:7}));c.cnt.appendChild(grid);
- const row=el('div','ov',Object.assign(box(16,642,260,36),{display:'flex',gap:'6px',zIndex:7}));c.cnt.appendChild(row);
+ cover(c.cnt,0,609,402,312);
+ const grid=el('div','ov',Object.assign(box(0,663,402,256),{zIndex:7}));c.cnt.appendChild(grid);
+ const row=el('div','ov',Object.assign(box(16,615,260,36),{display:'flex',gap:'6px',zIndex:7}));c.cnt.appendChild(row);
  const chips=G.map(([t,idx,w],i)=>{const ch=el('div','',{width:px(w),height:'36px',boxSizing:'border-box',borderRadius:'50px',border:'1px solid',display:'flex',alignItems:'center',justifyContent:'center',fontSize:'14px',letterSpacing:'-.2px',cursor:'pointer',transition:'background .15s,color .15s,border-color .15s'},t);
   ch.onclick=()=>{log('tap','사진 필터 '+t);sel(i);};row.appendChild(ch);return ch;});
  function sel(i){chips.forEach((ch,j)=>{const on=i===j;Object.assign(ch.style,{background:on?'#0d121c':'#fff',borderColor:on?'#0d121c':'#cdd5df',color:on?'#fff':'#cdd5df',fontWeight:on?'600':'500'});});
   grid.innerHTML='';G[i][1].forEach((k,n)=>{const [sx,sy,ss]=SRC[k];const [x,y]=SLOT[n],s=120,q=1;
-   grid.appendChild(el('div','',Object.assign(box(x,y-690,s,s),{position:'absolute',background:`url(assets/s5.webp) ${-sx*q}px ${-sy*q}px/${402*q}px auto`,animation:'pfIn .22s ease'})));});}
+   grid.appendChild(el('div','',Object.assign(box(x,y-663,s,s),{position:'absolute',background:`url(assets/s5g.webp) ${-sx*q}px ${-sy*q}px/${402*q}px auto`,animation:'pfIn .22s ease'})));});}
  sel(0);
 }
