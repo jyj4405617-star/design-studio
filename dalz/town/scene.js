@@ -392,10 +392,10 @@ export function createTown(container,{town,matches,trees=[],colorFor,pinColorFor
  function syncMe(){if(!me)return;const t=is2D?meTex['2d']||meTex['3d']:meTex['3d'];if(me.material.map!==t){me.material.map=t;me.material.needsUpdate=true;}}
  function animateMe(now){if(!me)return;const t=now/1000,dist=camera.position.distanceTo(controls.target);
   const k=THREE.MathUtils.clamp(dist/160,.55,2.6)*(is2D?1.15:1),img=me.material.map&&me.material.map.image,ar=img?img.height/(img.width/meFrames):1;
-  if(meFrames>1){const f=Math.round((meFrames-1)/2*(1+Math.sin(t*1.15)));if(f!==meFrame){meFrame=f;for(const tx of Object.values(meTex))tx.offset.x=f/meFrames;}}
+  if(meFrames>1){const f=Math.floor(meFrames/2);if(f!==meFrame){meFrame=f;for(const tx of Object.values(meTex))tx.offset.x=f/meFrames;}}
   me.scale.set(5.6*k,5.6*k*ar,1);me.material.rotation=0;
   me.position.copy(ME_POS).setY((is2D?1.2:1.7)*k+Math.sin(t*2.2)*.45*k);meRing.scale.setScalar(2.9*k*(1+.08*Math.sin(t*2.2)));
-  if(now-meTick>45){meTick=now;dirty=Math.max(dirty,1);}}
+  if(now-meTick>30){meTick=now;dirty=Math.max(dirty,1);}}
  function rectOf(id){const sh=shops.get(id);if(!sh)return null;const b=new THREE.Box3().setFromObject(sh.root),r=renderer.domElement.getBoundingClientRect();let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
   for(const x of [b.min.x,b.max.x])for(const y of [b.min.y,b.max.y])for(const z of [b.min.z,b.max.z]){const v=new THREE.Vector3(x,y,z).project(camera);const px=(v.x+1)/2*r.width,py=(1-v.y)/2*r.height;x0=Math.min(x0,px);x1=Math.max(x1,px);y0=Math.min(y0,py);y1=Math.max(y1,py);}
   return {x:x0,y:y0,w:x1-x0,h:y1-y0};}
