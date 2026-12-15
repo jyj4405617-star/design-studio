@@ -132,8 +132,8 @@ function mount(id,dir){const old=phone.querySelector('.scr:not(.leaving)');const
     setTimeout(()=>{old._ctx&&old._ctx.anims.forEach(a=>a.cancel());old.remove();},340);}
   document.body.style.background=isMobile()?(SCREENS[id].bg||'#fff'):'';
   const D=SCREENS[id];if(window.onMount)onMount(id,dir);if(D.enter)D.enter(n._ctx);log('screen',id+(D.name?' '+D.name:''));}
-function go(id,mode='push',replace=false){if(overlayEl)closeOverlay(true);if(replace)stack.pop();stack.push({id});mount(id,mode==='fade'?'fade':'push');}
-function back(){if(overlayEl){closeOverlay();return;}if(stack.length<2)return;stack.pop();mount(cur().id,'back');}
+function go(id,mode='push',replace=false){if(overlayEl)closeOverlay(true);{const o=phone.querySelector('.scr:not(.leaving) .sc');if(stack.length&&o)stack[stack.length-1].st=o.scrollTop;}if(replace)stack.pop();stack.push({id});mount(id,mode==='fade'?'fade':'push');}
+function back(){if(overlayEl){closeOverlay();return;}if(stack.length<2)return;stack.pop();mount(cur().id,'back');const e=cur(),sc=phone.querySelector('.scr:not(.leaving) .sc');if(e&&e.st&&sc){sc.scrollTop=e.st;requestAnimationFrame(()=>{sc.scrollTop=e.st;});}}
 function tab(id){if(overlayEl)closeOverlay(true);if(cur()&&cur().id===id)return;stack.length=0;stack.push({id});mount(id,'fade');}
 function reset(){stack.length=0;Object.assign(S,{nick:'',gender:'',year:'',drugs:[],points:1250,quiz:{},shareDone:false,comments:[]});['purpose','concern','disease','special','avoid','prefer','menuSel'].forEach(k=>S[k]=new Set());S.rep={a:[],b:[],pa:new Set(),pb:new Set()};S.likes={};S.follow={};['_guided'].forEach(k=>S[k]=new Set());['_char','records','recDay','recOpen','commTab','commF','commQ','_firstReport','diseaseEtc','_lock','dictName','cat','_dictNew','noGuide'].forEach(k=>delete S[k]);try{localStorage.removeItem('zeroTown.profile');}catch(e){}go(START,'fade');}
 

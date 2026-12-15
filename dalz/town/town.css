@@ -197,3 +197,12 @@ body.map-only #phone{position:fixed;inset:0;width:auto;height:auto;border-radius
 .results .r-head{margin:6px 12px 4px;font-size:12px;font-weight:600;color:var(--sub)}
 .results .to-prod{display:flex;align-items:center;justify-content:space-between;margin:6px 4px 4px;padding:13px 14px;border-radius:14px;background:#0D121C;color:#fff;font-size:14px;font-weight:600;text-decoration:none;letter-spacing:-.2px;position:sticky;bottom:0;z-index:2;box-shadow:0 -8px 14px #fff}
 .results .to-prod .arr{font-size:18px;line-height:1}
+/* 1215 피드백: 매장 시트 정렬·여백 통일 */
+.s-title{font-weight:700}
+.tenant{padding:16px 16px;min-height:76px}
+.t-main{gap:5px;align-content:center}.t-main b{line-height:1.3}.t-meta{line-height:1.3}
+.t-tags,.tenant>.t-meta{align-self:center}
+.review-card{width:calc(100% - 48px);margin:12px 24px 0;padding:14px 13px;gap:14px}
+.review-card .thumb.sm{width:64px;height:64px}
+.rc-text{gap:8px}.rc-top b{font-size:16px}.rc-quote{font-size:13.5px;line-height:1.45;color:var(--sub)}
+.menu-card .mc-text b{font-size:16px}.menu-card .mc-text{gap:6px}

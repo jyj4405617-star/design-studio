@@ -30,9 +30,11 @@ try{
  data.mockInformation=createMockInformation(businesses.businesses,{soloBusinessIds:matches.buildings.filter(b=>b.businessIds.length===1).map(b=>b.businessIds[0])});
  // 프로토타입: 시작 화면 근처 베이커리를 '제로베이커리 연남점'(스테비아·75%)으로 두고, 누르면 앱 화면의 매장 시트로 연결
  const ZB='MA0101202505A0027705';
- {const zb=businesses.businesses.find(b=>b.id===ZB);if(zb){zb.name='제로베이커리 연남점';zb.branchName=null;
-  const recs=data.mockInformation.records;for(let i=recs.length-1;i>=0;i--)if(recs[i].businessId===ZB)recs.splice(i,1);
-  recs.push({id:'mock-information:'+ZB,businessId:ZB,isMockData:true,completeness:75,sweetenerIds:['stevia'],contributionStatus:'mock_submitted',verificationStatus:'not_verified'});}}
+ // 내 마을에 있는 매장들도 지도 속 실제 건물에 연결 (마을 → 「지도에서 보기」)
+ const VST=[[ZB,'제로베이커리 연남점',75,['stevia']],['MA0101202603A0049683','식당 제로로 연남점',40,['erythritol']],['MA010120220812817498','식당 제로로 동교점',25,['sucralose']],['MA010120220809680818','제로카페 연남점',60,['allulose','erythritol']],['MA0101202601A0036217','제로초이스 연남점',90,['erythritol','stevia','allulose']]];
+ for(const [id,nm,cp,sw] of VST){const zb=businesses.businesses.find(b=>b.id===id);if(!zb)continue;zb.name=nm;zb.branchName=null;
+  const recs=data.mockInformation.records;for(let i=recs.length-1;i>=0;i--)if(recs[i].businessId===id)recs.splice(i,1);
+  recs.push({id:'mock-information:'+id,businessId:id,isMockData:true,completeness:cp,sweetenerIds:sw,contributionStatus:'mock_submitted',verificationStatus:'not_verified'});}
  data.businesses=businesses.businesses.map(b=>decorateBusiness(b,data));
  const byId=new Map(data.businesses.map(b=>[b.id,b]));
  // 대체당 dropdown (multi-select) + the onboarding profile's 피할 성분 (avoid), both applied while "내 기준" is on
@@ -98,7 +100,7 @@ try{
   if(!C3[cat]){const keys=Object.keys(C3);const seed=[...String((prof&&prof.nickname)||'zero')].reduce((a,c)=>a+c.charCodeAt(0),0);cat=keys[seed%keys.length];}
   const C3D={polyol:'flower',rare:'sun',natural:'star',synthetic:'hexagon'},COL={polyol:'#ff5a7a',rare:'#ff9a2e',natural:'#2fc1b5',synthetic:'#8f6cf0'};
   town3d.setMe({img3d:`../assets/c3s_${C3D[cat]}_3d.webp`,img2d:`../assets/c3s_${C3D[cat]}_2d.webp`,frames:7,color:COL[cat]});}
- window.zeroTown={town3d,ui,data,matches,state}; // for debugging in the browser console
+ window.zeroTown={town3d,ui,data,matches,state};window.__vOpen=id=>{try{ui.openStore(id);}catch(e){}}; // for debugging in the browser console
  // ← / → : switch between the app UI and a full-screen, map-only page.
  const hint=document.createElement('div');hint.className='mode-hint';document.querySelector('#phone').append(hint);
  let hintTimer;

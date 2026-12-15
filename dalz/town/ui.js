@@ -236,7 +236,7 @@ export function createUI(root,{town3d,data,matches,state,colorFor,byId}){
     h('section',{class:'grey-card'},h('h4',{},'이 매장에서 확인된 메뉴'),
      ...(products.length?products.slice(0,2).map(menuCard):[h('button',{type:'button',class:'menu-card',onclick:contribute},thumb(),h('span',{class:'mc-text'},h('b',{},'아직 확인된 메뉴가 없어요'),h('small',{},'메뉴와 감미료를 제보해 주세요')),icon('chevRight','chev'))])),
     h('button',{type:'button',class:'review-card',onclick:goTab('review')},h('span',{class:'thumb sm'},icon('camera')),
-     h('span',{class:'rc-text'},h('span',{class:'rc-top'},h('b',{},'방문자 경험')),h('span',{class:'rc-quote'},'아직 남겨진 경험이 없어요. 첫 경험을 남겨보세요!'))),
+     h('span',{class:'rc-text'},h('span',{class:'rc-top'},h('b',{},'방문자 경험')),h('span',{class:'rc-quote'},'아직 남겨진 경험이 없어요.',h('br'),'첫 경험을 남겨 보세요!'))),
     h('div',{class:'divider'}),
     h('section',{class:'mini-info'},
      h('button',{class:'sec-title',type:'button',onclick:goTab('info')},'매장 정보',icon('chevRight','chev')),
