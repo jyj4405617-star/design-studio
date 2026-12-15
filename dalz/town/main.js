@@ -1,7 +1,7 @@
 // ZERO MAP · town prototype entry.
 // Real locations (SEMAS stores, real footprints/roads); sweetener info is the
 // existing seeded demo overlay and is always labelled as 데모 데이터.
-import {createTown} from './scene.js?v=13';
+import {createTown} from './scene.js?v=14';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {SHOP_MODEL_FILES,prepareShopTemplate,setShopTemplate} from '../real/models.js';
 import {createUI} from './ui.js?v=8';

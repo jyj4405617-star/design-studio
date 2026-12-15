@@ -384,7 +384,14 @@ export function createTown(container,{town,matches,trees=[],colorFor,pinColorFor
   const gr=g.createRadialGradient(128,128,20,128,128,128);gr.addColorStop(0,rgba(.55));gr.addColorStop(.55,rgba(.22));gr.addColorStop(1,rgba(0));g.fillStyle=gr;g.fillRect(0,0,256,256);
   g.beginPath();g.arc(128,128,46,0,Math.PI*2);g.lineWidth=10;g.strokeStyle='rgba(255,255,255,.95)';g.stroke();g.beginPath();g.arc(128,128,38,0,Math.PI*2);g.fillStyle=rgba(.95);g.fill();
   const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t;}
- let meFrames=1,meFrame=-1;function setMe({img3d,img2d,color,frames=1}){meFrames=frames;const L=new THREE.TextureLoader();let n=0;const done=()=>{if(++n<2)return;
+ function dotTexture(hex='#ff427b'){const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d');const n=parseInt(hex.slice(1),16),R=n>>16&255,G=n>>8&255,B=n&255;
+  const mix=(a,f)=>Math.round(a+(255-a)*f),lt=`rgb(${mix(R,.55)},${mix(G,.55)},${mix(B,.55)})`,dk=`rgb(${Math.round(R*.85)},${Math.round(G*.85)},${Math.round(B*.85)})`;
+  g.shadowColor='rgba(13,18,28,.28)';g.shadowBlur=22;g.shadowOffsetY=8;g.beginPath();g.arc(128,120,78,0,Math.PI*2);g.fillStyle='#fff';g.fill();g.shadowColor='transparent';
+  const gr=g.createLinearGradient(70,62,186,178);gr.addColorStop(0,lt);gr.addColorStop(.55,hex);gr.addColorStop(1,dk);g.beginPath();g.arc(128,120,64,0,Math.PI*2);g.fillStyle=gr;g.fill();
+  const hl=g.createRadialGradient(104,94,4,104,94,46);hl.addColorStop(0,'rgba(255,255,255,.55)');hl.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=hl;g.beginPath();g.arc(128,120,64,0,Math.PI*2);g.fill();
+  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t;}
+ let meDot=null;
+ let meFrames=1,meFrame=-1;function setMe({img3d,img2d,color,frames=1}){meFrames=frames;if(!meDot){meDot=new THREE.Sprite(new THREE.SpriteMaterial({map:dotTexture(color),transparent:true,toneMapped:false,depthWrite:false}));meDot.center.set(.5,.5);meDot.renderOrder=41;meDot.visible=false;overlay.add(meDot);}else{meDot.material.map=dotTexture(color);meDot.material.needsUpdate=true;}const L=new THREE.TextureLoader();let n=0;const done=()=>{if(++n<2)return;
    if(!me){me=new THREE.Sprite(new THREE.SpriteMaterial({map:meTex['3d'],transparent:true,toneMapped:false,depthWrite:false}));me.center.set(.5,0);me.renderOrder=40;overlay.add(me);
     meRing=new THREE.Mesh(new THREE.CircleGeometry(1,48),new THREE.MeshBasicMaterial({map:ringTexture(color),transparent:true,depthWrite:false,toneMapped:false}));meRing.rotation.x=-Math.PI/2;meRing.position.copy(ME_POS).setY(.12);meRing.renderOrder=39;scene.add(meRing);}
    syncMe();dirty=6;};
@@ -395,8 +402,8 @@ export function createTown(container,{town,matches,trees=[],colorFor,pinColorFor
   img=me.material.map&&me.material.map.image,ar=img?img.height/(img.width/meFrames):1;
   if(meFrames>1){const f=Math.floor(meFrames/2);if(f!==meFrame){meFrame=f;for(const tx of Object.values(meTex))tx.offset.x=f/meFrames;}}
   if(is2D){ // 2D(위에서 내려다봄): 떠 있지 않고 링 위에 납작한 위치 표시처럼
-   me.center.set(.5,.5);me.scale.set(3.3*k,3.3*k*ar,1);me.material.rotation=0;me.position.copy(ME_POS).setY(.4);meRing.scale.setScalar(3.1*k*(1+.05*Math.sin(t*2.2)));}
-  else{me.center.set(.5,0);me.scale.set(5.6*k,5.6*k*ar,1);me.material.rotation=0;
+   me.visible=false;if(meDot){meDot.visible=true;meDot.scale.set(2.6*k,2.6*k,1);meDot.position.copy(ME_POS).setY(.4);}meRing.scale.setScalar(3.1*k*(1+.05*Math.sin(t*2.2)));}
+  else{me.visible=true;if(meDot)meDot.visible=false;me.center.set(.5,0);me.scale.set(5.6*k,5.6*k*ar,1);me.material.rotation=0;
    me.position.copy(ME_POS).setY(1.7*k+Math.sin(t*2.2)*.45*k);meRing.scale.setScalar(2.9*k*(1+.08*Math.sin(t*2.2)));}
   if(now-meTick>30){meTick=now;dirty=Math.max(dirty,1);}}
  function rectOf(id){const sh=shops.get(id);if(!sh)return null;const b=new THREE.Box3().setFromObject(sh.root),r=renderer.domElement.getBoundingClientRect();let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;

@@ -966,8 +966,8 @@ function onMount(id,dir){document.querySelectorAll('.coach').forEach(e=>e.remove
   if(id==='store'&&TOWN_OK){let n=0;clearInterval(window.__stT);window.__stT=setInterval(()=>{let z=null;try{z=townEl&&townEl.contentWindow&&townEl.contentWindow.zeroTown;}catch(e){}if(z&&z.town3d.focusFront){clearInterval(window.__stT);try{z.ui.closeSheet&&z.ui.closeSheet();z.town3d.focusFront('686520677',{sheetPx:384});}catch(e){}}if(++n>60)clearInterval(window.__stT);},120);}
   else if(id==='map3d'){try{const z=townEl&&townEl.contentWindow&&townEl.contentWindow.zeroTown;if(z&&dir==='back')z.town3d.clearFocus();}catch(e){}}
   if(on){const p=townProfile();try{localStorage.setItem('zeroTown.profile',p);}catch(e){}
-    if(!townEl){townEl=el('iframe','',{position:'absolute',left:0,top:0,width:'402px',height:'100%',border:'0',zIndex:0,background:'#eef1f5'});townEl.title='3D 지도';townEl.addEventListener('load',hookTown);townEl.src='town/index.html?v=14';phone.insertBefore(townEl,phone.firstChild);}
-    else if(p!==townProf){try{townEl.contentWindow.location.reload();}catch(e){townEl.src='town/index.html?v=14';}}
+    if(!townEl){townEl=el('iframe','',{position:'absolute',left:0,top:0,width:'402px',height:'100%',border:'0',zIndex:0,background:'#eef1f5'});townEl.title='3D 지도';townEl.addEventListener('load',hookTown);townEl.src='town/index.html?v=15';phone.insertBefore(townEl,phone.firstChild);}
+    else if(p!==townProf){try{townEl.contentWindow.location.reload();}catch(e){townEl.src='town/index.html?v=15';}}
     townProf=p;clearTimeout(townHideT);townEl.style.visibility='visible';}
   else if(townEl&&townEl.style.visibility!=='hidden'){clearTimeout(townHideT);townHideT=setTimeout(()=>{if(cur()&&cur().id!=='map3d'&&cur().id!=='map2d')townEl.style.visibility='hidden';},360);}}
 const BADGES={
@@ -1186,3 +1186,9 @@ function photoFilter(c){
    grid.appendChild(el('div','',Object.assign(box(x,y-663,s,s),{position:'absolute',background:`url(assets/s5g.webp) ${-sx*q}px ${-sy*q}px/${402*q}px auto`,animation:'pfIn .22s ease'})));});}
  sel(0);
 }
+
+/* 퀴즈 정답·오답 '지식 한 입': 어절 단위 줄바꿈으로 다시 그림 */
+const QTIP={1:['#8b6bff','아스파탐은 설탕보다 <b>약 200</b>배 달아서 아주 적은 양만 넣어도 충분해요.',556],2:['#00dccd','스테비아는 남미에서 자라는 식물 스테비아의 <b>잎</b>에서 단맛 성분을 뽑아 만든 감미료예요.',556],3:['#e8306a','에리스리톨과 자일리톨은 모두 당알코올이에요. 당알코올은 이름이 <b>「-톨」</b>로 끝나는 경우가 많고, 많이 먹으면 배가 불편할 수 있어요.',580]};
+function qTip(c,n){const [col,t,b]=QTIP[n];cover(c.cnt,34,468,342,b-468,'#f8fafc',5);
+ text(c.cnt,40,472,322,`<div style="font-size:14px;line-height:18px;font-weight:700;color:${col}">지식 한 입</div><div style="margin-top:6px;font-size:15px;line-height:24px;color:#333d4b;word-break:keep-all">${t.replace(/<b>/g,`<b style="color:${col};font-weight:700">`)}</div>`).style.zIndex=6;}
+['q1ok','q1no','q2ok','q2no','q3ok','q3no'].forEach(id=>{const D=SCREENS[id];if(!D)return;const o=D.init;D.init=function(c){if(o)o.call(this,c);qTip(c,+id[1]);};});
