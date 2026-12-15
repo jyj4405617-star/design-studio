@@ -28,7 +28,7 @@ function guidePages(c){let i=0;const host=c.cnt;
   const stage=el('div','ov',Object.assign(box(0,96,402,560),{overflow:'hidden'}));host.appendChild(stage);
   const dots=el('div','ov',Object.assign(box(0,688,402,10),{display:'flex',justifyContent:'center',gap:'6px'}));host.appendChild(dots);
   const btn=btnLabel(host,20,785,362,56,'다음',true,()=>next(1));
-  const hint=el('div','ov',Object.assign(box(0,712,402,24),{display:'flex',justifyContent:'center',alignItems:'center',gap:'6px',fontSize:'13px',fontWeight:500,color:'#8b95a1',transition:'opacity .3s',pointerEvents:'none'}),'옆으로 넘겨서 둘러보세요<span style="display:inline-block;animation:hintSwipe 1.4s ease-in-out infinite">›</span>');host.appendChild(hint);
+  const hint=el('div','ov',Object.assign(box(0,712,402,24),{display:'flex',justifyContent:'center',alignItems:'center',gap:'6px',fontSize:'15px',fontWeight:500,color:'#8b95a1',letterSpacing:'-.3px',transition:'opacity .3s',pointerEvents:'none'}),'옆으로 넘겨 감미료 친구들을 만나 보세요<span style="display:inline-block;animation:hintSwipe 1.4s ease-in-out infinite">›</span>');host.appendChild(hint);
   const draw=(dir)=>{const g=GUIDE[i];
     const pg=el('div','gpage',{position:'absolute',left:0,top:0,width:'402px',height:'560px',animation:dir?`gIn${dir>0?'R':'L'} .42s cubic-bezier(.2,.8,.2,1) both`:'none'});
     const ALL=[['allulose',40,250,120,0],['aspartame',250,240,118,.6],['stevia',112,300,178,.3],['erythritol',262,380,96,.9]];
