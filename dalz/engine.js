@@ -15,6 +15,10 @@ function fit(){
   phone.style.height=PH+'px';
   if('zoom' in phone.style){phone.style.zoom=SCALE;phone.style.transform='';}else phone.style.transform=`scale(${SCALE})`;
   device.style.width=W*SCALE+'px';phone.style.top=(-CROP*SCALE)+'px';
+  /* 실제 폰: 디자인 속 가짜 상태바·홈 표시줄이 절대 보이지 않게 잘라 내고, 브라우저마다 다른 zoom 처리 오차를 실측해서 보정 */
+  phone.style.clipPath=mob?`inset(${CROP}px 0 0 0)`:'';
+  if(mob)requestAnimationFrame(()=>{const d=device.getBoundingClientRect(),r=phone.getBoundingClientRect(),want=-CROP*SCALE,got=r.top-d.top;
+    if(Math.abs(got-want)>0.5){const cur=parseFloat(phone.style.top)||0;phone.style.top=(got?cur*want/got:want)+'px';}});
 }
 addEventListener('resize',fit);fit();
 

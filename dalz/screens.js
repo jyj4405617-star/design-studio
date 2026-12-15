@@ -40,7 +40,19 @@ function guidePages(c){let i=0;const host=c.cnt;
     dots.innerHTML=GUIDE.map((_,j)=>`<span style="height:6px;width:${j===i?18:6}px;border-radius:3px;background:${j===i?'#0d121c':'#d1d6db'};transition:width .25s"></span>`).join('');
     btn.textContent=i===GUIDE.length-1?'내 기준 만들러 가기':'다음';hint.style.opacity=i===0?1:0;log('intro',(i+1)+'/'+GUIDE.length+' '+(g.k||'all'));};
   const next=d=>{const n=i+d;if(n<0)return;if(n>=GUIDE.length){go('ob1');return;}i=n;draw(d);};
-  let sx=null;host.addEventListener('pointerdown',e=>{sx=e.clientX;});host.addEventListener('pointerup',e=>{if(sx==null)return;const dx=(e.clientX-sx)/(SCALE||1);sx=null;if(Math.abs(dx)>45)next(dx<0?1:-1);});
+  // 화면 어디서든 좌우로 넘기기 (손가락을 따라 카드가 움직임)
+  host.style.touchAction='pan-y';const sc=host.closest('.sc');if(sc)sc.style.touchAction='pan-y';
+  let sx=null,sy=0,dx=0,lock=0;const cur=()=>stage.querySelector('.gpage:last-child');
+  const start=(x,y)=>{sx=x;sy=y;dx=0;lock=0;const p=cur();if(p){p.style.animation='none';p.style.transition='none';}};
+  const move=(x,y,ev)=>{if(sx==null)return;const ddx=(x-sx)/(SCALE||1),ddy=(y-sy)/(SCALE||1);if(!lock){if(Math.abs(ddx)>8&&Math.abs(ddx)>Math.abs(ddy))lock=1;else if(Math.abs(ddy)>10)lock=2;}
+    if(lock===1){dx=ddx;const p=cur();if(p)p.style.transform=`translateX(${dx*(((i===0&&dx>0)||(i===GUIDE.length-1&&dx<0))?.25:.85)}px)`;if(ev&&ev.cancelable)ev.preventDefault();}};
+  const end=()=>{if(sx==null)return;sx=null;const p=cur();if(lock===1&&Math.abs(dx)>45&&!(i===0&&dx>0)){next(dx<0?1:-1);}else if(p){p.style.transition='transform .25s cubic-bezier(.2,.8,.2,1)';p.style.transform='';}};
+  host.addEventListener('touchstart',e=>{const t=e.touches[0];start(t.clientX,t.clientY);},{passive:true});
+  host.addEventListener('touchmove',e=>{const t=e.touches[0];move(t.clientX,t.clientY,e);},{passive:false});
+  host.addEventListener('touchend',end);host.addEventListener('touchcancel',end);
+  host.addEventListener('pointerdown',e=>{if(e.pointerType==='touch')return;start(e.clientX,e.clientY);});
+  host.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;move(e.clientX,e.clientY);});
+  host.addEventListener('pointerup',e=>{if(e.pointerType==='touch')return;end();});host.addEventListener('pointerleave',e=>{if(e.pointerType==='touch')return;end();});
   draw(0);}
 /* ---------- 1215: 감미료 계열 i 정보 (OB5·OB6) ---------- */
 const CATINFO={polyol:['당알코올이란?','설탕보다 열량이 낮은 당류 대체제예요. 혈당을 덜 올리지만, 많이 먹으면 배가 더부룩하거나 설사를 할 수 있어요.','에리스리톨 · 말티톨 · 자일리톨 등'],
@@ -254,7 +266,7 @@ function villageInit(c){const host=c.cnt,own=S._vOwner&&VOWNERS[S._vOwner];
  // 매장 핀·건물 → 반 시트
  VSTORES.forEach((st,i)=>st.hs.forEach(([x,y,w,h])=>{const b=el('div','hs',Object.assign(box(x,y,w,h),{zIndex:8}));b.addEventListener('click',e=>{e.stopPropagation();S._vs=i;log('tap','마을 매장 '+st.name);sheet('vstore');});host.appendChild(b);}));
  // 마을 위 레이어(핀·라벨·버튼)는 캐릭터보다 위에
- const ovl=el('img','',Object.assign(box(0,0,402,874),{position:'absolute',zIndex:14,pointerEvents:'none'}));ovl.src='assets/s58ov.webp';host.appendChild(ovl);
+ const ovl=el('img','',Object.assign(box(0,0,402,874),{position:'absolute',zIndex:14,pointerEvents:'none'}));ovl.src='assets/s58ov.webp?v=2';host.appendChild(ovl);
  // 캐릭터: 피그마 수정본의 캐릭터를 온전한 모양으로 오려 와서 마을을 돌아다니게
  const chars=VCHARS.map(([k,x,y,w,h,path],n)=>{const c={k,w,h,fx:x+w/2,fy:y+h,path,i:0,wait:600+n*700,t0:performance.now(),hop:0,phase:n*1.7};
   c.sh=el('div','vsh',Object.assign(box(0,0,w*.62,h*.15),{zIndex:10}));host.appendChild(c.sh);
