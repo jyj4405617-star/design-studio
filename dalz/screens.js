@@ -705,7 +705,7 @@ my_record:{img:'s34',h:900,name:'마이 · 기록',top:['s34t',194],bot:['s34mt'
 my_report:{img:'s33b',h:1308,name:'마이 · 리포트',top:['s34t',194],bot:['s34mt',152],tabs:['b',TB_STD,795,54],
  hs:[[120,64,140,60,'go:my_edit','t','내 정보'],[17,960,363,40,()=>{S._vOwner=null;go('village');},'','MY MAP'],[17,1004,363,40,'toast:내가 쓴 리뷰를 모아 볼 수 있어요'],[17,1048,363,40,'toast:내 제보 내역을 볼 수 있어요'],[17,1092,363,40,'toast:방문한 매장 기록이에요'],[17,1136,363,40,'toast:사업자 모드는 별도 승인이 필요해요']],
  init(c){cover(c.cnt,0,1210,402,98);cover(c.fb,330,0,72,60).style.zIndex=9;
-  myHeader(c,'rep');reportMonth(c);}},
+  myHeader(c,'rep');reportMonth(c);cover(c.cnt,0,926,402,30,'#fff',5);cover(c.cnt,0,942.5,402,12,'#f9fbfb',5);}},
 record_view:{img:'s35',bg:'#f8fafc',name:'기록 보기',hs:[[12,56,40,40,'back','','뒤로'],[20,350,362,90,'go:dict_ery','','첨가된 감미료']],
  init(c){cover(c.cnt,28,403,300,34,'#fff',4);text(c.cnt,34,405,300,`<div style="display:flex;gap:6px">${['알룰로스','에리스리톨'].map(n=>`<span style="display:inline-flex;zoom:1.24">${sprT(n)}</span>`).join('')}</div>`);}},
 record_view2:{img:'s35',bg:'#f8fafc',name:'기록 보기 (다른 기록)',hs:[[12,56,40,40,'back','','뒤로']],
