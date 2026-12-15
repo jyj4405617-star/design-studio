@@ -977,10 +977,10 @@ function favBtn(host,x,y,w=32){const on=el('img','',Object.assign(box(x,y,w,w),{
  const h=el('div','hs',box(x-6,y-6,w+12,w+12));h.style.zIndex=8;h.dataset.l='즐겨찾기';h.addEventListener('click',e=>{e.stopPropagation();S.fav=!S.fav;on.style.opacity=S.fav?1:0;on.style.transform=S.fav?'scale(1)':'scale(.6)';log('tap',S.fav?'즐겨찾기 추가':'즐겨찾기 해제');toast(S.fav?'즐겨찾기에 담았어요':'즐겨찾기에서 뺐어요');});host.appendChild(h);}
 /* 이 매장에서 나의 기록: 라벨 → 큰 숫자 → 보조 설명이 숫자 바로 옆에 붙도록 다시 그림 */
 function myVisits(c){const y=1104;cover(c.cnt,0,1090,402,210,'#fff',6);
- const row=el('div','ov',Object.assign(box(20,y,362,64),{display:'flex',gap:'8px',zIndex:7}));c.cnt.appendChild(row);
- const card=(lab,val,sub)=>{const d=el('div','',{height:'64px',background:'#f2f4f6',borderRadius:'14px',padding:'0 18px',boxSizing:'border-box',display:'flex',flexDirection:'column',justifyContent:'center',flex:'none'},`<div style="font-size:13px;color:#8b95a1;font-weight:500">${lab}</div><div style="display:flex;align-items:baseline;gap:6px;margin-top:4px;white-space:nowrap"><span style="font-size:22px;font-weight:700;color:#191f28;letter-spacing:-.4px">${val}</span><span style="font-size:12.5px;color:#8b95a1;font-weight:500">${sub}</span></div>`);row.appendChild(d);};
+ const row=el('div','ov',Object.assign(box(20,y,362,64),{display:'flex',justifyContent:'center',gap:'10px',zIndex:7}));c.cnt.appendChild(row);
+ const card=(lab,val,sub)=>{const d=el('div','',{width:'162px',height:'64px',background:'#f2f4f6',borderRadius:'14px',padding:'0 18px',boxSizing:'border-box',display:'flex',flexDirection:'column',justifyContent:'center',flex:'none'},`<div style="font-size:13px;color:#8b95a1;font-weight:500">${lab}</div><div style="display:flex;align-items:baseline;gap:6px;margin-top:4px;white-space:nowrap"><span style="font-size:22px;font-weight:700;color:#191f28;letter-spacing:-.4px">${val}</span><span style="font-size:12.5px;color:#8b95a1;font-weight:500">${sub}</span></div>`);row.appendChild(d);};
  card('방문 횟수','4회','이번 달 2회');card('마지막 방문','3일 전','12월 6일');
- const b=btnLabel(c.cnt,20,1188,362,56,'<svg width="16" height="16" viewBox="0 0 16 16" style="margin-right:8px"><path d="M8 2v12M2 8h12" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg>오늘 먹은 메뉴 기록하기');b.style.pointerEvents='none';b.style.zIndex=7;}
+ const b=btnLabel(c.cnt,20,1188,362,56,'오늘 먹은 메뉴 기록하기');b.style.pointerEvents='none';b.style.zIndex=7;}
 
 /* 메뉴 제보: 검색창 실제 동작 (이름·설명으로 찾고, 결과에서 바로 고르기) */
 const RPM=[['소금빵','저당 소금빵 부드럽고 담백한','s9',0],['말차쿠키','말차 쿠키 은은한 무설탕','s9',1],['초코단백질바','초코 단백질바 초콜릿 간식','s9',2],['제로콜라','제로 콜라 코카콜라 카페인','s9',3],['제로아이스티','제로 아이스티 달달한','s11',2]];
