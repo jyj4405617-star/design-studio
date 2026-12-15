@@ -238,7 +238,7 @@ const VSTORES=[
  {name:'제로초이스 연남점',cat:'편의점',cp:90,sw:['에리스리톨','스테비아','알룰로스'],msg:'거의 모든 정보가 모였어요!',bid:'MA0101202601A0036217',hs:[[181,466,90,83],[150,555,150,150]]}];
 const VOWNERS={p1:{name:'달지 주민',n:7},p2:{name:'제로러버',n:4},p3:{name:'슈가헌터',n:9},p4:{name:'연남동 빵순이',n:3}};
 const VLINES=['성분표 먼저 확인하는 습관, 멋져요!','에리스리톨은 혈당을 거의 올리지 않아요','알룰로스는 무화과에도 아주 조금 들어 있어요','오늘 먹은 단맛, 기록해 볼까요?','매장 정보를 제보하면 포인트가 쌓여요','당알코올은 많이 먹으면 배가 더부룩할 수 있어요','스테비아는 설탕보다 훨씬 달아요','새 매장을 발견하면 마을이 커져요!','오늘도 나에게 맞는 단맛 찾기, 응원해요!','PKU가 있다면 아스파탐은 꼭 피해 주세요'];
-const VCHARS=[['sun',84,457,56,.80],['hexagon',275,507,62,.66],['star',288,346,60,.68],['flower',313,693,72,.62],['square',104,694,54,.64]];
+const VCHARS=[['sun',84,457,58,.68],['hexagon',275,507,62,.66],['star',288,346,62,.66],['flower',313,693,70,.64],['square',104,694,56,.66]];
 function villageInit(c){const host=c.cnt,own=S._vOwner&&VOWNERS[S._vOwner];
  // 뒤로
  const bk=el('div','hs',Object.assign(box(4,56,40,40),{display:'flex',alignItems:'center',justifyContent:'center',zIndex:30}),'<svg width="22" height="22" viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8" fill="none" stroke="#0d121c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>');bk.addEventListener('click',e=>{e.stopPropagation();back();});host.appendChild(bk);
@@ -257,7 +257,7 @@ function villageInit(c){const host=c.cnt,own=S._vOwner&&VOWNERS[S._vOwner];
  const lab=el('img','',Object.assign(box(6.67,430,85,18.3),{position:'absolute',zIndex:12,pointerEvents:'none'}));lab.src='assets/s58_lab.webp';host.appendChild(lab);
  // 떠다니는 캐릭터
  const chars=VCHARS.map(([k,x,y,sz,my],n)=>{const w=el('div','vchar',Object.assign(box(x-sz/2,y-sz/2,sz,sz),{zIndex:n===0?11:13,cursor:'pointer'}));
-  w.innerHTML=`<div class="vfl" style="animation-delay:${-n*0.7}s;animation-duration:${2.6+n*0.35}s"><div class="vbd"><img src="assets/vc_${k}.webp" draggable="false"><svg class="vsm" viewBox="0 0 40 20" style="top:${my*100}%"><path d="M8 5q12 12 24 0" fill="none" stroke="#fff" stroke-width="4.2" stroke-linecap="round"/></svg><i class="vbl" style="left:14%;top:${(my-.08)*100}%"></i><i class="vbl" style="right:14%;top:${(my-.08)*100}%"></i></div></div>`;
+  w.innerHTML=`<div class="vfl" style="animation-delay:${-n*0.7}s;animation-duration:${2.6+n*0.35}s"><div class="vbd"><img src="assets/vc_${k}.webp?v=2" draggable="false"><svg class="vsm" viewBox="0 0 40 20" style="top:${my*100}%"><path d="M8 5q12 12 24 0" fill="none" stroke="#fff" stroke-width="4.2" stroke-linecap="round"/></svg><i class="vbl" style="left:14%;top:${(my-.08)*100}%"></i><i class="vbl" style="right:14%;top:${(my-.08)*100}%"></i></div></div>`;
   w.addEventListener('click',e=>{e.stopPropagation();vSay(w,true);});host.appendChild(w);return w;});
  let last=-1;const idle=()=>{if(!host.isConnected)return;let n;do{n=Math.floor(Math.random()*chars.length);}while(n===last&&chars.length>1);last=n;vSay(chars[n],false);c._vt=setTimeout(idle,5200+Math.random()*2500);};
  c._vt=setTimeout(idle,own?900:1800);
