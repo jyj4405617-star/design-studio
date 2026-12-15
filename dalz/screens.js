@@ -56,6 +56,8 @@ function guidePages(c){let i=0;const host=c.cnt;
   host.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;move(e.clientX,e.clientY);});
   host.addEventListener('pointerup',e=>{if(e.pointerType==='touch')return;end();});host.addEventListener('pointerleave',e=>{if(e.pointerType==='touch')return;end();});
   draw(0);}
+/* 온보딩 작은 카테고리 제목: 성분 카테고리(당알코올)와 같은 16px SemiBold #0d121c */
+function secLbl(c,L){for(const [y0,y1,t] of L){const m=(y0+y1+1)/2;cover(c.cnt,16,y0-6,250,y1-y0+13,'#fff',3);text(c.cnt,20,Math.round(m-11),300,`<div style="font-size:16px;line-height:22px;font-weight:600;color:#0d121c;letter-spacing:-.2px;white-space:nowrap">${t}</div>`).style.zIndex=4;}}
 /* ---------- 1215: 감미료 계열 i 정보 (OB5·OB6) ---------- */
 const CATINFO={polyol:['당알코올이란?','설탕보다 열량이 낮은 당이에요. 혈당을 덜 올리지만 많이 먹으면 배가 불편할 수 있어요.','에리스리톨 · 말티톨 · 자일리톨 등'],
  rare:['희소당이란?','자연에 아주 적게 있는 당이에요. 설탕과 맛이 비슷하지만 열량이 거의 없고 혈당을 잘 올리지 않아요.','알룰로스 · D-리보오스 등'],
@@ -421,10 +423,10 @@ ob0:{img:'s22',name:'OB0 시작',
  init(c){btnLabel(c.cnt,20,785,362,56,'앱 사용 가이드 보기',true,()=>go('guide'));text(c.cnt,0,745,402,'<div style="text-align:center;font-size:14px;font-weight:500;color:#6b7684;letter-spacing:-.2px">건너뛰고 바로 시작하기 ›</div>');hsEl(c.cnt,100,734,202,42,()=>go('ob1'),'가이드 건너뛰기');}},
 guide:{name:'앱 소개 (캐릭터 스와이프)',bg:'#fff',init(c){guidePages(c);}},
 ob1:{img:'s23',name:'OB1 닉네임',hs:[[14,58,36,36,'back','','뒤로']],
- init(c){cover(c.cnt,30,310,340,36,'#fff');const i=el('input','inp',Object.assign(box(37,301,330,54),{fontSize:'17px'}));i.placeholder='닉네임을 입력해 주세요';i.maxLength=10;i.value=S.nick;i.addEventListener('input',()=>{S.nick=i.value.trim();});i.addEventListener('change',()=>log('input','닉네임='+S.nick));c.cnt.appendChild(i);
+ init(c){secLbl(c,[[276,289,'닉네임']]);cover(c.cnt,30,310,340,36,'#fff');const i=el('input','inp',Object.assign(box(37,301,330,54),{fontSize:'17px'}));i.placeholder='닉네임을 입력해 주세요';i.maxLength=10;i.value=S.nick;i.addEventListener('input',()=>{S.nick=i.value.trim();});i.addEventListener('change',()=>log('input','닉네임='+S.nick));c.cnt.appendChild(i);
   btnLabel(c.cnt,20,785,362,56,'다음',true,()=>{if(S.nick.length<2){toast('닉네임을 2자 이상 입력해 주세요');i.focus();return;}go('ob2');});}},
 ob2:{img:'s24',name:'OB2 기본 정보',hs:[[14,58,36,36,'back','','뒤로'],[325,60,64,32,'go:ob7','','건너뛰기']],
- init(c){this.paint=c=>{c.cnt.querySelectorAll('.dyn').forEach(e=>e.remove());const g=[[20,'여성',117],[145,'남성',114],[268,'선택 안 함',114]];
+ init(c){secLbl(c,[[260,271,'성별'],[360,370,'출생년도']]);this.paint=c=>{c.cnt.querySelectorAll('.dyn').forEach(e=>e.remove());const g=[[20,'여성',117],[145,'남성',114],[268,'선택 안 함',114]];
    for(const [x,t,w] of g){const on=S.gender===t;const b=el('div','chip dyn',Object.assign(box(x,282,w,47),{borderRadius:'12px',fontSize:'16px',background:on?'#fff':'#f2f4f6',border:on?'1.5px solid #0d121c':'1.5px solid #f2f4f6',color:on?'#0d121c':'#b0b8c1',fontWeight:on?700:500}),t);b.addEventListener('click',e=>{e.stopPropagation();S.gender=t;log('select','성별='+t);this.paint(c);});c.cnt.appendChild(b);}
    const y=el('div','chip dyn',Object.assign(box(20,381,362,52),{borderRadius:'12px',background:'#f2f4f6',color:S.year?'#0d121c':'#b0b8c1',fontSize:'17px',fontWeight:700}),(S.year?S.year+'년':'출생년도를 선택해 주세요')+'<svg style="position:absolute;right:20px" width="16" height="16" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="#4e5968" stroke-width="2.4" stroke-linecap="round"/></svg>');y.addEventListener('click',e=>{e.stopPropagation();log('tap','출생년도');sheet('year');});c.cnt.appendChild(y);};
   this.paint(c);btnLabel(c.cnt,20,785,362,56,'다음',true,()=>go('ob3'));}},
@@ -454,7 +456,7 @@ ob4:{img:'s26',h:1034,name:'OB4 건강 정보',top:['s26t',62],bot:['s26m',155],
     const no=el('div','chip g',{position:'relative',left:'auto',top:'auto',width:'77px',height:'35px'},'해당 없음');no.addEventListener('click',e=>{e.stopPropagation();S.dx=[];S.disease.clear();S.disease.add('해당 없음');log('chip','해당 없음');this.paint(c);});box2.appendChild(no);c.cnt.appendChild(box2);}}
   let x=20;for(const d of S.drugs){const w=d.length*15+30;const ch=el('div','chip g on dyn',box(x,813,w,35),d+' ✕');ch.addEventListener('click',e=>{e.stopPropagation();S.drugs=S.drugs.filter(z=>z!==d);this.paint(c);});c.cnt.appendChild(ch);x+=w+8;}
   if(!S.drugs.length)gChip(c.cnt,[20,813,77,'해당 없음'],S.special.has('__')?new Set():(S.drugNone=S.drugNone||new Set()));},
- init(c){this.paint(c);const f=el('div','hs',Object.assign(box(14,750,374,56),{zIndex:9}));f.addEventListener('click',e=>{e.stopPropagation();log('tap','약 검색');go('drug');});c.cnt.appendChild(f);scrollHint(c,155);}},
+ init(c){secLbl(c,[[260,271,'건강고민'],[410,420,'기저질환'],[619,630,'건강 특수 상황'],[726,737,'복용 약물']]);this.paint(c);const f=el('div','hs',Object.assign(box(14,750,374,56),{zIndex:9}));f.addEventListener('click',e=>{e.stopPropagation();log('tap','약 검색');go('drug');});c.cnt.appendChild(f);scrollHint(c,155);}},
 disease:{name:'OB4 기타 질환 검색',noHome:true,bg:'#fff',
  init(c){c.cnt.style.height='874px';const sel=new Set(S.dx||[]);const esc=t=>t.replace(/[<>&"]/g,m=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[m]));
   const sb=el('img','',{position:'absolute',left:0,top:0,width:'402px',zIndex:5,pointerEvents:'none'});sb.src='assets/statusbar.webp';c.cnt.appendChild(sb);
