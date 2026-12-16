@@ -576,7 +576,7 @@ store:{name:'매장 반 시트 (실제 지도)',bg:'transparent',noHome:true,
 /* 제보 */
 ...Object.fromEntries([['rp_menu','s9b','all'],['rp_menu_pkg','s11b','pkg'],['rp_menu_mfg','s12b','mfg']].map(([id,img,kind])=>[id,{img,top:['s26t',62],name:'제보 · 메뉴 선택',
  hs:[[14,58,36,36,'back','','뒤로'],[20,282,56,35,'replace:rp_menu','','전체'],[82,282,83,35,'replace:rp_menu_mfg','','매장 제조'],[171,282,68,35,'replace:rp_menu_pkg','','완제품']],
- paint(c){c.cnt.querySelectorAll('.dyn').forEach(e=>e.remove());const items=RPM.filter(m=>kind==='all'||m[4]===kind);
+ paint(c){c.cnt.querySelectorAll('.dyn').forEach(e=>e.remove());const items=RPM.filter(m=>['saltbread','protein','cola','icetea'].includes(m[3])&&(kind==='all'||m[4]===kind));if(!c.cnt.querySelector('.rptitle')){cover(c.cnt,10,150,380,44,'#fff',7).classList.add('rptitle');text(c.cnt,20,156,362,'<div style="font-size:24px;font-weight:700;color:#0d121c;letter-spacing:-.5px;line-height:32px">메뉴를 모두 선택해주세요</div>').style.zIndex=8;}
   const L=el('div','ov dyn',Object.assign(box(0,322,402,10),{height:'auto',background:'#fff',zIndex:6,paddingTop:'4px'}));c.cnt.appendChild(L);
   L.innerHTML=items.map(m=>rpRow(m,S.menuSel.has(m[0]))).join('');
   L.addEventListener('click',e=>{const r=e.target.closest('[data-rk]');if(r){e.stopPropagation();const k=r.dataset.rk;S.menuSel.has(k)?S.menuSel.delete(k):S.menuSel.add(k);log('select','메뉴 '+k);this.paint(c);return;}});
