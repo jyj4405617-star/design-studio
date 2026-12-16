@@ -403,7 +403,7 @@ export function createTown(container,{town,matches,trees=[],colorFor,pinColorFor
   if(meFrames>1){const f=Math.floor(meFrames/2);if(f!==meFrame){meFrame=f;for(const tx of Object.values(meTex))tx.offset.x=f/meFrames;}}
   if(is2D){ // 2D(위에서 내려다봄): 떠 있지 않고 링 위에 납작한 위치 표시처럼
    me.visible=false;if(meDot){meDot.visible=true;meDot.scale.set(2.6*k,2.6*k,1);meDot.position.copy(ME_POS).setY(.4);}meRing.scale.setScalar(3.1*k*(1+.05*Math.sin(t*2.2)));}
-  else{me.visible=true;if(meDot)meDot.visible=false;me.center.set(.5,0);me.scale.set(5.6*k,5.6*k*ar,1);me.material.rotation=0;
+  else{me.visible=false;/* 3D: 캐릭터 없이 바닥 그림자(링)만으로 내 위치 표시 */if(meDot)meDot.visible=false;me.center.set(.5,0);me.scale.set(5.6*k,5.6*k*ar,1);me.material.rotation=0;
    me.position.copy(ME_POS).setY(1.7*k+Math.sin(t*2.2)*.45*k);meRing.scale.setScalar(2.9*k*(1+.08*Math.sin(t*2.2)));}
   if(now-meTick>30){meTick=now;dirty=Math.max(dirty,1);}}
  function rectOf(id){const sh=shops.get(id);if(!sh)return null;const b=new THREE.Box3().setFromObject(sh.root),r=renderer.domElement.getBoundingClientRect();let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
