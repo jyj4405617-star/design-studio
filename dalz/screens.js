@@ -151,7 +151,7 @@ function postRev(c){cover(c.ft,130,60,142,32,'#f4f6f9',7);text(c.ft,0,66,402,'<d
 const GUIDES={
  map3d:{wait:1600,steps:[[12,58,378,52,'매장·메뉴를 검색해요','검색하면 매장 위치가 먼저, 제품은 아래에 보여요','26px'],[10,118,94,40,'대체당으로 골라보기','원하는 감미료를 고르면 그 감미료를 쓰는 매장만 보여요','20px'],[()=>townRect('686520677'),0,0,0,'색으로 감미료를 발견해요!','매장에서 가장 많이 사용되는 감미료의 색으로 건물이 표현돼요.'],[()=>townRect('white'),0,0,0,'하얀 건물에 색을 입혀요!','아직 감미료 정보가 없는 매장이에요. 여러분의 제보로 건물을 채워 보세요.']]},
  prod_home:{wait:500,steps:[[16,116,370,52,'제품을 검색해요','궁금한 제품에 어떤 감미료가 들었는지 찾아봐요','26px'],[12,190,378,230,'내 기준에 맞는 제품','선호 감미료가 들어 있고 피하는 감미료는 없는 제품이에요']]},
- comm:{wait:500,steps:[[14,112,374,202,'나의 마을','제보하고 기록할수록 마을에 매장과 캐릭터가 늘어나요'],[14,330,374,98,'사전 · 뱃지 · 미션 · 포인트','감미료를 알아보고 미션을 하며 포인트를 모아요'],[14,600,374,62,'정보 공유 · 궁금해요','다른 주민이 올린 감미료 정보를 보고 궁금한 걸 물어봐요']]},
+ comm:{wait:500,steps:[[14,112,374,202,'나의 마을','제보하고 기록할수록 마을에 매장과 캐릭터가 늘어나요'],[14,330,374,98,'감미료 사전 · 뱃지 · 미션 · 포인트','감미료를 알아보고 미션을 하며 포인트를 모아요'],[14,600,374,62,'정보 공유 · 궁금해요','다른 주민이 올린 감미료 정보를 보고 궁금한 걸 물어봐요']]},
  my_record:{wait:500,steps:[[14,222,374,400,'날짜별 섭취 기록','먹은 음식과 감미료, 몸의 반응을 날짜별로 남겨요'],[328,-162,64,64,'+ 버튼으로 새 기록','매장명 → 메뉴 → 감미료 순서로 빠르게 기록해요','50%'],[204,154,184,42,'리포트','어떤 감미료를 얼마나 먹었고 몸이 어땠는지 모아 보여줘요']]}};
 S._guided=S._guided||new Set();
 function townRect(id){try{const f=document.querySelector('#phone iframe');const t=f&&f.contentWindow.zeroTown&&f.contentWindow.zeroTown.town3d;if(!t||!t.rectOf)return null;
@@ -631,10 +631,10 @@ rp_done:{img:'s19n',name:'제보 완료 · 보상',dur:2.4,hs:[[14,58,36,36,()=>
 
 /* community */
 comm:{img:'s59',h:1660,bg:'#f4f6f9',name:'커뮤니티 홈',top:['s59t',108],bot:['s59m',169],tabs:['b',TB_STD,795,54],
- hs:[[290,124,90,36,()=>{S._vOwner=null;go('village');},'','구경하기'],[16,175,370,145,()=>{S._vOwner=null;go('village');},'','나의 마을'],[30,340,58,82,'go:dict','','사전'],[125,340,58,82,'go:badges','','뱃지'],[219,340,58,82,'go:mission','','미션'],[313,340,58,82,'go:points','','포인트'],
+ hs:[[290,124,90,36,()=>{S._vOwner=null;go('village');},'','구경하기'],[16,175,370,145,()=>{S._vOwner=null;go('village');},'','나의 마을'],[30,340,58,82,'go:dict','','감미료 사전'],[125,340,58,82,'go:badges','','뱃지'],[219,340,58,82,'go:mission','','미션'],[313,340,58,82,'go:points','','포인트'],
   [32,845,40,40,'sheet:prof1','','달지 주민 프로필'],[16,880,370,363,'go:post','','게시글 1'],[32,1283,40,40,'sheet:prof2','','제로러버 프로필'],[16,1320,370,150,'go:post','','게시글 2'],
   [350,60,40,40,'toast:새 알림이 없어요','t','알림'],[322,705,62,62,'go:write','b','글쓰기']],
- init(c){hsEl(c.ft,346,62,40,40,'toast:새 알림이 없어요','알림');commTabs(c);}},
+ init(c){hsEl(c.ft,346,62,40,40,'toast:새 알림이 없어요','알림');c.cnt.appendChild(el('div','ov',Object.assign(box(10,400,98,26),{background:'#fff',display:'flex',alignItems:'center',justifyContent:'center',pointerEvents:'none',fontSize:'14px',fontWeight:'500',color:'#333d4b',letterSpacing:'-.2px',whiteSpace:'nowrap'}),'감미료 사전'));commTabs(c);}},
 post:{img:'s60',h:1147,bg:'#f4f6f9',name:'게시글 상세',top:['s60t',104],bot:['s60m',95],
  hs:[[12,56,40,40,'back','t','뒤로'],[340,56,50,40,'toast:신고·공유 메뉴','t','더보기'],[16,603,370,90,'go:store','','매장 카드'],[32,128,40,40,'sheet:prof1','','작성자']],
  paint(c){c.cnt.querySelectorAll('.dyn').forEach(e=>e.remove());const lk=S.likes.post,bm=S.likes.bm,fl=S.follow.p1;
@@ -689,7 +689,7 @@ badge_sheet:{get h(){return S._badge==='lock'?436:472;},name:'뱃지 상세',ini
 /* dictionary */
 dict:{img:'s38',h:1463,name:'감미료 사전',top:['s37t',104],hs:[[8,52,40,36,'back','t','뒤로'],[20,307,108,148,'go:dict_ery','','에리스리톨'],[274,645,108,148,()=>openDict('알룰로스'),'','알룰로스'],[274,813,108,148,()=>openDict('스테비아'),'','스테비아'],[20,1149,108,148,()=>openDict('아스파탐'),'','아스파탐']],
  init(c){if(S._dictNew){dictNewMode(c);return;}dictTabs(c);const FOUND=['에리스리톨','알룰로스','스테비아','아스파탐'];DGRID.forEach((row,r)=>row.forEach((n,k)=>{if(FOUND.includes(n))return;hsEl(c.cnt,[20,147,274][k],DROWY[r]-1,108,148,()=>openDict(n,true),'미발견 '+n);}));}},
-dict_ery:{img:'s37',h:1212,name:'사전 · 에리스리톨',top:['s37t',104],hs:[[8,52,40,36,'back','t','뒤로']],eryFix(c){const H=c.cnt;cover(H,0,410,402,313,'#fff',4);
+dict_ery:{img:'s37',h:1212,name:'감미료 사전 · 에리스리톨',top:['s37t',104],hs:[[8,52,40,36,'back','t','뒤로']],eryFix(c){const H=c.cnt;cover(H,0,410,402,313,'#fff',4);
   const info=el('div','ov',Object.assign(box(0,410,402,10),{height:'auto',zIndex:5,padding:'15px 24px 28px',boxSizing:'border-box',background:'#fff'}),`<div style="font-size:30px;font-weight:800;letter-spacing:-.6px;line-height:36px">에리스리톨</div><div style="font-size:14px;color:#8b95a1;margin-top:6px">Erythritol, meso-Erythritol, E968, INS 968</div>
    <p style="font-size:16px;line-height:1.65;color:#333d4b;margin:20px 0;word-break:normal">에리스리톨은 과일이나 발효식품 등에 자연적으로 존재하는 당알코올 계열의 감미료예요. 설탕과 비슷한 단맛을 내면서 열량이 매우 낮아요. 제로 음료, 저당 디저트, 가공식품 등에 사용되며, 입안에서 특유의 시원한 느낌이 날 수 있어요.</p>
    <div style="background:#f2f4f6;border-radius:16px;padding:16px"><div style="display:flex;align-items:center;gap:6px;font-weight:600;font-size:14px;line-height:18px;color:#0d121c">${ICON_REF} 주의</div><div style="font-size:13px;line-height:19.5px;color:#4e5968;margin-top:6px">일일섭취허용량은 체중 1kg당 0.5g(EFSA 기준)이에요. 과량 섭취 시 복부 팽만이나 설사가 나타날 수 있으므로, 소화기가 예민하다면 섭취량에 주의해 주세요.</div></div>`);H.appendChild(info);
@@ -697,7 +697,7 @@ dict_ery:{img:'s37',h:1212,name:'사전 · 에리스리톨',top:['s37t',104],hs:
   const hs=hsEl(H,20,1033,362,44,()=>toast('식약처 기준 문서로 연결돼요'),'국내 사용 및 표시 기준');
   const fit=()=>{const ih=info.offsetHeight;if(!ih)return requestAnimationFrame(fit);const bot=410+ih,d=bot-723;rest.style.top=bot+'px';H.style.height=(1212+d)+'px';const hh=H.querySelectorAll('.hs');hh.forEach(e=>{if(e.dataset.l==='국내 사용 및 표시 기준')e.style.top=(980+d)+'px';});};fit();},
  paint(c){thumbs(c,'에리스리톨',302,420);},init(c){const H=c.cnt;cover(H,0,0,402,440,'#ffeef3',4);const im=dictHero(H,'L_46260',4);animate(im,'TY:0=0C,1.2=-10,2.4=0 R:0=0C,1.2=-4,2.4=0',2.4);H.appendChild(el('div','ov',Object.assign(box(0,395,402,60),{zIndex:4,background:'#fff',borderRadius:'32px 32px 0 0',boxShadow:'0 -10px 30px rgba(0,0,0,.05)'})));this.paint(c);this.eryFix(c);}},
-dict_x:{h:874,name:'사전 · 상세',top:['s37t',104],hs:[[8,52,40,36,'back','t','뒤로']],init(c){dictPage(c);},paint(c){thumbs(c,S.dictName,302,420);}},
+dict_x:{h:874,name:'감미료 사전 · 상세',top:['s37t',104],hs:[[8,52,40,36,'back','t','뒤로']],init(c){dictPage(c);},paint(c){thumbs(c,S.dictName,302,420);}},
 
 /* records */
 my_record:{img:'s34',h:900,name:'마이 · 기록',top:['s34t',194],bot:['s34mt',152],tabs:['b',TB_STD,795,54],
@@ -995,7 +995,7 @@ const REVIEW=[
  ['지도·매장',[['map3d'],['map2d'],['store'],['info_home'],['info_menu'],['info_review'],['info_photo'],['info_info']]],
  ['제보',[['rp_menu'],['rp_menu_mfg','메뉴 선택 · 매장 제조'],['rp_menu_pkg','메뉴 선택 · 완제품'],['rp_a'],['sw_a','감미료 선택 시트',()=>{tab('rp_a');setTimeout(()=>sheet('sw_a'),380);}],['rp_b'],['rp_confirm'],['rp_done']]],
  ['제품',[['prod_home'],['prod_typing'],['prod_search'],['prod_detail'],['prod_sheet']]],
- ['감미료 사전',[['dict'],['dict_ery'],['dict_lock','사전 · 미발견 감미료 (자일리톨)',()=>{tab('dict');setTimeout(()=>openDict('자일리톨',true),50);}],['dict_x','사전 · 알룰로스',()=>{tab('dict');setTimeout(()=>openDict('알룰로스'),50);}],['dict_x2','사전 · 스테비아',()=>{tab('dict');setTimeout(()=>openDict('스테비아'),50);}],['dict_x3','사전 · 아스파탐',()=>{tab('dict');setTimeout(()=>openDict('아스파탐'),50);}]]],
+ ['감미료 사전',[['dict'],['dict_ery'],['dict_lock','감미료 사전 · 미발견 감미료 (자일리톨)',()=>{tab('dict');setTimeout(()=>openDict('자일리톨',true),50);}],['dict_x','감미료 사전 · 알룰로스',()=>{tab('dict');setTimeout(()=>openDict('알룰로스'),50);}],['dict_x2','감미료 사전 · 스테비아',()=>{tab('dict');setTimeout(()=>openDict('스테비아'),50);}],['dict_x3','감미료 사전 · 아스파탐',()=>{tab('dict');setTimeout(()=>openDict('아스파탐'),50);}]]],
  ['커뮤니티',[['comm'],['post'],['prof1','프로필 시트 · 달지 주민',()=>{tab('comm');setTimeout(()=>sheet('prof1'),380);}],['prof2','프로필 시트 · 제로러버',()=>{tab('comm');setTimeout(()=>sheet('prof2'),380);}],['write'],['ws_store','글쓰기 · 매장 연결 시트',()=>{tab('write');setTimeout(()=>sheet('ws_store'),380);}],['village','내 마을',()=>{S._vOwner=null;tab('village');}],['village_o','다른 사람 마을 (제로러버)',()=>{S._vOwner='p2';tab('village');}],['vstore','마을 · 매장 반 시트',()=>{S._vOwner=null;tab('village');setTimeout(()=>{S._vs=3;sheet('vstore');},380);}],['vlist','다른 마을 목록',()=>{tab('village');setTimeout(()=>sheet('vlist'),380);}]]],
  ['미션·퀴즈',[['mission'],['q1'],['q1ok'],['q1no'],['q2'],['q2ok'],['q2no'],['q3'],['q3ok'],['q3no'],['points']]],
  ['뱃지',[['badges'],['badge_sheet','뱃지 상세 시트',()=>{tab('badges');setTimeout(()=>badgeInfo('first'),380);}],['p48','획득 팝업 · 첫 제보',()=>{tab('rp_done');setTimeout(()=>popup('p48'),380);}],['p47','획득 팝업 · 동네 지킴이',()=>{tab('mission');setTimeout(()=>popup('p47'),380);}],['p49','획득 팝업 · 퀴즈 박사',()=>{tab('q3ok');setTimeout(()=>popup('p49'),380);}],['p50','획득 팝업 · 단맛 탐정',()=>{tab('my_record');setTimeout(()=>popup('p50'),380);}]]],
