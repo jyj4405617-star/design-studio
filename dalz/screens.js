@@ -768,7 +768,7 @@ prod_typing:{img:'s32',noHome:true,name:'제품 탐색 · 검색 입력',
   hsEl(H,286,68,34,34,()=>{i.value='';draw();i.focus();},'지우기');hsEl(H,312,753,87,42,()=>prodSearch(),'검색');draw();}},
 prod_search:{img:'s66',name:'검색 결과 · 아이스티',tabs:['c',[0,45,131,218],793,56],init(c){prodSearchList(c);},
  hs:[[12,78,36,36,'back','','뒤로']]},
-prod_detail:{img:'s64',h:950,name:'제품 상세',top:['s64t',104],tabs:['c',[24,111,193,273],793,56],hs:[[14,64,40,40,'back','t','뒤로'],[20,430,362,60,()=>go('prod_sheet','fade'),'','에리스리톨'],[20,498,362,60,()=>openDict('알룰로스'),'','알룰로스'],[290,572,92,54,()=>prodReport('bosung'),'','제보하기']],
+prod_detail:{img:'s64',h:950,name:'제품 상세',top:['s64t',104],hs:[[14,64,40,40,'back','t','뒤로'],[20,430,362,60,()=>go('prod_sheet','fade'),'','에리스리톨'],[20,498,362,60,()=>openDict('알룰로스'),'','알룰로스'],[290,572,92,54,()=>prodReport('bosung'),'','제보하기']],
  paint(c){c.cnt.querySelectorAll('.dyn').forEach(e=>e.remove());if(!S.avoid.has('에리스리톨'))cover(c.cnt,137,438,68,28).classList.add('dyn');pThumbs(c,308,316);},init(c){this.paint(c);prodDetailFix(c);}},
 prod_sheet:{img:'s65',name:'제품 상세 · 에리스리톨 시트',hs:[[0,0,402,420,'back','','닫기'],[20,785,177,56,'go:dict_ery','','도감에서 보기'],[205,785,177,56,'back','','확인']],
  init(c){prodSheetFix(c);}}
@@ -1146,7 +1146,7 @@ function prodSearchList(c){const H=c.cnt;const st=S.ps||(S.ps={tab:'all',mine:tr
   else if(x=t.closest('[data-r]')){prodReport(x.dataset.r);}
   else if(x=t.closest('[data-p]')){openProd(x.dataset.p);}});
  draw();}
-SCREENS.prod_x={name:'제품 상세 (공통)',bg:'#fff',tabs:['c',[24,111,193,273],793,56],init(c){const P=PRODS[S._pd||'lipton'],H=c.cnt;H.style.background='#fff';
+SCREENS.prod_x={name:'제품 상세 (공통)',bg:'#fff',init(c){const P=PRODS[S._pd||'lipton'],H=c.cnt;H.style.background='#fff';
  const cat=k=>PCAT[catOfSw(k)]||PCAT.polyol;const bg=CHAR_BG[catOfSw(P.sw[0])]||'#f6f7f9';
  const sb=el('img','',{position:'absolute',left:0,top:0,width:'402px',zIndex:5,pointerEvents:'none'});sb.src='assets/statusbar.webp';H.appendChild(sb);
  const bk=el('div','ov',Object.assign(box(8,56,44,44),{display:'flex',alignItems:'center',justifyContent:'center',cursor:'pointer',zIndex:6}),'<svg width="13" height="22" viewBox="0 0 13 22"><path d="M11 2L2.5 11l8.5 9" fill="none" stroke="#0d121c" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>');bk.addEventListener('click',e=>{e.stopPropagation();back();});H.appendChild(bk);
@@ -1215,7 +1215,7 @@ const STDHEAD={mission:['미션','#fff','ft'],badges:['내 뱃지','#fff','ft'],
  my_edit:['내 정보 수정','#f8fafc'],record_new:['기록하기','#f8fafc','s'],record_view:['','#f8fafc'],record_view2:['','#f8fafc'],
  rp_menu:['제로베이커리 연남점','#fff'],rp_menu_pkg:['제로베이커리 연남점','#fff'],rp_menu_mfg:['제로베이커리 연남점','#fff'],
  rp_a:['제로베이커리 연남점','#f8fafc','s'],rp_b:['제로베이커리 연남점','#f8fafc','s'],rp_confirm:['제로베이커리 연남점','#f8fafc','s'],
- ing_edit:['','#fff','s'],prod_x:['','#fff'],q1:['오늘의 퀴즈','#fff'],q2:['오늘의 퀴즈','#fff'],q3:['오늘의 퀴즈','#fff'],q1ok:['오늘의 퀴즈','#fff'],q1no:['오늘의 퀴즈','#fff'],q2ok:['오늘의 퀴즈','#fff'],q2no:['오늘의 퀴즈','#fff'],q3ok:['오늘의 퀴즈','#fff'],q3no:['오늘의 퀴즈','#fff']};
+ ing_edit:['','#fff','s'],prod_x:['','#fff','s'],q1:['오늘의 퀴즈','#fff'],q2:['오늘의 퀴즈','#fff'],q3:['오늘의 퀴즈','#fff'],q1ok:['오늘의 퀴즈','#fff'],q1no:['오늘의 퀴즈','#fff'],q2ok:['오늘의 퀴즈','#fff'],q2no:['오늘의 퀴즈','#fff'],q3ok:['오늘의 퀴즈','#fff'],q3no:['오늘의 퀴즈','#fff']};
 Object.entries(STDHEAD).forEach(([id,[t,bg,ly]])=>{const D=SCREENS[id];if(!D)return;const o=D.init;D.init=function(c){if(o)o.call(this,c);stdHead(c,t,bg,ly);};});
 
 
