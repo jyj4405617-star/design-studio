@@ -164,13 +164,32 @@ function popup(id){const D=SCREENS[id];closeOverlay(true);const dim=el('div','di
   setTimeout(()=>confetti(phone,W/2,y+150),120);log('popup',id);}
 
 /* ---------- TA panel ---------- */
-let rec=null,chunks=[];
+/* 터치 원 커서: 녹화할 때 마우스 대신 동그란 원을 보여 줌 */
+const TV={on:false,el:null};
+function tvInit(){if(TV.el)return;const d=document.createElement('div');d.id='tapdot';phone.appendChild(d);TV.el=d;
+  const toPhone=(cx,cy,fr)=>{const r=phone.getBoundingClientRect();const k=r.width/402;if(fr){const fb=fr.getBoundingClientRect();return [(fb.left-r.left)/k+cx*(fb.width/k)/fr.clientWidth,(fb.top-r.top)/k+cy*(fb.height/k)/fr.clientHeight];}return [(cx-r.left)/k,(cy-r.top)/k];};
+  const mv=(x,y)=>{if(!TV.on)return;TV.x=x;TV.y=y;d.style.transform=`translate(${x-22}px,${y-22}px)`+(d.classList.contains('dn')?' scale(.86)':'');d.style.opacity=(x<0||y<0||x>402||y>PH)?0:1;if(d.parentNode!==phone||phone.lastChild!==d)phone.appendChild(d);};
+  const dn=(x,y)=>{if(!TV.on)return;d.classList.add('dn');mv(x,y);const rp=document.createElement('div');rp.className='tapripple';rp.style.left=(x-22)+'px';rp.style.top=(y-22)+'px';phone.appendChild(rp);setTimeout(()=>rp.remove(),520);};
+  const up=()=>{d.classList.remove('dn');if(TV.x!=null)d.style.transform=`translate(${TV.x-22}px,${TV.y-22}px)`;};
+  const bind=(win,fr)=>{win.addEventListener('pointermove',e=>mv(...toPhone(e.clientX,e.clientY,fr)),true);win.addEventListener('pointerdown',e=>dn(...toPhone(e.clientX,e.clientY,fr)),true);win.addEventListener('pointerup',up,true);win.addEventListener('pointercancel',up,true);};
+  bind(window,null);
+  const hookFrames=()=>{phone.querySelectorAll('iframe').forEach(f=>{try{const w=f.contentWindow;if(w&&!w.__tv&&w.document&&w.document.body){w.__tv=1;bind(w,f);const st=w.document.createElement('style');st.textContent='html.tvon,html.tvon *{cursor:none!important}';w.document.head.appendChild(st);}if(w&&w.document)w.document.documentElement.classList.toggle('tvon',TV.on);}catch(_){}});};
+  setInterval(hookFrames,1000);TV.hook=hookFrames;}
+function tvSet(on){tvInit();TV.on=on;document.body.classList.toggle('tvon',on);TV.el.style.opacity=0;TV.hook&&TV.hook();const b=$('#bTv');if(b)b.textContent=on?'원 커서 끄기':'원 커서 켜기';}
+$('#bTv')&&$('#bTv').addEventListener('click',()=>tvSet(!TV.on));
+let rec=null,chunks=[],recTv=false;
 $('#bRec')&&$('#bRec').addEventListener('click',async()=>{const b=$('#bRec');
   if(rec){rec.stop();return;}
-  try{const st=await navigator.mediaDevices.getDisplayMedia({video:{frameRate:30},audio:false,preferCurrentTab:true});chunks=[];rec=new MediaRecorder(st,{mimeType:MediaRecorder.isTypeSupported('video/webm;codecs=vp9')?'video/webm;codecs=vp9':'video/webm'});
-    rec.ondataavailable=e=>e.data.size&&chunks.push(e.data);rec.onstop=()=>{st.getTracks().forEach(t=>t.stop());const blob=new Blob(chunks,{type:'video/webm'});dl(blob,`TA_녹화_${stamp()}.webm`);rec=null;b.textContent='화면 녹화 시작';msg('녹화 파일을 저장했어요.');};
-    rec.start(1000);b.textContent='녹화 중지 · 저장';msg('녹화 중이에요. 끝나면 다시 눌러 주세요.');log('ta','record start');
-  }catch(e){msg('이 창에서는 화면 녹화가 막혀 있어요. 배포용 파일(zip)로 올린 주소에서는 작동해요.');}});
+  try{const st=await navigator.mediaDevices.getDisplayMedia({video:{frameRate:60,cursor:'never',displaySurface:'browser'},audio:false,preferCurrentTab:true,selfBrowserSurface:'include',surfaceSwitching:'exclude'});
+    const tr=st.getVideoTracks()[0];let cropped=false;
+    try{if(window.CropTarget&&tr.cropTo){await tr.cropTo(await CropTarget.fromElement(phone));cropped=true;}}catch(_){}
+    recTv=!TV.on;tvSet(true);document.body.classList.add('recording');
+    const mt=['video/mp4;codecs=avc1','video/mp4','video/webm;codecs=vp9','video/webm'].find(t=>MediaRecorder.isTypeSupported(t))||'video/webm';const ext=mt.startsWith('video/mp4')?'mp4':'webm';
+    chunks=[];rec=new MediaRecorder(st,{mimeType:mt,videoBitsPerSecond:12e6});
+    tr.addEventListener('ended',()=>{if(rec&&rec.state!=='inactive')rec.stop();});
+    rec.ondataavailable=e=>e.data.size&&chunks.push(e.data);rec.onstop=()=>{st.getTracks().forEach(t=>t.stop());const blob=new Blob(chunks,{type:mt.split(';')[0]});dl(blob,`달지_프로토타입_${stamp()}.${ext}`);rec=null;document.body.classList.remove('recording');if(recTv)tvSet(false);b.textContent='화면 녹화 시작';msg('녹화 파일을 저장했어요.');};
+    rec.start(1000);b.textContent='녹화 중지 · 저장';msg(cropped?'녹화 중이에요. 휴대폰 화면만 녹화되고 마우스는 동그란 원으로 보여요. 끝나면 다시 눌러 주세요.':'녹화 중이에요. 이 브라우저는 화면 영역 자르기를 지원하지 않아 탭 전체가 녹화돼요(크롬 권장).');log('ta','record start');
+  }catch(e){document.body.classList.remove('recording');msg('녹화를 시작하지 못했어요. 크롬에서 열고, 공유 창에서 「이 탭」을 선택해 주세요.');}});
 const csv=()=>['time_s,screen,type,detail',...LOG.map(r=>r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(','))].join('\n');
 const stamp=()=>{const d=new Date();return `${d.getMonth()+1}${String(d.getDate()).padStart(2,'0')}_${String(d.getHours()).padStart(2,'0')}${String(d.getMinutes()).padStart(2,'0')}`;};
 function dl(blob,name){try{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();}catch(e){msg('이 창에서는 파일 저장이 막혀 있어요. 「로그 복사」를 써 주세요.');}}

@@ -142,6 +142,13 @@ body.mobile.admin #device{display:none}body.mobile.admin #stage{align-items:stre
 body.mobile #phone img[src*="statusbar"]{display:none!important}
 body.mobile,html:has(body.mobile){overscroll-behavior:none;overflow:hidden;height:100%}
 body.mobile #phone .sc,body.mobile #phone .sheet{overscroll-behavior:contain}
+#tapdot{position:absolute;left:0;top:0;width:44px;height:44px;border-radius:50%;background:rgba(13,18,28,.22);border:2.5px solid rgba(255,255,255,.95);box-shadow:0 2px 10px rgba(13,18,28,.25);box-sizing:border-box;z-index:2147483000;pointer-events:none;opacity:0;transition:opacity .15s,width .1s,height .1s,background .1s;display:none}
+body.tvon #tapdot{display:block}
+#tapdot.dn{background:rgba(13,18,28,.42)}
+.tapripple{position:absolute;width:44px;height:44px;border-radius:50%;border:2px solid rgba(13,18,28,.35);box-sizing:border-box;z-index:2147482999;pointer-events:none;animation:tapR .5s ease-out forwards}
+@keyframes tapR{from{transform:scale(.8);opacity:1}to{transform:scale(1.9);opacity:0}}
+body.tvon #phone,body.tvon #phone *{cursor:none!important}
+body.recording #phone{border-radius:0!important}
 </style>
 </head>
 <body>
@@ -150,6 +157,7 @@ body.mobile #phone .sc,body.mobile #phone .sheet{overscroll-behavior:contain}
   <h2>TA 테스트 패널</h2>
   <p>참가자가 휴대폰 화면을 누르는 동안 화면 이동과 탭 위치가 자동으로 기록돼요.</p>
   <div class="row"><button id="bRec" class="pri">화면 녹화 시작</button></div>
+  <div class="row"><button id="bTv">원 커서 켜기</button></div>
   <div class="row"><button id="bCopy">로그 복사</button><button id="bCsv">CSV 저장</button></div>
   <div class="row"><button id="bHs">누를 곳 표시</button><button id="bReset">처음부터</button></div>
   <div id="msg"></div>
@@ -159,7 +167,7 @@ body.mobile #phone .sc,body.mobile #phone .sheet{overscroll-behavior:contain}
 </aside></div>
 <script src="config.js?v=2"></script>
 <script src="tabicons.js"></script>
-<script src="engine.js?v=1218c"></script>
+<script src="engine.js?v=1218d"></script>
 <script src="track.js?v=4"></script>
 <script src="screens.js?v=1222p"></script>
 <script src="stats.js?v=4"></script>
