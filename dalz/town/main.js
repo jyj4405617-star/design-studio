@@ -31,7 +31,7 @@ try{
  // 프로토타입: 시작 화면 근처 베이커리를 '제로베이커리 연남점'(스테비아·75%)으로 두고, 누르면 앱 화면의 매장 시트로 연결
  const ZB='MA0101202505A0027705';
  // 내 마을에 있는 매장들도 지도 속 실제 건물에 연결 (마을 → 「지도에서 보기」)
- const VST=[[ZB,'제로베이커리 연남점',75,['stevia']],['MA0101202603A0049683','식당 제로로 연남점',40,['erythritol']],['MA010120220812817498','식당 제로로 동교점',25,['sucralose']],['MA010120220809680818','제로카페 연남점',60,['allulose','erythritol']],['MA0101202601A0036217','제로초이스 연남점',90,['erythritol','stevia','allulose']]];
+ const VST=[[ZB,'제로베이커리 연남점',75,['stevia']],['MA0101202603A0049683','식당 제로로 연남점',40,['erythritol']],['MA0106202205A1332482','경양카츠 연남점',25,['sucralose']],['MA010120220809680818','제로카페 연남점',60,['allulose','erythritol']],['MA0101202601A0036217','제로초이스 연남점',90,['erythritol','stevia','allulose']]];
  for(const [id,nm,cp,sw] of VST){const zb=businesses.businesses.find(b=>b.id===id);if(!zb)continue;zb.name=nm;zb.branchName=null;
   const recs=data.mockInformation.records;for(let i=recs.length-1;i>=0;i--)if(recs[i].businessId===id)recs.splice(i,1);
   recs.push({id:'mock-information:'+id,businessId:id,isMockData:true,completeness:cp,sweetenerIds:sw,contributionStatus:'mock_submitted',verificationStatus:'not_verified'});}

@@ -165,7 +165,7 @@ function coach(id,k){document.querySelectorAll('.coach').forEach(e=>e.remove());
   const below=x==null?false:(y+h+150<PH);const ty=x==null?y:below?y+h+14:Math.max(70,y-142);
   const n=G.steps.length,last=k===n-1;
   const card=el('div','',Object.assign(box(20,ty,302,0),{position:'absolute',height:'auto',background:'#fff',borderRadius:'20px',padding:'16px 18px 14px',boxSizing:'border-box',boxShadow:'0 10px 30px rgba(0,0,0,.18)'}),
-   `<div style="display:flex;gap:10px"><span style="flex:none;width:22px;height:22px;border-radius:50%;background:#1dc7b8;color:#fff;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:1px">${k+1}</span><div><div style="font-size:16.5px;font-weight:800;color:#191f28">${ti}</div><div style="font-size:14px;line-height:1.5;color:#6b7684;margin-top:6px">${bd}</div><div style="display:flex;align-items:center;gap:12px;margin-top:10px"><span style="font-size:13px;color:#8b95a1">${k+1} / ${n}</span><span class="cnext" style="font-size:14px;font-weight:800;color:#191f28;cursor:pointer;padding:4px 0">${last?'시작하기 ›':'다음 ›'}</span></div></div></div>`);
+   `<div style="display:flex;gap:10px"><span style="flex:none;width:22px;height:22px;border-radius:50%;background:#0d121c;color:#fff;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:1px">${k+1}</span><div><div style="font-size:16.5px;font-weight:800;color:#191f28">${ti}</div><div style="font-size:14px;line-height:1.5;color:#6b7684;margin-top:6px">${bd}</div><div style="display:flex;align-items:center;gap:12px;margin-top:10px"><span style="font-size:13px;color:#8b95a1">${k+1} / ${n}</span><span class="cnext" style="font-size:14px;font-weight:800;color:#191f28;cursor:pointer;padding:4px 0">${last?'시작하기 ›':'다음 ›'}</span></div></div></div>`);
   if(x!=null&&x>200)card.style.left='80px';
   wrap.appendChild(card);
   const cl=el('div','',Object.assign(box(286,62,104,32),{position:'absolute',display:'flex',alignItems:'center',justifyContent:'flex-end',gap:'5px',color:'#fff',fontSize:'14px',fontWeight:700,cursor:'pointer'}),'가이드 닫기 <svg width="14" height="14" viewBox="0 0 14 14"><path d="M2 2l10 10M12 2L2 12" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>');
@@ -228,7 +228,7 @@ const PEEK={polyol:.04,rare:-.03,natural:.04,synthetic:.04};const USER_CH={'달�
 const FACE={polyol:'L_46260',rare:'L_32689',natural:'L_35938',synthetic:'L_36595'},FSC={polyol:1.3,rare:1.5,natural:1.3,synthetic:1.3};
 const peekAv=(k,sz,css='')=>`<span style="position:relative;display:block;flex:none;width:${sz}px;height:${sz}px;border-radius:50%;overflow:hidden;background:${CHAR_BG[k]};${css}"><img src="assets/${FACE[k]}.webp" alt="" style="position:absolute;left:50%;top:${(sz*PEEK[k]).toFixed(1)}px;width:${(sz*FSC[k]).toFixed(1)}px;height:${(sz*FSC[k]).toFixed(1)}px;transform:translateX(-50%);object-fit:contain;max-width:none"></span>`;
 function myHeader(c,active){const ft=c.ft;if(!ft)return;ft.querySelectorAll('.mh').forEach(e=>e.remove());const k=myChar();
- {const cv0=cover(ft,0,52,402,98,'#fff',6);cv0.classList.add('mh');const sh=el('div','ov mh',Object.assign(box(0,52,402,96),{zIndex:6,pointerEvents:'none',background:'url(assets/s34t.webp) 0 -60px/402px auto no-repeat'}));ft.appendChild(sh);}
+ {const cv0=cover(ft,0,52,402,98,'#fff',6);cv0.classList.add('mh');const sh=el('div','ov mh',Object.assign(box(0,52,402,96),{zIndex:6,pointerEvents:'none',background:'url(assets/s34u.webp) 0 -60px/402px auto no-repeat'}));ft.appendChild(sh);}
  const av=el('div','ov mh',Object.assign(box(16,68,62,62),{background:'#fff',zIndex:7,cursor:'pointer'}),`<div class="myav" data-sz="54" style="position:absolute;left:4px;top:4px">${peekAv(k,54)}</div><div style="position:absolute;right:0;bottom:0;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.15);display:flex;align-items:center;justify-content:center"><svg width="12" height="12" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4z" fill="#4e5968"/></svg></div>`);
  av.addEventListener('click',e=>{e.stopPropagation();log('tap','프로필 캐릭터 변경');sheet('avatar_pick');});ft.appendChild(av);
  const cv=cover(ft,0,150,402,44,'#fff',7);cv.classList.add('mh');
@@ -264,7 +264,7 @@ function reportMonth(c){const host=c.cnt;host.querySelectorAll('.rm').forEach(e=
 const VSTORES=[
  {name:'제로베이커리 연남점',cat:'베이커리',cp:75,sw:['스테비아'],msg:'정보가 꽤 모였어요!',bid:'MA0101202505A0027705',hs:[[157,77,105,93],[104,195,130,120]]},
  {name:'식당 제로로 연남점',cat:'음식점',cp:40,sw:['에리스리톨'],msg:'정보를 조금 더 모으는 중이에요',bid:'MA0101202603A0049683',hs:[[144,246,97,83],[128,378,140,130]]},
- {name:'식당 제로로 동교점',cat:'음식점',cp:25,sw:['수크랄로스'],msg:'아직 정보가 많지 않아요',bid:'MA010120220812817498',hs:[[262,105,97,83],[304,300,98,130]]},
+ {name:'경양카츠 연남점',cat:'음식점',cp:25,sw:['수크랄로스'],msg:'아직 정보가 많지 않아요',bid:'MA0106202205A1332482',hs:[[262,105,97,83],[304,300,98,130]]},
  {name:'제로카페 연남점',cat:'카페',cp:60,sw:['알룰로스','에리스리톨'],msg:'꽤 많은 정보를 발견했어요!',bid:'MA010120220809680818',hs:[[2,355,97,83],[0,500,100,110]]},
  {name:'제로초이스 연남점',cat:'편의점',cp:90,sw:['에리스리톨','스테비아','알룰로스'],msg:'거의 모든 정보가 모였어요!',bid:'MA0101202601A0036217',hs:[[181,444,90,83],[150,555,150,150]]}];
 const VOWNERS={p1:{name:'달지 주민',n:7},p2:{name:'제로러버',n:4},p3:{name:'슈가헌터',n:9},p4:{name:'연남동 빵순이',n:3}};
@@ -285,7 +285,7 @@ function villageInit(c){const host=c.cnt,own=S._vOwner&&VOWNERS[S._vOwner];
  // 매장 핀·건물 → 반 시트
  VSTORES.forEach((st,i)=>st.hs.forEach(([x,y,w,h])=>{const b=el('div','hs',Object.assign(box(x,y,w,h),{zIndex:8}));b.addEventListener('click',e=>{e.stopPropagation();S._vs=i;log('tap','마을 매장 '+st.name);sheet('vstore');});host.appendChild(b);}));
  // 마을 위 레이어(핀·라벨·버튼)는 캐릭터보다 위에
- const ovl=el('img','',Object.assign(box(0,0,402,874),{position:'absolute',zIndex:14,pointerEvents:'none'}));ovl.src='assets/s58ov.webp?v=4';host.appendChild(ovl);const ovb=el('img','',Object.assign(box(0,0,402,874),{position:'absolute',zIndex:16,pointerEvents:'none'}));ovb.src='assets/s58ovb.webp?v=1';host.appendChild(ovb);
+ const ovl=el('img','',Object.assign(box(0,0,402,874),{position:'absolute',zIndex:14,pointerEvents:'none'}));ovl.src='assets/s58ov.webp?v=5';host.appendChild(ovl);const ovb=el('img','',Object.assign(box(0,0,402,874),{position:'absolute',zIndex:16,pointerEvents:'none'}));ovb.src='assets/s58ovb.webp?v=1';host.appendChild(ovb);
  // 캐릭터: 피그마 수정본의 캐릭터를 온전한 모양으로 오려 와서 마을을 돌아다니게
  const chars=VCHARS.map(([k,x,y,w,h,path],n)=>{const c={k,w,h,fx:x+w/2,fy:y+h,path,i:0,wait:600+n*700,t0:performance.now(),hop:0,phase:n*1.7};
   c.sh=el('div','vsh',Object.assign(box(0,0,w*.62,h*.15),{zIndex:10}));host.appendChild(c.sh);
@@ -556,7 +556,7 @@ store:{name:'매장 반 시트 (실제 지도)',bg:'transparent',noHome:true,
   const T=490-(H-PH);const sh=el('div','',{position:'absolute',left:0,top:px(T),width:'402px',height:'384px',pointerEvents:'auto',zIndex:5,touchAction:'none',filter:'drop-shadow(0 -6px 18px rgba(13,18,28,.10))',transition:'transform .28s cubic-bezier(.2,.8,.2,1)'});
   const im=el('img','',{width:'402px',display:'block',pointerEvents:'none'});im.src='assets/s7sheet.webp';im.draggable=false;sh.appendChild(im);c.cnt.appendChild(sh);
   [[340,15,44,44,()=>stack.length>1?back():tab('map3d'),'닫기'],[20,203,83,42,'toast:길찾기는 지도 앱으로 연결돼요','길찾기'],[111,203,99,42,'go:rp_menu','제보하기']].forEach(([x,y,w,h,a,l])=>hsEl(sh,x,y,w,h,a,l));favBtn(sh,306,28);addrDrop(sh,125);
-  const hint=el('div','',{position:'absolute',left:0,top:'-34px',width:'402px',textAlign:'center',pointerEvents:'none'},'<span style="display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:16px;background:rgba(13,18,28,.72);color:#fff;font-size:12px;font-weight:600;letter-spacing:-.2px;animation:hintBob 1.6s ease-in-out infinite"><svg width="12" height="12" viewBox="0 0 24 24"><path d="M6 15l6-6 6 6" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>위로 올리면 매장 정보</span>');sh.appendChild(hint);setTimeout(()=>{hint.style.transition='opacity .4s';hint.style.opacity=0;},3800);
+  const hint=el('div','',{position:'absolute',left:0,top:'-34px',width:'402px',textAlign:'center',pointerEvents:'none'},'<span style="display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:16px;background:rgba(13,18,28,.72);color:#fff;font-size:12px;font-weight:600;letter-spacing:-.2px;animation:hintBob 1.6s ease-in-out infinite"><svg width="12" height="12" viewBox="0 0 24 24"><path d="M6 15l6-6 6 6" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>위로 올리면 매장 정보</span>');sh.animate([{transform:'translateY(420px)'},{transform:'translateY(0)'}],{duration:380,easing:'cubic-bezier(.2,.8,.2,1)'});
   let y0=null,dy=0,moved=false,t0=0;
   sh.addEventListener('pointerdown',e=>{if(e.target.closest('.hs'))return;y0=e.clientY;dy=0;moved=false;t0=performance.now();sh.style.transition='none';try{sh.setPointerCapture(e.pointerId);}catch(_){}});
   sh.addEventListener('pointermove',e=>{if(y0==null)return;dy=(e.clientY-y0)/(SCALE||1);if(Math.abs(dy)>6)moved=true;sh.style.transform=`translateY(${Math.max(-T+60,Math.min(60,dy))}px)`;});
@@ -700,10 +700,10 @@ dict_ery:{img:'s37',h:1212,name:'감미료 사전 · 에리스리톨',top:['s37t
 dict_x:{h:874,name:'감미료 사전 · 상세',top:['s37t',104],hs:[[8,52,40,36,'back','t','뒤로']],init(c){dictPage(c);},paint(c){thumbs(c,S.dictName,302,420);}},
 
 /* records */
-my_record:{img:'s34',h:900,name:'마이 · 기록',top:['s34t',194],bot:['s34mt',152],tabs:['b',TB_STD,795,54],
+my_record:{img:'s34',h:900,name:'마이 · 기록',top:['s34u',194],bot:['s34mt',152],tabs:['b',TB_STD,795,54],
  hs:[[120,64,140,60,'go:my_edit','t','내 정보'],[330,718,56,56,'go:record_new','b','기록 추가']],
  init(c){recordList(c);myHeader(c,'rec');recMonthNav(c);const ib=el('div','ov',Object.assign(box(20,200,362,0),{}),'');ib.remove();const g=el('div','chip',Object.assign(box(282,84,102,30),{height:'30px',borderRadius:'15px',fontSize:'12.5px',fontWeight:700,background:'#f2f4f6',color:'#333d4b',zIndex:9,gap:'4px'}),'내 성분 정보');g.addEventListener('click',e=>{e.stopPropagation();log('tap','내 성분 정보');sheet('ing_sheet');});c.ft.appendChild(g);const f=el('div','ov',Object.assign(box(334,-4,52,52),{borderRadius:'50%',background:'#0d121c',display:'flex',alignItems:'center',justifyContent:'center',boxShadow:'0 4px 12px rgba(13,18,28,.18)',pointerEvents:'none',zIndex:6}),'<svg width="22" height="22" viewBox="0 0 22 22"><path d="M11 3v16M3 11h16" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>');c.fb.appendChild(f);}},
-my_report:{img:'s33b',h:1308,name:'마이 · 리포트',top:['s34t',194],bot:['s34mt',152],tabs:['b',TB_STD,795,54],
+my_report:{img:'s33b',h:1308,name:'마이 · 리포트',top:['s34u',194],bot:['s34mt',152],tabs:['b',TB_STD,795,54],
  hs:[[120,64,140,60,'go:my_edit','t','내 정보'],[17,960,363,40,()=>{S._vOwner=null;go('village');},'','MY MAP'],[17,1004,363,40,'toast:내가 쓴 리뷰를 모아 볼 수 있어요'],[17,1048,363,40,'toast:내 제보 내역을 볼 수 있어요'],[17,1092,363,40,'toast:방문한 매장 기록이에요'],[17,1136,363,40,'toast:사업자 모드는 별도 승인이 필요해요']],
  init(c){cover(c.cnt,0,1210,402,98);cover(c.fb,330,0,72,60).style.zIndex=9;
   myHeader(c,'rep');reportMonth(c);cover(c.cnt,0,926,402,30,'#fff',5);cover(c.cnt,0,942.5,402,12,'#f9fbfb',5);}},
@@ -771,9 +771,9 @@ prod_search:{img:'s66',name:'검색 결과 · 아이스티',tabs:['c',[0,45,131,
 prod_detail:{img:'s64',h:950,name:'제품 상세',top:['s64t',104],hs:[[14,64,40,40,'back','t','뒤로'],[20,430,362,60,()=>go('prod_sheet','fade'),'','에리스리톨'],[20,498,362,60,()=>go('prod_sheet_al','fade'),'','알룰로스'],[290,572,92,54,()=>prodReport('bosung'),'','제보하기']],
  paint(c){c.cnt.querySelectorAll('.dyn').forEach(e=>e.remove());if(!S.avoid.has('에리스리톨'))cover(c.cnt,137,438,68,28).classList.add('dyn');pThumbs(c,308,316);},init(c){this.paint(c);prodDetailFix(c);}},
 prod_sheet:{img:'s65',name:'제품 상세 · 에리스리톨 시트',hs:[[0,0,402,420,'back','','닫기'],[20,785,177,56,'go:dict_ery','','도감에서 보기'],[205,785,177,56,'back','','확인']],
- init(c){prodSheetFix(c);}},
+ init(c){prodSheetFix(c);sheetThumbs(c);}},
 prod_sheet_al:{img:'s65',name:'제품 상세 · 알룰로스 시트',hs:[[0,0,402,420,'back','','닫기'],[20,785,177,56,()=>{back();setTimeout(()=>openDict('알룰로스'),360);},'','도감에서 보기'],[205,785,177,56,'back','','확인']],
- init(c){const H=c.cnt;const sh=el('div','ov',Object.assign(box(0,425,402,449),{background:'#fff',borderRadius:'24px 24px 0 0',zIndex:6,pointerEvents:'none'}),
+ init(c){sheetThumbs(c);const H=c.cnt;const sh=el('div','ov',Object.assign(box(0,425,402,449),{background:'#fff',borderRadius:'24px 24px 0 0',zIndex:6,pointerEvents:'none'}),
   `<div style="width:40px;height:5px;border-radius:3px;background:#d1d6db;margin:10px auto 0"></div>
   <div style="display:flex;align-items:center;gap:14px;padding:18px 20px 0"><img src="assets/ch_allulose.webp" style="width:58px;height:58px;object-fit:contain"><div><div style="font-size:22px;font-weight:700;color:#0d121c;letter-spacing:-.4px">알룰로스</div><div style="font-size:14px;color:#697586;margin-top:2px">Allulose · 희소당</div></div></div>
   <div style="padding:16px 20px 0">${[['단맛','설탕의 약 70% 정도로 은은하게 달아요'],['혈당','혈당을 거의 올리지 않아요'],['소화','많이 먹으면 배가 더부룩할 수 있어요']].map(([a,b])=>`<div style="display:flex;align-items:center;height:27px"><span style="width:44px;flex:none;font-size:14px;color:#333d4b">${a}</span><span style="font-size:15px;color:#191f28">${b}</span></div>`).join('')}</div>
@@ -801,6 +801,7 @@ function thumbs(c,name,x,y){c.cnt.querySelectorAll('.thb').forEach(e=>e.remove()
   const mk=(xx,on,flip,fn,lb)=>{const b=el('div','ov thb',Object.assign(box(xx,y,32,32),{borderRadius:'50%',background:'#eef1f4',display:'flex',alignItems:'center',justifyContent:'center',cursor:'pointer',zIndex:8}),`<svg width="17" height="17" viewBox="0 0 24 24" style="${flip?'transform:scaleY(-1)':''}"><path d="${THUP}" fill="${on?'#0d121c':'#c5cdd8'}"/></svg>`);b.addEventListener('click',e=>{e.stopPropagation();fn();log('tap',lb);thumbs(c,name,x,y);});c.cnt.appendChild(b);};
   mk(x,up,false,()=>{up?S.prefer.delete(name):(S.prefer.add(name),S.avoid.delete(name));toast(up?'선호를 취소했어요':name+'을(를) 선호 감미료로 담았어요');},'선호 '+name);
   mk(x+38,dn,true,()=>{dn?S.avoid.delete(name):(S.avoid.add(name),S.prefer.delete(name));toast(dn?'비선호를 취소했어요':name+'을(를) 비선호 감미료로 담았어요');},'비선호 '+name);}
+function sheetThumbs(c){const st=S.likes.prod||'down';const w=el('div','ov',Object.assign(box(304,312,80,40),{background:'#fff',zIndex:5,pointerEvents:'none',filter:'brightness(.851)'}));['up','down'].forEach((k,i)=>{const on=st===k;w.insertAdjacentHTML('beforeend',`<div style="position:absolute;left:${4+i*38}px;top:4px;width:32px;height:32px;border-radius:50%;background:#eef1f4;display:flex;align-items:center;justify-content:center"><svg width="17" height="17" viewBox="0 0 24 24" style="${k==='down'?'transform:scaleY(-1)':''}"><path d="${THUP}" fill="${on?'#0d121c':'#c5cdd8'}"/></svg></div>`);});c.cnt.appendChild(w);}
 function pThumbs(c,x,y){const st=S.likes.prod||'down';['up','down'].forEach((k,i)=>{const on=st===k;const b=el('div','ov dyn',Object.assign(box(x+i*38,y,32,32),{borderRadius:'50%',background:'#eef1f4',display:'flex',alignItems:'center',justifyContent:'center',cursor:'pointer',zIndex:8}),`<svg width="17" height="17" viewBox="0 0 24 24" style="${k==='down'?'transform:scaleY(-1)':''}"><path d="${THUP}" fill="${on?'#0d121c':'#c5cdd8'}"/></svg>`);b.addEventListener('click',e=>{e.stopPropagation();S.likes.prod=on?'':k;log('tap','제품 '+k);c.D.paint(c);});c.cnt.appendChild(b);});}
 function prodType(ch){const i=S._pqEl;if(!i)return;i.value=ch==='\b'?i.value.slice(0,-1):i.value+ch;S.pq=i.value;i.focus();}
 function prodSearch(){log('search','제품 검색='+(S.pq||'아이스티'));if(!S.pq||!S.pq.trim())S.pq='아이스티';go('prod_search');}
@@ -984,8 +985,8 @@ function onMount(id,dir){document.querySelectorAll('.coach').forEach(e=>e.remove
   if(id==='store'&&TOWN_OK){let n=0;clearInterval(window.__stT);window.__stT=setInterval(()=>{let z=null;try{z=townEl&&townEl.contentWindow&&townEl.contentWindow.zeroTown;}catch(e){}if(z&&z.town3d.focusFront){clearInterval(window.__stT);try{z.ui.closeSheet&&z.ui.closeSheet();z.town3d.focusFront('686520677',{sheetPx:384});}catch(e){}}if(++n>60)clearInterval(window.__stT);},120);}
   else if(id==='map3d'){try{const z=townEl&&townEl.contentWindow&&townEl.contentWindow.zeroTown;if(z&&dir==='back')z.town3d.clearFocus();}catch(e){}}
   if(on){const p=townProfile();try{localStorage.setItem('zeroTown.profile',p);}catch(e){}
-    if(!townEl){townEl=el('iframe','',{position:'absolute',left:0,top:0,width:'402px',height:'100%',border:'0',zIndex:0,background:'#eef1f5'});townEl.title='3D 지도';townEl.addEventListener('load',hookTown);townEl.src='town/index.html?v=17';phone.insertBefore(townEl,phone.firstChild);}
-    else if(p!==townProf){try{townEl.contentWindow.location.reload();}catch(e){townEl.src='town/index.html?v=17';}}
+    if(!townEl){townEl=el('iframe','',{position:'absolute',left:0,top:0,width:'402px',height:'100%',border:'0',zIndex:0,background:'#eef1f5'});townEl.title='3D 지도';townEl.addEventListener('load',hookTown);townEl.src='town/index.html?v=18';phone.insertBefore(townEl,phone.firstChild);}
+    else if(p!==townProf){try{townEl.contentWindow.location.reload();}catch(e){townEl.src='town/index.html?v=18';}}
     townProf=p;clearTimeout(townHideT);townEl.style.visibility='visible';}
   else if(townEl&&townEl.style.visibility!=='hidden'){clearTimeout(townHideT);townHideT=setTimeout(()=>{if(cur()&&cur().id!=='map3d'&&cur().id!=='map2d')townEl.style.visibility='hidden';},360);}}
 const BADGES={
