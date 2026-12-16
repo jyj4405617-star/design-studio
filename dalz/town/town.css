@@ -60,7 +60,7 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
 .sw-item[aria-checked=true] .box,.sw-all[aria-checked=true] .box{background:#0D121C;border-color:#0D121C;color:#fff}
 /* 2D button (1:6498): 41 px circle at right 12, top 171 */
 .view-btn{position:absolute;right:12px;top:52px;width:41px;height:41px;border:0;border-radius:50%;background:rgba(255,255,255,.8);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:var(--black);font-size:14px;transition:background .2s,color .2s}
-.view-btn[aria-pressed=true]{background:var(--pink);color:#fff}
+.view-btn[aria-pressed=true]{background:var(--black);color:#fff}
 .sheet-open .filters{opacity:0;pointer-events:none}
 
 /* ── tab bar (1:7587): 354×54 glass pill, bottom 25 */
